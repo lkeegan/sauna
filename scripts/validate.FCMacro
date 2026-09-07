@@ -1,0 +1,25 @@
+"""Validate the generated FreeCAD document and its solids."""
+
+from pathlib import Path
+
+import FreeCAD as App
+
+
+model_path = Path.cwd() / "sauna.FCStd"
+if not model_path.exists():
+    raise RuntimeError(f"Model does not exist: {model_path}")
+
+document = App.openDocument(str(model_path))
+document.recompute()
+shape_objects = [obj for obj in document.Objects if hasattr(obj, "Shape") and not obj.Shape.isNull()]
+invalid = [obj.Label for obj in shape_objects if not obj.Shape.isValid()]
+
+if invalid:
+    raise RuntimeError(f"Invalid shapes: {', '.join(invalid)}")
+if len(shape_objects) < 50:
+    raise RuntimeError(f"Unexpectedly small model: only {len(shape_objects)} shapes")
+
+print(f"Validated {model_path}")
+print(f"Document objects: {len(document.Objects)}")
+print(f"Valid shape objects: {len(shape_objects)}")
+App.closeDocument(document.Name)

@@ -1,0 +1,8 @@
+item,quantity,unit,basis
+Internal pine cladding,18.67,m2,Net model area; no waste
+External pine wall cladding,14.67,m2,Net model area; no waste
+Wall mineral wool 70 mm,14.67,m2,Net model area; framing not deducted
+Ceiling mineral wool 70 mm,4.0,m2,Net model area; framing not deducted
+Aluminium vapour barrier,18.67,m2,Net area; overlaps and waste excluded
+Clear internal volume,8.0,m3,Before benches and heater
+Remaining height below concrete,194,mm,Provisional basement height minus cabin build-up

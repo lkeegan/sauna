@@ -1,0 +1,10 @@
+*.FCStd1
+*.FCBak
+*.blend1
+*.blend2
+__pycache__/
+output/*.obj
+output/*.mtl
+output/*.step
+output/*.blend
+output/renders/

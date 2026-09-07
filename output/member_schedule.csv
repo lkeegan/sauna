@@ -1,0 +1,74 @@
+mark,assembly,category,material,section_mm,cut_length_mm,quantity,notes
+Front bottom plate,Framing,Plate,Structural softwood,45x70,2000,1,Provide capillary break at tiled floor
+Front top plate,Framing,Plate,Structural softwood,45x70,2000,1,
+Back bottom plate,Framing,Plate,Structural softwood,45x70,2000,1,Provide capillary break at tiled floor
+Back top plate,Framing,Plate,Structural softwood,45x70,2000,1,
+Left bottom plate,Framing,Plate,Structural softwood,45x70,2000,1,Provide capillary break at tiled floor
+Left top plate,Framing,Plate,Structural softwood,45x70,2000,1,
+Right bottom plate,Framing,Plate,Structural softwood,45x70,2000,1,Provide capillary break at tiled floor
+Right top plate,Framing,Plate,Structural softwood,45x70,2000,1,
+Front stud 01,Framing,Stud,Structural softwood,45x70,1910,1,
+Front stud 04,Framing,Stud,Structural softwood,45x70,1910,1,
+Front stud 05,Framing,Stud,Structural softwood,45x70,1910,1,
+Door left king stud,Framing,Stud,Structural softwood,45x70,1910,1,Door rough opening provisional
+Door right king stud,Framing,Stud,Structural softwood,45x70,1910,1,Door rough opening provisional
+Door header,Framing,Header,Structural softwood,45x70,790,1,Size/detail provisional
+Back stud 01,Framing,Stud,Structural softwood,45x70,1910,1,
+Back stud 02,Framing,Stud,Structural softwood,45x70,1910,1,
+Back stud 03,Framing,Stud,Structural softwood,45x70,1910,1,
+Back stud 04,Framing,Stud,Structural softwood,45x70,1910,1,
+Back stud 05,Framing,Stud,Structural softwood,45x70,1910,1,
+Left stud 01,Framing,Stud,Structural softwood,45x70,1910,1,
+Left stud 02,Framing,Stud,Structural softwood,45x70,1910,1,
+Left stud 03,Framing,Stud,Structural softwood,45x70,1910,1,
+Left stud 04,Framing,Stud,Structural softwood,45x70,1910,1,
+Left stud 05,Framing,Stud,Structural softwood,45x70,1910,1,
+Right stud 01,Framing,Stud,Structural softwood,45x70,1910,1,
+Right stud 02,Framing,Stud,Structural softwood,45x70,1910,1,
+Right stud 03,Framing,Stud,Structural softwood,45x70,1910,1,
+Right stud 04,Framing,Stud,Structural softwood,45x70,1910,1,
+Right stud 05,Framing,Stud,Structural softwood,45x70,1910,1,
+Lower rear bench blocking,Blocking,Blocking,Structural softwood,45x70,2000,1,Final blocking positions to match bench support design
+Lower left bench blocking,Blocking,Blocking,Structural softwood,45x70,600,1,
+Lower right bench blocking,Blocking,Blocking,Structural softwood,45x70,600,1,
+Upper rear bench blocking,Blocking,Blocking,Structural softwood,45x70,2000,1,Final blocking positions to match bench support design
+Upper left bench blocking,Blocking,Blocking,Structural softwood,45x70,600,1,
+Upper right bench blocking,Blocking,Blocking,Structural softwood,45x70,600,1,
+Heater mounting block lower,Blocking,Blocking,Structural softwood,45x70,45,1,Placeholder only; relocate to selected heater bracket
+Heater mounting block upper,Blocking,Blocking,Structural softwood,45x70,45,1,Placeholder only; relocate to selected heater bracket
+Ceiling joist 01,CeilingFraming,Ceiling joist,Structural softwood,45x70,2000,1,Concrete fixing and perimeter connection not designed
+Ceiling joist 02,CeilingFraming,Ceiling joist,Structural softwood,45x70,2000,1,Concrete fixing and perimeter connection not designed
+Ceiling joist 03,CeilingFraming,Ceiling joist,Structural softwood,45x70,2000,1,Concrete fixing and perimeter connection not designed
+Ceiling joist 04,CeilingFraming,Ceiling joist,Structural softwood,45x70,2000,1,Concrete fixing and perimeter connection not designed
+Ceiling joist 05,CeilingFraming,Ceiling joist,Structural softwood,45x70,2000,1,Concrete fixing and perimeter connection not designed
+Upper bench slat 01,Benches,Bench slat,Sauna bench timber,28x90,2000,1,
+Upper bench slat 02,Benches,Bench slat,Sauna bench timber,28x90,2000,1,
+Upper bench slat 03,Benches,Bench slat,Sauna bench timber,28x90,2000,1,
+Upper bench slat 04,Benches,Bench slat,Sauna bench timber,28x90,2000,1,
+Upper bench slat 05,Benches,Bench slat,Sauna bench timber,28x90,2000,1,
+Upper bench slat 06,Benches,Bench slat,Sauna bench timber,28x90,2000,1,
+Upper bench front rail,Benches,Bench rail,Structural softwood,45x70,2000,1,
+Upper bench rear rail,Benches,Bench rail,Structural softwood,45x70,2000,1,
+Upper bench cross rail 01,Benches,Bench cross rail,Structural softwood,45x70,600,1,
+Upper bench cross rail 02,Benches,Bench cross rail,Structural softwood,45x70,600,1,
+Upper bench cross rail 03,Benches,Bench cross rail,Structural softwood,45x70,600,1,
+Upper bench cross rail 04,Benches,Bench cross rail,Structural softwood,45x70,600,1,
+Upper bench cross rail 05,Benches,Bench cross rail,Structural softwood,45x70,600,1,
+Upper front leg 01,Benches,Bench leg,Structural softwood,45x45,802,1,Support design provisional
+Upper front leg 02,Benches,Bench leg,Structural softwood,45x45,802,1,Support design provisional
+Lower bench slat 01,Benches,Bench slat,Sauna bench timber,28x90,2000,1,
+Lower bench slat 02,Benches,Bench slat,Sauna bench timber,28x90,2000,1,
+Lower bench slat 03,Benches,Bench slat,Sauna bench timber,28x90,2000,1,
+Lower bench slat 04,Benches,Bench slat,Sauna bench timber,28x90,2000,1,
+Lower bench front rail,Benches,Bench rail,Structural softwood,45x70,2000,1,
+Lower bench rear rail,Benches,Bench rail,Structural softwood,45x70,2000,1,
+Lower bench cross rail 01,Benches,Bench cross rail,Structural softwood,45x70,450,1,
+Lower bench cross rail 02,Benches,Bench cross rail,Structural softwood,45x70,450,1,
+Lower bench cross rail 03,Benches,Bench cross rail,Structural softwood,45x70,450,1,
+Lower bench cross rail 04,Benches,Bench cross rail,Structural softwood,45x70,450,1,
+Lower bench cross rail 05,Benches,Bench cross rail,Structural softwood,45x70,450,1,
+Lower front leg 01,Benches,Bench leg,Structural softwood,45x45,352,1,Support design provisional
+Lower front leg 02,Benches,Bench leg,Structural softwood,45x45,352,1,Support design provisional
+Heater guard post 1,HeaterGuard,Heater guard,Sauna timber,35x35,650,1,Placeholder geometry; manufacturer clearances govern
+Heater guard post 2,HeaterGuard,Heater guard,Sauna timber,35x35,650,1,Placeholder geometry; manufacturer clearances govern
+Heater guard top rail,HeaterGuard,Heater guard,Sauna timber,35x35,610,1,Placeholder geometry; manufacturer clearances govern

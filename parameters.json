@@ -1,0 +1,57 @@
+{
+  "project": {
+    "name": "Basement sauna concept",
+    "location": "Germany",
+    "status": "concept"
+  },
+  "room": {
+    "interior_width": 2000,
+    "interior_depth": 2000,
+    "interior_height": 2000,
+    "basement_clear_height": 2300
+  },
+  "wall": {
+    "stud_width": 45,
+    "stud_depth": 70,
+    "stud_spacing": 600,
+    "insulation_depth": 70,
+    "foil_thickness_display": 1,
+    "internal_batten_depth": 20,
+    "internal_cladding_thickness": 15,
+    "external_cladding_thickness": 15
+  },
+  "door": {
+    "width": 700,
+    "height": 1900,
+    "x": 650,
+    "frame_width": 45
+  },
+  "benches": {
+    "upper_height": 900,
+    "upper_depth": 600,
+    "lower_height": 450,
+    "lower_depth": 450,
+    "slat_thickness": 28,
+    "slat_width": 90,
+    "slat_gap": 10,
+    "frame_width": 45,
+    "frame_depth": 70
+  },
+  "heater": {
+    "power_kw": 8,
+    "width": 410,
+    "depth": 280,
+    "height": 600,
+    "bottom_height": 150,
+    "wall": "right",
+    "offset_from_front": 180,
+    "placeholder_side_clearance": 100,
+    "placeholder_front_clearance": 100
+  },
+  "ceiling": {
+    "joist_width": 45,
+    "joist_depth": 70,
+    "joist_spacing": 600
+  }
+}
+

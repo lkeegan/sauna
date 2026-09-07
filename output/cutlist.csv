@@ -1,0 +1,18 @@
+category,material,section_mm,cut_length_mm,quantity,total_length_mm,notes
+Bench slat,Sauna bench timber,28x90,2000,10,20000,
+Heater guard,Sauna timber,35x35,650,2,1300,Placeholder geometry; manufacturer clearances govern
+Heater guard,Sauna timber,35x35,610,1,610,Placeholder geometry; manufacturer clearances govern
+Bench leg,Structural softwood,45x45,802,2,1604,Support design provisional
+Bench leg,Structural softwood,45x45,352,2,704,Support design provisional
+Bench rail,Structural softwood,45x70,2000,4,8000,
+Blocking,Structural softwood,45x70,2000,2,4000,Final blocking positions to match bench support design
+Ceiling joist,Structural softwood,45x70,2000,5,10000,Concrete fixing and perimeter connection not designed
+Plate,Structural softwood,45x70,2000,4,8000,Provide capillary break at tiled floor
+Plate,Structural softwood,45x70,2000,4,8000,
+Stud,Structural softwood,45x70,1910,18,34380,
+Stud,Structural softwood,45x70,1910,2,3820,Door rough opening provisional
+Header,Structural softwood,45x70,790,1,790,Size/detail provisional
+Bench cross rail,Structural softwood,45x70,600,5,3000,
+Blocking,Structural softwood,45x70,600,4,2400,
+Bench cross rail,Structural softwood,45x70,450,5,2250,
+Blocking,Structural softwood,45x70,45,2,90,Placeholder only; relocate to selected heater bracket

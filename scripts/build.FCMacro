@@ -1,0 +1,7 @@
+"""FreeCAD command-line entry point for the project generator."""
+
+from pathlib import Path
+
+script = Path.cwd() / "src" / "build_model.py"
+namespace = {"__file__": str(script), "__name__": "__main__"}
+exec(compile(script.read_text(encoding="utf-8"), str(script), "exec"), namespace)
