@@ -7,15 +7,15 @@
   "room": {
     "interior_width": 2000,
     "interior_depth": 2000,
-    "interior_height": 2000,
-    "basement_clear_height": 2300
+    "interior_height": 1950,
+    "basement_clear_height": 2100
   },
   "wall": {
     "stud_width": 45,
     "stud_depth": 70,
     "stud_spacing": 600,
     "insulation_depth": 70,
-    "foil_thickness_display": 1,
+    "foil_thickness_display": 0.5,
     "internal_batten_depth": 20,
     "internal_cladding_thickness": 15,
     "external_cladding_thickness": 15
@@ -43,7 +43,7 @@
     "depth": 280,
     "height": 600,
     "bottom_height": 150,
-    "wall": "right",
+    "wall": "left",
     "offset_from_front": 180,
     "placeholder_side_clearance": 100,
     "placeholder_front_clearance": 100
@@ -52,6 +52,19 @@
     "joist_width": 45,
     "joist_depth": 70,
     "joist_spacing": 600
+  },
+  "ceiling_attachment": {
+    "rail_width": 70,
+    "rail_depth": 45
+  },
+  "ceiling_pipes": {
+    "status": "position and size are placeholders",
+    "axis": "x",
+    "outer_diameter": 80,
+    "centre_height": 2060,
+    "centre_y": [
+      300,
+      520
+    ]
   }
 }
-

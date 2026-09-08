@@ -4,13 +4,14 @@ Heater guard,Sauna timber,35x35,650,2,1300,Placeholder geometry; manufacturer cl
 Heater guard,Sauna timber,35x35,610,1,610,Placeholder geometry; manufacturer clearances govern
 Bench leg,Structural softwood,45x45,802,2,1604,Support design provisional
 Bench leg,Structural softwood,45x45,352,2,704,Support design provisional
+Ceiling attachment rail,Structural softwood,45x70,2210,2,4420,Flat to reinforced concrete; anchors and joints not designed
+Ceiling joist,Structural softwood,45x70,2070,5,10350,Fits between ceiling rails; connection not designed
+Stud,Structural softwood,45x70,2010,18,36180,
+Stud,Structural softwood,45x70,2010,2,4020,Door rough opening provisional
 Bench rail,Structural softwood,45x70,2000,4,8000,
 Blocking,Structural softwood,45x70,2000,2,4000,Final blocking positions to match bench support design
-Ceiling joist,Structural softwood,45x70,2000,5,10000,Concrete fixing and perimeter connection not designed
+Ceiling attachment rail,Structural softwood,45x70,2000,2,4000,Flat to reinforced concrete; anchors and joints not designed
 Plate,Structural softwood,45x70,2000,4,8000,Provide capillary break at tiled floor
-Plate,Structural softwood,45x70,2000,4,8000,
-Stud,Structural softwood,45x70,1910,18,34380,
-Stud,Structural softwood,45x70,1910,2,3820,Door rough opening provisional
 Header,Structural softwood,45x70,790,1,790,Size/detail provisional
 Bench cross rail,Structural softwood,45x70,600,5,3000,
 Blocking,Structural softwood,45x70,600,4,2400,

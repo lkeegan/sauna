@@ -1,0 +1,4 @@
+check,status,value,requirement,notes
+Ceiling build-up to attachment-rail underside,PASS,finish top 2055.0 mm; rail underside 2055.0 mm,Ceiling build-up must not extend above rail underside,No tolerance or installation allowance remains
+Heater minimum room height,PENDING,1950 mm clear,Selected heater installation manual,Some 8 kW wall heaters require 2000 mm
+Ceiling pipe versus framing zone,REVIEW,placeholder soffit 2020.0 mm; intrusion 35.0 mm,Measured services must clear or be framed around,Pipe positions and insulated diameters are placeholders

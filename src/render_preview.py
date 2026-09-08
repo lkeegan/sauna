@@ -48,6 +48,8 @@ pine = material("Pine cladding", (0.72, 0.43, 0.20), roughness=0.62)
 bench_wood = material("Bench timber", (0.88, 0.66, 0.36), roughness=0.58)
 guard_wood = material("Heater guard timber", (0.76, 0.50, 0.25), roughness=0.62)
 heater_metal = material("Heater metal", (0.055, 0.065, 0.075), roughness=0.28, metallic=0.75)
+structural_wood = material("Ceiling attachment timber", (0.54, 0.31, 0.14), roughness=0.68)
+pipe_jacket = material("Insulated pipe placeholder", (0.12, 0.40, 0.62), roughness=0.48)
 
 visible = []
 for obj in list(bpy.context.scene.objects):
@@ -68,6 +70,12 @@ for obj in list(bpy.context.scene.objects):
     elif "8 kw heater" in label:
         show = True
         selected_material = heater_metal
+    elif "ceiling anchor rail" in label:
+        show = True
+        selected_material = structural_wood
+    elif "ceiling pipe placeholder" in label:
+        show = True
+        selected_material = pipe_jacket
     obj.hide_render = not show
     obj.hide_viewport = not show
     if show and obj.type == "MESH":
