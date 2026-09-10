@@ -1,4 +1,7 @@
 check,status,value,requirement,notes
+Finished outside footprint,PASS,2100 x 1800 mm,2100 x 1800 mm,Derived clear interior 1844 x 1544 mm
 Ceiling build-up to attachment-rail underside,PASS,finish top 2055.0 mm; rail underside 2055.0 mm,Ceiling build-up must not extend above rail underside,No tolerance or installation allowance remains
-Heater minimum room height,PENDING,1950 mm clear,Selected heater installation manual,Some 8 kW wall heaters require 2000 mm
-Ceiling pipe versus framing zone,REVIEW,placeholder soffit 2020.0 mm; intrusion 35.0 mm,Measured services must clear or be framed around,Pipe positions and insulated diameters are placeholders
+Heater minimum room height,PENDING,1946 mm clear,Selected heater installation manual,Some 8 kW wall heaters require 2000 mm
+Bench wall-ledger support,PENDING,No floor legs; ledgers bear on full-clear-bay noggings fixed between studs,"Size ledgers, blocking and corrosion-resistant fixings for the design loads",Seal vapour-barrier penetrations and verify the complete load path before construction
+Mineral-wool product and framing grid,PENDING,600 mm stud centres; 555 mm clear bays; 70 mm depth,"Select an insulation product suitable for the assembly and cut it for a firm, gap-free fit",The 600 mm grid suits common German 575/600 mm flexible products better than a 400 mm grid; verify the required 70 mm thickness
+Ceiling pipe versus framing zone,REVIEW,placeholder soffit 1980.0 mm; intrusion 75.0 mm,Measured services must clear or be framed around,Pipe positions and insulated diameters are placeholders

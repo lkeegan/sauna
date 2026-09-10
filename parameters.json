@@ -5,9 +5,9 @@
     "status": "concept"
   },
   "room": {
-    "interior_width": 2000,
-    "interior_depth": 2000,
-    "interior_height": 1950,
+    "outer_width": 2100,
+    "outer_depth": 1800,
+    "interior_height": 1946,
     "basement_clear_height": 2100
   },
   "wall": {
@@ -17,23 +17,40 @@
     "insulation_depth": 70,
     "foil_thickness_display": 0.5,
     "internal_batten_depth": 20,
-    "internal_cladding_thickness": 15,
-    "external_cladding_thickness": 15
+    "internal_batten_width": 45,
+    "internal_batten_spacing": 600,
+    "internal_batten_end_clearance": 20,
+    "internal_cladding_thickness": 19,
+    "internal_cladding_perimeter_gap": 10,
+    "external_cladding_thickness": 19,
+    "cladding_board_width": 90,
+    "cladding_cover_width": 80,
+    "cladding_stock_length": 4000,
+    "cladding_orientation": "horizontal",
+    "cladding_price_per_piece_eur": 14.6,
+    "cladding_price_per_lfm_eur": 3.65
   },
   "door": {
     "width": 700,
     "height": 1900,
-    "x": 650,
+    "position": "centered",
     "frame_width": 45
   },
   "benches": {
+    "support": "wall_ledgers",
     "upper_height": 900,
     "upper_depth": 600,
     "lower_height": 450,
     "lower_depth": 450,
     "slat_thickness": 28,
     "slat_width": 90,
-    "slat_gap": 10,
+    "slat_gap": 12,
+    "board_stock_length": 2100,
+    "upper_board_count": 6,
+    "upper_fascia_count": 1,
+    "lower_board_count": 4,
+    "backrest_board_count": 4,
+    "backrest_clearance_above_upper": 150,
     "frame_width": 45,
     "frame_depth": 70
   },
@@ -59,10 +76,10 @@
   },
   "ceiling_pipes": {
     "status": "position and size are placeholders",
-    "axis": "x",
-    "outer_diameter": 80,
+    "axis": "y",
+    "outer_diameter": 160,
     "centre_height": 2060,
-    "centre_y": [
+    "centre_x": [
       300,
       520
     ]

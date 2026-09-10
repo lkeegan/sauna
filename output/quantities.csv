@@ -1,8 +1,15 @@
 item,quantity,unit,basis
-Internal pine cladding,18.27,m2,Net model area; no waste
-External pine wall cladding,15.11,m2,Net model area; no waste
-Wall mineral wool 70 mm,15.11,m2,Net model area; framing not deducted
-Ceiling mineral wool 70 mm,4.0,m2,Net model area; framing not deducted
-Aluminium vapour barrier,19.11,m2,Net area; overlaps and waste excluded
-Clear internal volume,7.8,m3,Before benches and heater
+Internal Siberian larch Softline 19x90 mm,52,4000 mm pieces,Walls and ceiling; first-fit-decreasing estimate from modeled cuts; 80 mm cover
+Internal Siberian larch installed length,187.48,lfm,Modeled wall and ceiling board cuts before saw kerf
+External Siberian larch Softline 19x90 mm,50,4000 mm pieces,Walls; first-fit-decreasing estimate from modeled horizontal cuts; 80 mm cover
+External Siberian larch installed length,186.12,lfm,Modeled board cuts before saw kerf
+Combined Siberian larch optimized purchase,100,4000 mm pieces,Interior and exterior cuts optimized together; no saw kerf or defect allowance
+Combined Siberian larch practical order,110,4000 mm pieces,"Combined cutting estimate plus 10% allowance, rounded up"
+Combined Siberian larch material estimate,1460.0,EUR,100 pieces at EUR 14.60; shipping excluded
+Combined Siberian larch estimate with allowance,1606.0,EUR,110 pieces at EUR 14.60; shipping excluded
+Wall mineral wool 70 mm,10.59,m2,"Modeled cavity area excluding framing, door, header and blocking; no waste"
+Ceiling mineral wool 70 mm,2.57,m2,Modeled cavity area between joists; no waste
+Aluminium vapour barrier,15.44,m2,Net area; overlaps and waste excluded
+Aspen boards 28x90x2100 mm,15,pieces,6 upper top + 1 upper fascia + 4 backrest + 4 lower top
+Clear internal volume,5.54,m3,Before benches and heater
 Ceiling attachment zone to concrete,45,mm,Occupied by ceiling rails; not free clearance

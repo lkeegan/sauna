@@ -1,19 +1,37 @@
 category,material,section_mm,cut_length_mm,quantity,total_length_mm,notes
-Bench slat,Sauna bench timber,28x90,2000,10,20000,
+Backrest board,Aspen,28x90,1844,4,7376,Aspen; cut from 2100 mm stock; 12 mm gaps
+Lower bench top board,Aspen,28x90,1844,4,7376,Aspen; cut from 2100 mm stock; 12 mm gaps
+Upper bench fascia board,Aspen,28x90,1844,1,1844,Aspen; cut from 2100 mm stock
+Upper bench top board,Aspen,28x90,1844,6,11064,Aspen; cut from 2100 mm stock; 12 mm gaps
 Heater guard,Sauna timber,35x35,650,2,1300,Placeholder geometry; manufacturer clearances govern
 Heater guard,Sauna timber,35x35,610,1,610,Placeholder geometry; manufacturer clearances govern
-Bench leg,Structural softwood,45x45,802,2,1604,Support design provisional
-Bench leg,Structural softwood,45x45,352,2,704,Support design provisional
-Ceiling attachment rail,Structural softwood,45x70,2210,2,4420,Flat to reinforced concrete; anchors and joints not designed
-Ceiling joist,Structural softwood,45x70,2070,5,10350,Fits between ceiling rails; connection not designed
-Stud,Structural softwood,45x70,2010,18,36180,
+External cladding board,Siberian larch,19x90,2100,29,60900,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Internal cladding board,Siberian larch,19x90,1824,27,49248,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal walls; flat visible-cover geometry omits the tongue-and-groove profile; perimeter gap remains open behind trim"
+External cladding board,Siberian larch,19x90,1762,52,91624,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Internal cladding board,Siberian larch,19x90,1524,50,76200,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal walls; flat visible-cover geometry omits the tongue-and-groove profile; perimeter gap remains open behind trim"
+Internal cladding board,Siberian larch,19x90,1524,23,35052,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; front-to-back ceiling boards; flat visible-cover geometry omits the tongue-and-groove profile; perimeter gap remains open behind trim"
+External cladding board,Siberian larch,19x90,700.0,48,33600.0,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Internal cladding board,Siberian larch,19x90,562.0,48,26976.0,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal walls; flat visible-cover geometry omits the tongue-and-groove profile; perimeter gap remains open behind trim"
+Internal batten,Softwood,20x45,1906,16,30496,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Internal batten,Softwood,20x45,1804,4,7216,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Internal batten,Softwood,20x45,26,2,52,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Backrest support,Structural softwood,20x45,396,4,1584,Align with rear-wall framing; attachment and vapour-barrier sealing detail pending
+Ceiling attachment rail,Structural softwood,45x70,2062,2,4124,Flat to reinforced concrete; anchors and joints not designed
+Stud,Structural softwood,45x70,2010,14,28140,
 Stud,Structural softwood,45x70,2010,2,4020,Door rough opening provisional
-Bench rail,Structural softwood,45x70,2000,4,8000,
-Blocking,Structural softwood,45x70,2000,2,4000,Final blocking positions to match bench support design
-Ceiling attachment rail,Structural softwood,45x70,2000,2,4000,Flat to reinforced concrete; anchors and joints not designed
-Plate,Structural softwood,45x70,2000,4,8000,Provide capillary break at tiled floor
+Bench rail,Structural softwood,45x70,1844,4,7376,
+Bench wall ledger,Structural softwood,45x70,1844,1,1844,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
+Plate,Structural softwood,45x70,1844,2,3688,Provide capillary break at tiled floor
+Ceiling joist,Structural softwood,45x70,1622,4,6488,Fits between ceiling rails; connection not designed
+Ceiling attachment rail,Structural softwood,45x70,1544,2,3088,Flat to reinforced concrete; anchors and joints not designed
+Plate,Structural softwood,45x70,1544,2,3088,Provide capillary break at tiled floor
 Header,Structural softwood,45x70,790,1,790,Size/detail provisional
-Bench cross rail,Structural softwood,45x70,600,5,3000,
-Blocking,Structural softwood,45x70,600,4,2400,
-Bench cross rail,Structural softwood,45x70,450,5,2250,
+Bench cross rail,Structural softwood,45x70,600,4,2400,
+Bench wall ledger,Structural softwood,45x70,600,2,1200,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
+Bench ledger blocking,Structural softwood,45x70,555.0,4,2220.0,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
+Bench ledger blocking,Structural softwood,45x70,555,4,2220.0,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Bench ledger blocking,Structural softwood,45x70,554,1,554,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Bench cross rail,Structural softwood,45x70,450,4,1800,
+Bench wall ledger,Structural softwood,45x70,450,2,900,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
+Bench ledger blocking,Structural softwood,45x70,254,2,508,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Blocking,Structural softwood,45x70,45,2,90,Placeholder only; relocate to selected heater bracket
