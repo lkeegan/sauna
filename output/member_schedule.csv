@@ -3,27 +3,31 @@ Front bottom plate,Framing,Plate,Structural softwood,45x70,1844,1,Provide capill
 Back bottom plate,Framing,Plate,Structural softwood,45x70,1844,1,Provide capillary break at tiled floor
 Left bottom plate,Framing,Plate,Structural softwood,45x70,1544,1,Provide capillary break at tiled floor
 Right bottom plate,Framing,Plate,Structural softwood,45x70,1544,1,Provide capillary break at tiled floor
-Front ceiling anchor rail,CeilingAttachment,Ceiling attachment rail,Structural softwood,45x70,2062,1,Flat to reinforced concrete; anchors and joints not designed
-Back ceiling anchor rail,CeilingAttachment,Ceiling attachment rail,Structural softwood,45x70,2062,1,Flat to reinforced concrete; anchors and joints not designed
+Front ceiling anchor rail left part,CeilingAttachment,Ceiling attachment rail,Structural softwood,45x70,1148.5,1,Flat to reinforced concrete; anchors and joints not designed; interrupted for ceiling pipes
+Front ceiling anchor rail right part,CeilingAttachment,Ceiling attachment rail,Structural softwood,45x70,658.5,1,Flat to reinforced concrete; anchors and joints not designed; interrupted for ceiling pipes
+Back ceiling anchor rail left part,CeilingAttachment,Ceiling attachment rail,Structural softwood,45x70,1148.5,1,Flat to reinforced concrete; anchors and joints not designed; interrupted for ceiling pipes
+Back ceiling anchor rail right part,CeilingAttachment,Ceiling attachment rail,Structural softwood,45x70,658.5,1,Flat to reinforced concrete; anchors and joints not designed; interrupted for ceiling pipes
 Left ceiling anchor rail,CeilingAttachment,Ceiling attachment rail,Structural softwood,45x70,1544,1,Flat to reinforced concrete; anchors and joints not designed
 Right ceiling anchor rail,CeilingAttachment,Ceiling attachment rail,Structural softwood,45x70,1544,1,Flat to reinforced concrete; anchors and joints not designed
-Front stud 01,Framing,Stud,Structural softwood,45x70,2010,1,
-Front stud 04,Framing,Stud,Structural softwood,45x70,2010,1,
-Door left king stud,Framing,Stud,Structural softwood,45x70,2010,1,Door rough opening provisional
-Door right king stud,Framing,Stud,Structural softwood,45x70,2010,1,Door rough opening provisional
+Front joist trimmer,Framing,Joist trimmer,Structural softwood,45x70,1227.0,1,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
+Back joist trimmer,Framing,Joist trimmer,Structural softwood,45x70,1154,1,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
+Front stud 01,Framing,Stud,Structural softwood,45x70,2190,1,
+Front stud 04,Framing,Stud,Structural softwood,45x70,2190,1,
+Door left king stud,Framing,Stud,Structural softwood,45x70,2190,1,Door rough opening provisional
+Door right king stud,Framing,Stud,Structural softwood,45x70,2014,1,Door rough opening provisional
 Door header,Framing,Header,Structural softwood,45x70,790,1,Size/detail provisional
-Back stud 01,Framing,Stud,Structural softwood,45x70,2010,1,
-Back stud 02,Framing,Stud,Structural softwood,45x70,2010,1,
-Back stud 03,Framing,Stud,Structural softwood,45x70,2010,1,
-Back stud 04,Framing,Stud,Structural softwood,45x70,2010,1,
-Left stud 01,Framing,Stud,Structural softwood,45x70,2010,1,
-Left stud 02,Framing,Stud,Structural softwood,45x70,2010,1,
-Left stud 03,Framing,Stud,Structural softwood,45x70,2010,1,
-Left stud 04,Framing,Stud,Structural softwood,45x70,2010,1,
-Right stud 01,Framing,Stud,Structural softwood,45x70,2010,1,
-Right stud 02,Framing,Stud,Structural softwood,45x70,2010,1,
-Right stud 03,Framing,Stud,Structural softwood,45x70,2010,1,
-Right stud 04,Framing,Stud,Structural softwood,45x70,2010,1,
+Back stud 01,Framing,Stud,Structural softwood,45x70,2190,1,
+Back stud 02,Framing,Stud,Structural softwood,45x70,2190,1,
+Back stud 03,Framing,Stud,Structural softwood,45x70,2014,1,
+Back stud 04,Framing,Stud,Structural softwood,45x70,2190,1,
+Left stud 01,Framing,Stud,Structural softwood,45x70,2190,1,
+Left stud 02,Framing,Stud,Structural softwood,45x70,2190,1,
+Left stud 03,Framing,Stud,Structural softwood,45x70,2190,1,
+Left stud 04,Framing,Stud,Structural softwood,45x70,2190,1,
+Right stud 01,Framing,Stud,Structural softwood,45x70,2190,1,
+Right stud 02,Framing,Stud,Structural softwood,45x70,2190,1,
+Right stud 03,Framing,Stud,Structural softwood,45x70,2190,1,
+Right stud 04,Framing,Stud,Structural softwood,45x70,2190,1,
 Lower left bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,45x70,555.0,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
 Lower left bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,45x70,555,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
 Lower right bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,45x70,555.0,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
@@ -185,24 +189,24 @@ Ceiling internal larch board 20,InternalCladding,Internal cladding board,Siberia
 Ceiling internal larch board 21,InternalCladding,Internal cladding board,Siberian larch,19x90,1524,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; front-to-back ceiling boards; flat visible-cover geometry omits the tongue-and-groove profile; perimeter gap remains open behind trim"
 Ceiling internal larch board 22,InternalCladding,Internal cladding board,Siberian larch,19x90,1524,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; front-to-back ceiling boards; flat visible-cover geometry omits the tongue-and-groove profile; perimeter gap remains open behind trim"
 Ceiling internal larch board 23,InternalCladding,Internal cladding board,Siberian larch,19x90,1524,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; front-to-back ceiling boards; flat visible-cover geometry omits the tongue-and-groove profile; perimeter gap remains open behind trim"
-Front internal batten 01,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Front internal batten 02,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Front internal batten 03,Battens,Internal batten,Softwood,20x45,26,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Front internal batten 04,Battens,Internal batten,Softwood,20x45,26,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Front internal batten 05,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Front internal batten 06,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Back internal batten 01,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Back internal batten 02,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Back internal batten 03,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Back internal batten 04,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Left internal batten 01,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Left internal batten 02,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Left internal batten 03,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Left internal batten 04,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Right internal batten 01,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Right internal batten 02,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Right internal batten 03,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Right internal batten 04,Battens,Internal batten,Softwood,20x45,1906,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Front internal batten 01,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Front internal batten 02,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Front internal batten 03,Battens,Internal batten,Softwood,20x45,100,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Front internal batten 04,Battens,Internal batten,Softwood,20x45,100,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Front internal batten 05,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Front internal batten 06,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Back internal batten 01,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Back internal batten 02,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Back internal batten 03,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Back internal batten 04,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Left internal batten 01,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Left internal batten 02,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Left internal batten 03,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Left internal batten 04,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Right internal batten 01,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Right internal batten 02,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Right internal batten 03,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Right internal batten 04,Battens,Internal batten,Softwood,20x45,1980,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Ceiling internal batten 01,Battens,Internal batten,Softwood,20x45,1804,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Ceiling internal batten 02,Battens,Internal batten,Softwood,20x45,1804,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Ceiling internal batten 03,Battens,Internal batten,Softwood,20x45,1804,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
@@ -336,10 +340,20 @@ Back external larch board 26,ExternalCladding,External cladding board,Siberian l
 Left external larch board 26,ExternalCladding,External cladding board,Siberian larch,19x90,1762,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Right external larch board 26,ExternalCladding,External cladding board,Siberian larch,19x90,1762,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Front header external larch board 26,ExternalCladding,External cladding board,Siberian larch,19x90,2100,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
-Ceiling joist 01,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Fits between ceiling rails; connection not designed
-Ceiling joist 02,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Fits between ceiling rails; connection not designed
-Ceiling joist 03,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Fits between ceiling rails; connection not designed
-Ceiling joist 04,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Fits between ceiling rails; connection not designed
+Back external larch board 27,ExternalCladding,External cladding board,Siberian larch,19x90,2100,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile; notch top edge around ceiling pipes"
+Left external larch board 27,ExternalCladding,External cladding board,Siberian larch,19x90,1762,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Right external larch board 27,ExternalCladding,External cladding board,Siberian larch,19x90,1762,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Front header external larch board 27,ExternalCladding,External cladding board,Siberian larch,19x90,2100,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile; notch top edge around ceiling pipes"
+Back external larch board 28 left of pipes,ExternalCladding,External cladding board,Siberian larch,19x90,1167.5,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Back external larch board 28 right of pipes,ExternalCladding,External cladding board,Siberian larch,19x90,677.5,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Left external larch board 28,ExternalCladding,External cladding board,Siberian larch,19x90,1762,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Right external larch board 28,ExternalCladding,External cladding board,Siberian larch,19x90,1762,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Front header external larch board 28 left of pipes,ExternalCladding,External cladding board,Siberian larch,19x90,1167.5,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Front header external larch board 28 right of pipes,ExternalCladding,External cladding board,Siberian larch,19x90,677.5,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Ceiling joist 01,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Hung from wall studs and joist trimmers below the pipes; connection not designed
+Ceiling joist 02,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Hung from wall studs and joist trimmers below the pipes; connection not designed
+Ceiling joist 03,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Hung from wall studs and joist trimmers below the pipes; connection not designed
+Ceiling joist 04,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Hung from wall studs and joist trimmers below the pipes; connection not designed
 Upper bench top board 01,Benches,Upper bench top board,Aspen,28x90,1844,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Upper bench top board 02,Benches,Upper bench top board,Aspen,28x90,1844,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Upper bench top board 03,Benches,Upper bench top board,Aspen,28x90,1844,1,Aspen; cut from 2100 mm stock; 12 mm gaps

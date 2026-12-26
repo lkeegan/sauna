@@ -73,7 +73,7 @@ for obj in list(bpy.context.scene.objects):
     elif "ceiling anchor rail" in label:
         show = True
         selected_material = structural_wood
-    elif "ceiling pipe placeholder" in label:
+    elif "insulated ceiling run" in label:
         show = True
         selected_material = pipe_jacket
     obj.hide_render = not show

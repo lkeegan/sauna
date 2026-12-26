@@ -56,8 +56,19 @@ committed before a rebuild and reflected back into `parameters.json` or
 ## Current concept
 
 - Finished outside footprint: 2100 x 1800 mm
-- Derived clear internal cabin: 1844 x 1544 x 1946 mm
-- Provisional reinforced-concrete ceiling height: 2100 mm
+- Derived clear internal cabin: 1844 x 1544 x 2020 mm
+- Reinforced-concrete ceiling height: 2280 mm, estimated from photos. The sauna's
+  interior height is derived from it (`"interior_height": "auto"`) so that the
+  sauna ceiling passes below the water pipes.
+- Existing basement room (Wasch-/Trockenraum) modelled at 5440 x 3500 mm with
+  three doors and one window; opening positions are scaled from the floor plan
+- Shower, a proposed 900 x 450 mm sink, floor drain, radiator, two ceiling lights
+  and the hot/cold water pipes in that room, estimated from photos. The 100 mm
+  insulated ceiling pipes pass above the sauna ceiling and through framed
+  openings in the tops of the front and back walls.
+- Sauna provisionally placed 500 mm off the east wall, for access to the pipes and
+  wall, and 2200 mm from the north wall with its door facing west; move it with
+  `basement_room.sauna_position`
 - Four freestanding walls on the existing tiled floor
 - 45 x 70 mm timber studs at nominal 600 mm centres
 - Four 70 x 45 mm rails fixed flat beneath the concrete in a perimeter square;
@@ -70,17 +81,15 @@ committed before a rebuild and reflected back into `parameters.json` or
 - Individual Siberian-larch AB Softline tongue-and-groove boards internally and
   externally: 19 x 90 x 4000 mm, with 80 mm cover width. Wall boards run
   horizontally; ceiling boards run front-to-back.
-- The modeled cutting estimate is 52 four-metre boards for the interior and 50
-  for the exterior if ordered separately, or 100 when all cuts are optimized
-  together. The schedule recommends 110 boards including a 10% allowance.
+- The modeled cutting estimate is 52 four-metre boards for the interior and 54
+  for the exterior if ordered separately, or 104 when all cuts are optimized
+  together. The schedule recommends 115 boards including a 10% allowance.
 - Two full-width tiered benches supported without floor legs on wall ledgers,
   with full-clear-bay blocking end-fixed between studs behind every ledger
 - Bench tops, upper fascia and backrest from fifteen 28 x 90 x 2100 mm aspen
   boards, trimmed to fit and spaced 12 mm apart
 - 700 x 1900 mm outward-opening door placeholder
 - 8 kW wall-mounted heater placeholder on the left wall near the door
-- Two 160 mm diameter insulated ceiling-pipe placeholders running front-to-back,
-  awaiting measured positions and sizes
 
 See [DESIGN_NOTES.md](DESIGN_NOTES.md) before treating any part of the concept as
 construction information.

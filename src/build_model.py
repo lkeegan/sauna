@@ -29,8 +29,15 @@ COLORS = {
     "bench": (0.93, 0.75, 0.49),
     "heater": (0.20, 0.22, 0.24),
     "guard": (0.86, 0.68, 0.42),
-    "pipe": (0.18, 0.48, 0.64),
     "reference": (0.85, 0.20, 0.16),
+    "room_wall": (0.62, 0.62, 0.60),
+    "room_floor": (0.72, 0.74, 0.75),
+    "room_door": (0.55, 0.40, 0.28),
+    "room_window": (0.55, 0.78, 0.90),
+    "sanitary": (0.95, 0.95, 0.96),
+    "light": (0.98, 0.93, 0.60),
+    "hot_water": (0.85, 0.25, 0.18),
+    "cold_water": (0.15, 0.40, 0.85),
 }
 
 TRANSPARENCY = {
@@ -44,8 +51,15 @@ TRANSPARENCY = {
     "bench": 15,
     "heater": 20,
     "guard": 20,
-    "pipe": 35,
     "reference": 85,
+    "room_wall": 70,
+    "room_floor": 0,
+    "room_door": 30,
+    "room_window": 50,
+    "sanitary": 0,
+    "light": 0,
+    "hot_water": 0,
+    "cold_water": 0,
 }
 
 
@@ -59,6 +73,16 @@ def wall_build_up(parameters: dict) -> float:
     )
 
 
+def ceiling_build_up(parameters: dict) -> float:
+    wall = parameters["wall"]
+    return wall["internal_cladding_thickness"] + wall["internal_batten_depth"] + parameters["ceiling"]["joist_depth"]
+
+
+def ceiling_pipe_soffit(parameters: dict) -> float:
+    pipes = parameters["basement_room"]["water_pipes"]
+    return parameters["room"]["basement_clear_height"] - pipes["ceiling_clearance"] - pipes["ceiling_insulated_diameter"]
+
+
 def load_parameters() -> dict:
     with PARAMETERS_PATH.open(encoding="utf-8") as stream:
         parameters = json.load(stream)
@@ -68,12 +92,26 @@ def load_parameters() -> dict:
     room["interior_depth"] = room["outer_depth"] - 2 * build_up
     if min(room["interior_width"], room["interior_depth"]) <= 0:
         raise ValueError("Finished outer dimensions are too small for the wall build-up")
+    if room["interior_height"] == "auto":
+        # Highest ceiling, to the 10 mm below, whose build-up clears the pipes and rails.
+        limit = min(
+            ceiling_pipe_soffit(parameters) - parameters["ceiling"]["pipe_clearance"],
+            room["basement_clear_height"] - parameters["ceiling_attachment"]["rail_depth"],
+        )
+        room["interior_height"] = math.floor((limit - ceiling_build_up(parameters)) / 10) * 10
     door = parameters["door"]
+    if room["interior_height"] <= door["height"] + parameters["wall"]["internal_batten_end_clearance"]:
+        raise ValueError(f"Interior height {room['interior_height']:.0f} mm leaves no room above the {door['height']:.0f} mm door")
     if door.get("position") == "centered":
         door["x"] = (room["interior_width"] - door["width"]) / 2
     elif "x" not in door:
         raise ValueError("Door requires either position='centered' or an x coordinate")
     return parameters
+
+
+def rectangles_overlap(a: tuple[float, float, float, float], b: tuple[float, float, float, float]) -> bool:
+    """Compare (x_min, y_min, x_max, y_max) rectangles; touching edges do not overlap."""
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
 def safe_name(value: str) -> str:
@@ -204,6 +242,15 @@ class ModelBuilder:
             ("Derived clear interior depth", self.p["room"]["interior_depth"], "mm", "InteriorDepth"),
             ("Interior height", self.p["room"]["interior_height"], "mm", "InteriorHeight"),
             ("Basement clear height", self.p["room"]["basement_clear_height"], "mm", "BasementHeight"),
+            ("Basement room length, north-south", self.p["basement_room"]["length_north_south"], "mm", "BasementRoomLength"),
+            ("Basement room width, east-west", self.p["basement_room"]["width_east_west"], "mm", "BasementRoomWidth"),
+            ("Basement room wall thickness", self.p["basement_room"]["wall_thickness"], "mm", "BasementWallThickness"),
+            ("Sauna offset from north wall", self.p["basement_room"]["sauna_position"]["offset_from_north_wall"], "mm", "SaunaOffsetNorth"),
+            ("Sauna gap to east wall", self.p["basement_room"]["sauna_position"]["gap_to_east_wall"], "mm", "SaunaGapEast"),
+            ("Water pipe wall-run height", self.p["basement_room"]["water_pipes"]["wall_run_height"], "mm", "WaterPipeHeight"),
+            ("Water pipe riser from north wall", self.p["basement_room"]["water_pipes"]["riser_from_north_wall"], "mm", "WaterPipeRiser"),
+            ("Bare water pipe diameter", self.p["basement_room"]["water_pipes"]["bare_diameter"], "mm", "WaterPipeDiameter"),
+            ("Insulated ceiling pipe diameter", self.p["basement_room"]["water_pipes"]["ceiling_insulated_diameter"], "mm", "CeilingPipeDiameter"),
             ("Stud width", self.p["wall"]["stud_width"], "mm", "StudWidth"),
             ("Stud depth", self.p["wall"]["stud_depth"], "mm", "StudDepth"),
             ("Nominal stud spacing", self.p["wall"]["stud_spacing"], "mm", "StudSpacing"),
@@ -229,8 +276,6 @@ class ModelBuilder:
             ("Heater power", self.p["heater"]["power_kw"], "kW", "HeaterPower"),
             ("Ceiling attachment rail width", self.p["ceiling_attachment"]["rail_width"], "mm", "CeilingRailWidth"),
             ("Ceiling attachment rail depth", self.p["ceiling_attachment"]["rail_depth"], "mm", "CeilingRailDepth"),
-            ("Pipe placeholder axis", self.p["ceiling_pipes"]["axis"], "", "PipePlaceholderAxis"),
-            ("Pipe placeholder diameter", self.p["ceiling_pipes"]["outer_diameter"], "mm", "PipePlaceholderDiameter"),
         ]
         sheet.set("A1", "Parameter")
         sheet.set("B1", "Value")
@@ -260,6 +305,45 @@ class ModelBuilder:
             positions.append(last)
         return positions
 
+    def pipe_opening(self) -> tuple[float, float, float] | None:
+        """Return (x_start, x_end, z_bottom) of the front/back wall opening for the ceiling pipes.
+
+        The opening runs up to the concrete. None means that the pipes miss the
+        cabin or run along a side wall, which build_room_services reports.
+        """
+        pipes = self.p["basement_room"]["water_pipes"]
+        clearance = self.p["ceiling"]["pipe_clearance"]
+        centre = pipes["riser_from_north_wall"] - self.p["basement_room"]["sauna_position"]["offset_from_north_wall"] - wall_build_up(self.p)
+        half = pipes["ceiling_spacing"] / 2 + pipes["ceiling_insulated_diameter"] / 2 + clearance
+        if centre - half < 0 or centre + half > self.p["room"]["interior_width"]:
+            return None
+        return centre - half, centre + half, ceiling_pipe_soffit(self.p) - clearance
+
+    def front_stud_positions(self) -> list[float]:
+        door, sw = self.p["door"], self.p["wall"]["stud_width"]
+        start, end = door["x"], door["x"] + door["width"]
+        positions = self.stud_positions(self.p["room"]["interior_width"], sw, self.p["wall"]["stud_spacing"])
+        return sorted([x for x in positions if x + sw <= start - sw or x >= end + sw] + [start - sw, end])
+
+    def joist_trimmers(self) -> dict[str, tuple[float, float]]:
+        """Return spans of trimmers carrying the joists where the front or back wall has no full stud."""
+        sw, door, opening = self.p["wall"]["stud_width"], self.p["door"], self.pipe_opening()
+        spans = {"Front": [(door["x"], door["x"] + door["width"])], "Back": []}
+        studs = {
+            "Front": self.front_stud_positions(),
+            "Back": self.stud_positions(self.p["room"]["interior_width"], sw, self.p["wall"]["stud_spacing"]),
+        }
+        trimmers = {}
+        for wall_name, needed in spans.items():
+            full = studs[wall_name]
+            if opening:
+                needed.append(opening[:2])
+                full = [x for x in full if x + sw <= opening[0] or x >= opening[1]]
+            if needed:
+                start, end = min(span[0] for span in needed), max(span[1] for span in needed)
+                trimmers[wall_name] = (max(x + sw for x in full if x + sw <= start), min(x for x in full if x >= end))
+        return trimmers
+
     def build_framing(self):
         room = self.p["room"]
         wall = self.p["wall"]
@@ -287,13 +371,29 @@ class ModelBuilder:
 
         outer_frame_width = width + 2 * (inside_offset + sd)
         rail_section = f"{int(rail['rail_depth'])}x{int(rail['rail_width'])}"
-        for rail_name, xyz, size, cut_length in (
-            ("Front ceiling anchor rail", (x_left, y_front, rail_bottom), (outer_frame_width, rail["rail_width"], rail["rail_depth"]), outer_frame_width),
-            ("Back ceiling anchor rail", (x_left, y_back, rail_bottom), (outer_frame_width, rail["rail_width"], rail["rail_depth"]), outer_frame_width),
-            ("Left ceiling anchor rail", (x_left, 0, rail_bottom), (rail["rail_width"], depth, rail["rail_depth"]), depth),
-            ("Right ceiling anchor rail", (x_right, 0, rail_bottom), (rail["rail_width"], depth, rail["rail_depth"]), depth),
-        ):
-            self.add_box("CeilingAttachment", rail_name, xyz, size, category="Ceiling attachment rail", material="Structural softwood", color="framing", cut_length=cut_length, section=rail_section, notes="Flat to reinforced concrete; anchors and joints not designed", count_in_cutlist=True)
+        opening = self.pipe_opening()
+        rail_notes = "Flat to reinforced concrete; anchors and joints not designed"
+        for wall_name, y in (("Front", y_front), ("Back", y_back)):
+            if opening:
+                pieces = ((" left part", x_left, opening[0]), (" right part", opening[1], x_left + outer_frame_width))
+            else:
+                pieces = (("", x_left, x_left + outer_frame_width),)
+            for suffix, start, end in pieces:
+                self.add_box("CeilingAttachment", f"{wall_name} ceiling anchor rail{suffix}", (start, y, rail_bottom), (end - start, rail["rail_width"], rail["rail_depth"]), category="Ceiling attachment rail", material="Structural softwood", color="framing", cut_length=end - start, section=rail_section, notes=rail_notes + ("; interrupted for ceiling pipes" if opening else ""), count_in_cutlist=True)
+        for wall_name, x in (("Left", x_left), ("Right", x_right)):
+            self.add_box("CeilingAttachment", f"{wall_name} ceiling anchor rail", (x, 0, rail_bottom), (rail["rail_width"], depth, rail["rail_depth"]), category="Ceiling attachment rail", material="Structural softwood", color="framing", cut_length=depth, section=rail_section, notes=rail_notes, count_in_cutlist=True)
+
+        joist_depth = self.p["ceiling"]["joist_depth"]
+        joist_z = height + inside_offset
+        for wall_name, (start, end) in self.joist_trimmers().items():
+            y = -inside_offset - sw if wall_name == "Front" else y_back
+            self.add_box("Framing", f"{wall_name} joist trimmer", (start, y, joist_z), (end - start, sw, joist_depth), category="Joist trimmer", material="Structural softwood", color="framing", cut_length=end - start, section=section, notes="On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed", count_in_cutlist=True)
+
+        def fitted_stud_height(x: float) -> float:
+            """Studs that would hit the pipes stop below the joist trimmer."""
+            if opening and x < opening[1] and x + sw > opening[0]:
+                return joist_z - stud_z
+            return stud_height
 
         front_positions = self.stud_positions(width, sw, spacing)
         opening_start = door["x"]
@@ -301,9 +401,9 @@ class ModelBuilder:
         for index, x in enumerate(front_positions, start=1):
             if x + sw > opening_start - sw and x < opening_end + sw:
                 continue
-            self.add_box("Framing", f"Front stud {index:02d}", (x, y_front, stud_z), (sw, sd, stud_height), category="Stud", material="Structural softwood", color="framing", cut_length=stud_height, section=section, count_in_cutlist=True)
+            self.add_box("Framing", f"Front stud {index:02d}", (x, y_front, stud_z), (sw, sd, fitted_stud_height(x)), category="Stud", material="Structural softwood", color="framing", cut_length=fitted_stud_height(x), section=section, count_in_cutlist=True)
         for side, x in (("left", opening_start - sw), ("right", opening_end)):
-            self.add_box("Framing", f"Door {side} king stud", (x, y_front, stud_z), (sw, sd, stud_height), category="Stud", material="Structural softwood", color="framing", cut_length=stud_height, section=section, notes="Door rough opening provisional", count_in_cutlist=True)
+            self.add_box("Framing", f"Door {side} king stud", (x, y_front, stud_z), (sw, sd, fitted_stud_height(x)), category="Stud", material="Structural softwood", color="framing", cut_length=fitted_stud_height(x), section=section, notes="Door rough opening provisional", count_in_cutlist=True)
         header_z = door["height"]
         self.add_box("Framing", "Door header", (opening_start - sw, y_front, header_z), (door["width"] + 2 * sw, sd, sw), category="Header", material="Structural softwood", color="framing", cut_length=door["width"] + 2 * sw, section=section, notes="Size/detail provisional", count_in_cutlist=True)
 
@@ -313,11 +413,12 @@ class ModelBuilder:
             ("Right", x_right, self.stud_positions(depth, sw, spacing)),
         ):
             for index, position in enumerate(positions, start=1):
+                piece_height = fitted_stud_height(position) if wall_name == "Back" else stud_height
                 if wall_name == "Back":
-                    xyz, size = (position, fixed, stud_z), (sw, sd, stud_height)
+                    xyz, size = (position, fixed, stud_z), (sw, sd, piece_height)
                 else:
                     xyz, size = (fixed, position, stud_z), (sd, sw, stud_height)
-                self.add_box("Framing", f"{wall_name} stud {index:02d}", xyz, size, category="Stud", material="Structural softwood", color="framing", cut_length=stud_height, section=section, count_in_cutlist=True)
+                self.add_box("Framing", f"{wall_name} stud {index:02d}", xyz, size, category="Stud", material="Structural softwood", color="framing", cut_length=piece_height, section=section, count_in_cutlist=True)
 
         bench = self.p["benches"]
         slat_t = bench["slat_thickness"]
@@ -620,6 +721,23 @@ class ModelBuilder:
             "flat visible-cover geometry omits the tongue-and-groove profile"
         )
 
+        opening = self.pipe_opening()
+
+        def add_course(name: str, x: float, y: float, length: float, start: float, end: float):
+            """Add a front or back course, notched or split around the ceiling pipes."""
+            if not opening or end <= opening[2]:
+                self.add_external_cladding_board(name, (x, y, start), (length, thickness, end - start), length, notes)
+                return
+            sides = (("left of pipes", x, opening[0]), ("right of pipes", opening[1], x + length))
+            if start >= opening[2]:
+                for suffix, side_start, side_end in sides:
+                    self.add_external_cladding_board(f"{name} {suffix}", (side_start, y, start), (side_end - side_start, thickness, end - start), side_end - side_start, notes)
+                return
+            # One notched board: count it once, by the full-length strip below the notch.
+            self.add_external_cladding_board(name, (x, y, start), (length, thickness, opening[2] - start), length, notes + "; notch top edge around ceiling pipes")
+            for suffix, side_start, side_end in sides:
+                self.add_box("ExternalCladding", f"{name} notch {suffix}", (side_start, y, opening[2]), (side_end - side_start, thickness, end - opening[2]), category="External cladding board", material="Siberian larch", color="cladding_outside", notes="Upper part of the notched board below")
+
         course_count = math.ceil(layer_height / cover)
         for course in range(course_count):
             z_start = course * cover
@@ -627,13 +745,7 @@ class ModelBuilder:
             visible_height = z_end - z_start
             number = course + 1
 
-            self.add_external_cladding_board(
-                f"Back external larch board {number:02d}",
-                (outer_left, back_y, z_start),
-                (outer_width, thickness, visible_height),
-                outer_width,
-                notes,
-            )
+            add_course(f"Back external larch board {number:02d}", outer_left, back_y, outer_width, z_start, z_end)
             self.add_external_cladding_board(
                 f"Left external larch board {number:02d}",
                 (left_x, side_start, z_start),
@@ -667,13 +779,7 @@ class ModelBuilder:
                 )
             upper_start = max(z_start, door["height"])
             if z_end > upper_start:
-                self.add_external_cladding_board(
-                    f"Front header external larch board {number:02d}",
-                    (outer_left, front_y, upper_start),
-                    (outer_width, thickness, z_end - upper_start),
-                    outer_width,
-                    notes,
-                )
+                add_course(f"Front header external larch board {number:02d}", outer_left, front_y, outer_width, upper_start, z_end)
 
     @staticmethod
     def stock_piece_count(cut_lengths: list[float], stock_length: float) -> int:
@@ -772,7 +878,10 @@ class ModelBuilder:
         y_front = -inside_offset - sd
         y_back = depth + inside_offset
         cavity_bottom = sw
-        cavity_top = room["basement_clear_height"] - self.p["ceiling_attachment"]["rail_depth"]
+        # The insulated envelope stops at the top of the sauna ceiling, below the pipes.
+        cavity_top = room["interior_height"] + ceiling_build_up(self.p)
+        joist_z = cavity_top - self.p["ceiling"]["joist_depth"]
+        trimmer_obstructions = {name: [(start, end, joist_z, cavity_top)] for name, (start, end) in self.joist_trimmers().items()}
 
         opening_start = door["x"]
         opening_end = opening_start + door["width"]
@@ -785,7 +894,7 @@ class ModelBuilder:
         front_obstructions = [
             (opening_start, opening_end, cavity_bottom, door["height"]),
             (opening_start - sw, opening_end + sw, door["height"], door["height"] + sw),
-        ]
+        ] + trimmer_obstructions.get("Front", [])
         self.add_wall_insulation_bays(
             "Front",
             y_front,
@@ -803,7 +912,7 @@ class ModelBuilder:
             "Back",
             y_back,
             standard_bays_x,
-            [(0, width, upper_ledger_z, upper_ledger_z + ledger_height)],
+            [(0, width, upper_ledger_z, upper_ledger_z + ledger_height)] + trimmer_obstructions.get("Back", []),
             cavity_bottom,
             cavity_top,
         )
@@ -859,7 +968,7 @@ class ModelBuilder:
 
         self.build_internal_cladding()
         self.build_internal_battens()
-        self.add_layer("Foil", "Aluminium vapour barrier", inside + batten, foil, "Vapour barrier", "Sauna aluminium foil", "foil", layer_height=rail_bottom)
+        self.add_layer("Foil", "Aluminium vapour barrier", inside + batten, foil, "Vapour barrier", "Sauna aluminium foil", "foil", layer_height=height + inside + batten + foil)
         self.build_bay_insulation()
         self.build_external_cladding(rail_bottom)
 
@@ -869,11 +978,11 @@ class ModelBuilder:
         section = f"{int(joist['joist_width'])}x{int(joist['joist_depth'])}"
         joist_y = -(inside + batten)
         joist_length = depth + 2 * (inside + batten)
-        joist_z = rail_bottom - joist["joist_depth"]
+        joist_z = height + inside + batten
         for index, x in enumerate(self.stud_positions(width, joist["joist_width"], joist["joist_spacing"]), start=1):
-            self.add_box("CeilingFraming", f"Ceiling joist {index:02d}", (x, joist_y, joist_z), (joist["joist_width"], joist_length, joist["joist_depth"]), category="Ceiling joist", material="Structural softwood", color="framing", cut_length=joist_length, section=section, notes="Fits between ceiling rails; connection not designed", count_in_cutlist=True)
+            self.add_box("CeilingFraming", f"Ceiling joist {index:02d}", (x, joist_y, joist_z), (joist["joist_width"], joist_length, joist["joist_depth"]), category="Ceiling joist", material="Structural softwood", color="framing", cut_length=joist_length, section=section, notes="Hung from wall studs and joist trimmers below the pipes; connection not designed", count_in_cutlist=True)
 
-        structural_wall_area = 2 * (width + depth) * rail_bottom - self.p["door"]["width"] * self.p["door"]["height"]
+        foil_wall_area = 2 * (width + depth) * (height + inside + batten) - self.p["door"]["width"] * self.p["door"]["height"]
         ceiling_area = width * depth
         stock_length = wall["cladding_stock_length"]
         internal_stock_count = self.stock_piece_count(self.internal_cladding_cut_lengths, stock_length)
@@ -899,7 +1008,7 @@ class ModelBuilder:
                 {"item": "Combined Siberian larch estimate with allowance", "quantity": round(allowance_price, 2), "unit": "EUR", "basis": f"{allowance_stock_count} pieces at EUR {wall['cladding_price_per_piece_eur']:.2f}; shipping excluded"},
                 {"item": "Wall mineral wool 70 mm", "quantity": round(self.wall_insulation_area / 1_000_000, 2), "unit": "m2", "basis": "Modeled cavity area excluding framing, door, header and blocking; no waste"},
                 {"item": "Ceiling mineral wool 70 mm", "quantity": round(self.ceiling_insulation_area / 1_000_000, 2), "unit": "m2", "basis": "Modeled cavity area between joists; no waste"},
-                {"item": "Aluminium vapour barrier", "quantity": round((structural_wall_area + ceiling_area) / 1_000_000, 2), "unit": "m2", "basis": "Net area; overlaps and waste excluded"},
+                {"item": "Aluminium vapour barrier", "quantity": round((foil_wall_area + ceiling_area) / 1_000_000, 2), "unit": "m2", "basis": "Net area; overlaps and waste excluded"},
             ]
         )
 
@@ -1004,7 +1113,7 @@ class ModelBuilder:
         ceiling_top = room["interior_height"] + wall["internal_cladding_thickness"] + wall["internal_batten_depth"] + wall["insulation_depth"]
         remaining = room["basement_clear_height"] - ceiling_top
         self.quantities.append({"item": "Clear internal volume", "quantity": round(room["interior_width"] * room["interior_depth"] * room["interior_height"] / 1_000_000_000, 2), "unit": "m3", "basis": "Before benches and heater"})
-        self.quantities.append({"item": "Ceiling attachment zone to concrete", "quantity": round(remaining, 1), "unit": "mm", "basis": "Occupied by ceiling rails; not free clearance"})
+        self.quantities.append({"item": "Ceiling attachment zone to concrete", "quantity": round(remaining, 1), "unit": "mm", "basis": "Above the sauna ceiling build-up; contains ceiling rails and water pipes"})
 
         rail_bottom = room["basement_clear_height"] - self.p["ceiling_attachment"]["rail_depth"]
         derived_outer_width = room["interior_width"] + 2 * wall_build_up(self.p)
@@ -1024,7 +1133,7 @@ class ModelBuilder:
                 "status": "PASS" if ceiling_top <= rail_bottom else "FAIL",
                 "value": f"finish top {ceiling_top:.1f} mm; rail underside {rail_bottom:.1f} mm",
                 "requirement": "Ceiling build-up must not extend above rail underside",
-                "notes": "No tolerance or installation allowance remains",
+                "notes": f"{rail_bottom - ceiling_top:.0f} mm between ceiling build-up and rail underside",
             }
         )
         self.checks.append(
@@ -1056,41 +1165,274 @@ class ModelBuilder:
             }
         )
 
-        pipes = self.p["ceiling_pipes"]
-        pipe_soffit = pipes["centre_height"] - pipes["outer_diameter"] / 2
-        intrusion = max(0.0, rail_bottom - pipe_soffit)
+    def build_sauna_door_placeholder(self):
+        """Show the sauna door open at 90 degrees with its swing, like the room doors.
+
+        The hinge side is as seen from outside, facing the door.
+        """
+        door = self.p["door"]
+        if door["hinge"] not in ("left", "right"):
+            raise ValueError("Sauna door hinge must be 'left' or 'right'")
+        hinge_left = door["hinge"] == "left"
+        width, leaf = door["width"], door["leaf_thickness"]
+        front_y = -wall_build_up(self.p)
+        hinge_x = door["x"] if hinge_left else door["x"] + width
+        leaf_x = hinge_x if hinge_left else hinge_x - leaf
+        self.add_box("References", "Sauna door leaf", (leaf_x, front_y - width, 0), (leaf, width, door["height"]), category="Door placeholder", material="Not selected", color="room_door", notes="Shown open at 90 degrees; product and hinge side not selected")
+        swing = self.add_cylinder("References", "Sauna door swing", (hinge_x, front_y, 0), (0, 0, 1), 5, 2 * width, category="Reference only", material="Not applicable", color="reference", notes="Outward door swing area; hinge side provisional")
+        swing.Angle = 90
+        swing.Placement.Rotation = App.Rotation(App.Vector(0, 0, 1), 270 if hinge_left else 180)
+
+    def build_basement_room(self):
+        """Add the existing room around the sauna.
+
+        Room coordinates start at the inside north-west floor corner, with +x south
+        and +y east. Openings on the north and south walls are offset from the west
+        wall; openings on the west and east walls are offset from the north wall.
+        """
+        room, basement = self.p["room"], self.p["basement_room"]
+        length, width = basement["length_north_south"], basement["width_east_west"]
+        height, thickness = room["basement_clear_height"], basement["wall_thickness"]
+        position = basement["sauna_position"]
+        build_up = wall_build_up(self.p)
+        sauna_x = position["offset_from_north_wall"]
+        sauna_y = width - position["gap_to_east_wall"] - room["outer_depth"]
+        # The model origin stays at the sauna's clear interior corner.
+        origin_x, origin_y = -build_up - sauna_x, -build_up - sauna_y
+
+        def add_room_box(name, bounds, z, box_height, category, material, color, notes):
+            x_min, y_min, x_max, y_max = bounds
+            self.add_box("BasementRoom", name, (origin_x + x_min, origin_y + y_min, z), (x_max - x_min, y_max - y_min, box_height), category=category, material=material, color=color, notes=notes)
+
+        floor_thickness = basement["floor_thickness_display"]
+        add_room_box("Room tiled floor", (0, 0, length, width), -floor_thickness, floor_thickness, "Existing building", "Tiled floor", "room_floor", "Display thickness only; falls and drains not surveyed")
+
+        # Wall: (runs along x, coordinate of inside face, direction out of the room, clear span)
+        walls = {
+            "north": (False, 0, -1, width),
+            "south": (False, length, 1, width),
+            "west": (True, 0, -1, length),
+            "east": (True, width, 1, length),
+        }
+
+        def plan_bounds(wall_name, start, end, near, far):
+            """Plan rectangle from a range along a wall and distances outwards from its inside face."""
+            along_x, face, outward, _ = walls[wall_name]
+            low, high = sorted((face + outward * near, face + outward * far))
+            return (start, low, end, high) if along_x else (low, start, high, end)
+
+        openings = [{"sill_height": 0, "kind": "door", **door} for door in basement["doors"]]
+        openings += [{"kind": "window", **window} for window in basement["windows"]]
+        if unknown := {opening["wall"] for opening in openings} - set(walls):
+            raise ValueError(f"Unknown basement wall names: {sorted(unknown)}")
+
+        for wall_name, (along_x, _, _, span) in walls.items():
+            # The west and east walls carry the corners.
+            cursor = -thickness if along_x else 0
+            wall_end = span + thickness if along_x else span
+            clear_from = 0
+            label = f"Room {wall_name} wall"
+            wall_style = ("Existing building", "Existing masonry", "room_wall", "Thickness from plan; clear height provisional")
+            wall_openings = sorted((opening for opening in openings if opening["wall"] == wall_name), key=lambda opening: opening["offset"])
+            for index, opening in enumerate(wall_openings, start=1):
+                start, end = opening["offset"], opening["offset"] + opening["width"]
+                top = opening["sill_height"] + opening["height"]
+                if start < clear_from or end > span or top > height:
+                    raise ValueError(f"{opening['name']} overlaps another opening or does not fit in the {wall_name} wall")
+                if start > cursor:
+                    add_room_box(f"{label} pier {index:02d}", plan_bounds(wall_name, cursor, start, 0, thickness), 0, height, *wall_style)
+                if opening["sill_height"] > 0:
+                    add_room_box(f"{label} below {opening['name']}", plan_bounds(wall_name, start, end, 0, thickness), 0, opening["sill_height"], *wall_style)
+                if top < height:
+                    add_room_box(f"{label} above {opening['name']}", plan_bounds(wall_name, start, end, 0, thickness), top, height - top, *wall_style)
+                cursor = clear_from = end
+            if cursor < wall_end:
+                add_room_box(f"{label} pier {len(wall_openings) + 1:02d}", plan_bounds(wall_name, cursor, wall_end, 0, thickness), 0, height, *wall_style)
+
+        leaf = basement["door_leaf_thickness"]
+        swings_into_room = {}
+        for opening in openings:
+            wall_name = opening["wall"]
+            along_x, face, outward, _ = walls[wall_name]
+            start, end = opening["offset"], opening["offset"] + opening["width"]
+            if opening["hinge"] not in ("start", "end") or opening["swing"] not in ("in", "out"):
+                raise ValueError(f"{opening['name']} needs hinge 'start' or 'end' and swing 'in' or 'out'")
+            hinge_at_start, swings_in = opening["hinge"] == "start", opening["swing"] == "in"
+            near = 0 if swings_in else thickness
+            far = -opening["width"] if swings_in else thickness + opening["width"]
+            leaf_range = (start, start + leaf) if hinge_at_start else (end - leaf, end)
+            if opening["kind"] == "window":
+                leaf_style = ("Window placeholder", "room_window", "Shown open at 90 degrees, hinged at the wall face; sill, height and reveal not surveyed")
+            else:
+                leaf_style = ("Door placeholder", "room_door", "Shown open at 90 degrees as on plan; height not surveyed")
+            add_room_box(f"Room {opening['name']} leaf", plan_bounds(wall_name, *leaf_range, near, far), opening["sill_height"], opening["height"], "Existing building", *leaf_style)
+
+            swing_bounds = plan_bounds(wall_name, start, end, near, far)
+            if swings_in:
+                swings_into_room[opening["name"]] = swing_bounds
+            hinge_along, hinge_across = (start if hinge_at_start else end), face + outward * near
+            closed_sign, open_sign = (1 if hinge_at_start else -1), (-outward if swings_in else outward)
+            hinge_xy, signs = ((hinge_along, hinge_across), (closed_sign, open_sign)) if along_x else ((hinge_across, hinge_along), (open_sign, closed_sign))
+            swing = self.add_cylinder("References", f"Room {opening['name']} swing", (origin_x + hinge_xy[0], origin_y + hinge_xy[1], opening["sill_height"]), (0, 0, 1), 5, 2 * opening["width"], category="Reference only", material="Not applicable", color="reference", notes="Swing area; positions scaled from plan")
+            swing.Angle = 90
+            swing.Placement.Rotation = App.Rotation(App.Vector(0, 0, 1), {(1, 1): 0, (-1, 1): 90, (-1, -1): 180, (1, -1): 270}[signs])
+
+        sauna = (sauna_x, sauna_y, sauna_x + room["outer_width"], sauna_y + room["outer_depth"])
+        gaps = {"north": sauna[0], "south": length - sauna[2], "west": sauna[1], "east": width - sauna[3]}
         self.checks.append(
             {
-                "check": "Ceiling pipe versus framing zone",
-                "status": "REVIEW" if intrusion > 0 else "PASS",
-                "value": f"placeholder soffit {pipe_soffit:.1f} mm; intrusion {intrusion:.1f} mm",
-                "requirement": "Measured services must clear or be framed around",
-                "notes": "Pipe positions and insulated diameters are placeholders",
+                "check": "Sauna within basement room",
+                "status": "PASS" if min(gaps.values()) >= 0 else "FAIL",
+                "value": "; ".join(f"{name} {gap:.0f} mm" for name, gap in gaps.items()),
+                "requirement": f"Finished outside footprint inside {length:.0f} x {width:.0f} mm room",
+                "notes": "Provisional position; gaps are from finished sauna cladding to room walls",
             }
         )
-        if pipes["axis"] == "x":
-            pipe_length = room["interior_width"] + 400
-            pipe_direction = (1, 0, 0)
-            pipe_origins = [(-200, centre_y, pipes["centre_height"]) for centre_y in pipes["centre_y"]]
-        elif pipes["axis"] == "y":
-            pipe_length = room["interior_depth"] + 400
-            pipe_direction = (0, 1, 0)
-            pipe_origins = [(centre_x, -200, pipes["centre_height"]) for centre_x in pipes["centre_x"]]
-        else:
-            raise ValueError(f"Unsupported ceiling pipe axis: {pipes['axis']}")
-        for index, origin in enumerate(pipe_origins, start=1):
-            self.add_cylinder(
-                "CeilingServices",
-                f"Insulated ceiling pipe placeholder {index}",
-                origin,
-                pipe_direction,
-                pipe_length,
-                pipes["outer_diameter"],
-                category="Reference only",
-                material="Insulated water pipe placeholder",
-                color="pipe",
-                notes="Survey centreline, direction, insulated diameter, hangers and valves",
+        door = self.p["door"]
+        sauna_door_x = sauna_x + build_up + door["x"]
+        sauna_door = (sauna_door_x, sauna_y - door["width"], sauna_door_x + door["width"], sauna_y)
+        clashes = [f"sauna / {name}" for name, bounds in swings_into_room.items() if rectangles_overlap(sauna, bounds)]
+        clashes += [f"sauna door / {name}" for name, bounds in swings_into_room.items() if rectangles_overlap(sauna_door, bounds)]
+        if sauna_door[1] < 0:
+            clashes.append("sauna door / west wall")
+        self.checks.append(
+            {
+                "check": "Sauna and door or window swings in basement room",
+                "status": "FAIL" if clashes else "PASS",
+                "value": "; ".join(clashes) or "no clashes",
+                "requirement": "Sauna, its outward-opening door and inward-opening room doors and window must not overlap",
+                "notes": "Square swing envelopes; room openings scaled from plan to about +/-50 mm",
+            }
+        )
+        self.build_room_services((origin_x, origin_y), sauna)
+
+    def build_room_services(self, origin: tuple[float, float], sauna: tuple[float, float, float, float]):
+        """Add the shower, sink and hot/cold pipes in the room coordinates of build_basement_room."""
+        basement = self.p["basement_room"]
+        width, height = basement["width_east_west"], self.p["room"]["basement_clear_height"]
+        shower, sink, pipes = basement["shower"], basement["sink"], basement["water_pipes"]
+        group = "RoomServices"
+        notes = "Estimated from photos or description; not surveyed"
+
+        def add_fixture(name, bounds, z, box_height, color, category="Existing fixture placeholder"):
+            x_min, y_min, x_max, y_max = bounds
+            self.add_box(group, name, (origin[0] + x_min, origin[1] + y_min, z), (x_max - x_min, y_max - y_min, box_height), category=category, material="Existing fixture", color=color, notes=notes)
+
+        shower_bounds = (0, width - shower["width_east_west"], shower["length_north_south"], width)
+        add_fixture("Room shower tray", shower_bounds, 0, shower["tray_height"], "sanitary")
+        add_fixture("Room shower enclosure", shower_bounds, shower["tray_height"], shower["enclosure_height"] - shower["tray_height"], "room_window")
+        sink_start = shower_bounds[2] + sink["gap_to_shower"]
+        sink_bounds = (sink_start, width - sink["projection"], sink_start + sink["width"], width)
+        add_fixture("Room sink", sink_bounds, sink["rim_height"] - sink["body_height"], sink["body_height"], "sanitary")
+        radiator = basement["radiator"]
+        radiator_start = radiator["from_west_wall"]
+        room_length = basement["length_north_south"]
+        radiator_bounds = (room_length - radiator["projection"], radiator_start, room_length, radiator_start + radiator["length"])
+        add_fixture("Room radiator", radiator_bounds, radiator["bottom_height"], radiator["height"], "sanitary")
+        lights = basement["ceiling_lights"]
+        light_bounds = []
+        for light in lights["lights"]:
+            if light["axis"] not in ("north-south", "east-west"):
+                raise ValueError(f"{light['name']} needs axis 'north-south' or 'east-west'")
+            along_x = light["axis"] == "north-south"
+            x, y = light["from_north_wall"], light["from_west_wall"]
+            bounds = (x, y, x + (light["length"] if along_x else lights["width"]), y + (lights["width"] if along_x else light["length"]))
+            add_fixture(f"Room {light['name']}", bounds, height - lights["depth"], lights["depth"], "light")
+            light_bounds.append((light["name"].lower(), bounds))
+        drain = basement["floor_drain"]
+        drain_x, drain_y, drain_half = drain["centre_from_north_wall"], width - drain["centre_from_east_wall"], drain["size"] / 2
+        drain_bounds = (drain_x - drain_half, drain_y - drain_half, drain_x + drain_half, drain_y + drain_half)
+        add_fixture("Room floor drain", drain_bounds, 0, 3, "heater")
+
+        bare, insulated = pipes["bare_diameter"], pipes["ceiling_insulated_diameter"]
+        if pipes["wall_spacing"] < bare or pipes["ceiling_spacing"] < insulated:
+            raise ValueError("Water pipe spacing must be at least the pipe outer diameter")
+        radius = bare / 2
+        pipe_y = width - pipes["wall_clearance"] - radius
+        ceiling_z = height - pipes["ceiling_clearance"] - insulated / 2
+        end_y = -basement["wall_thickness"] - pipes["extension_past_west_wall"]
+        build_up = wall_build_up(self.p)
+        cabin = (sauna[0] + build_up, sauna[2] - build_up)
+        obstructions = [name for name, bounds in (("shower", shower_bounds), ("sink", sink_bounds), ("floor drain", drain_bounds), ("radiator", radiator_bounds), *light_bounds) if rectangles_overlap(sauna, bounds)]
+        for name, bounds, access in (("shower", shower_bounds, shower["front_access"]), ("sink", sink_bounds, sink["front_access"])):
+            blocked = min(sauna[2], bounds[2]) - max(sauna[0], bounds[0])
+            if rectangles_overlap(sauna, (bounds[0], bounds[1] - access, bounds[2], bounds[1])):
+                obstructions.append(f"{blocked:.0f} mm of {name} front access")
+        ceiling_crossings = []
+        # Hot runs above cold on the wall and rises first, so the pipes never cross.
+        for service, color, side in (("hot", "hot_water", 1), ("cold", "cold_water", -1)):
+            wall_z = pipes["wall_run_height"] + side * pipes["wall_spacing"] / 2
+            riser_x = pipes["riser_from_north_wall"] - side * pipes["ceiling_spacing"] / 2
+            start_x = pipes["start_from_north_wall"]
+            # Legs extend by one bare radius into each bend so the corners close.
+            legs = (
+                ("wall run", (start_x, pipe_y, wall_z), (1, 0, 0), riser_x - start_x + radius, bare),
+                ("riser", (riser_x, pipe_y, wall_z - radius), (0, 0, 1), ceiling_z - wall_z + 2 * radius, bare),
+                ("insulated ceiling run", (riser_x, pipe_y + radius, ceiling_z), (0, -1, 0), pipe_y + radius - end_y, insulated),
             )
+            for leg, (x, y, z), direction, length, diameter in legs:
+                is_ceiling = diameter == insulated
+                self.add_cylinder(group, f"Room {service} water {leg}", (origin[0] + x, origin[1] + y, z), direction, length, diameter, category="Existing services placeholder", material="Insulated metal water pipe" if is_ceiling else "Bare metal water pipe", color=color, transparency=35 if is_ceiling else None, notes="Route from owner's description; diameter and offsets not surveyed")
+            # The sauna runs from floor to concrete, so a plan overlap is a clash at any height.
+            if rectangles_overlap(sauna, (start_x, pipe_y - radius, riser_x + radius, pipe_y + radius)):
+                obstructions.append(f"{service} water wall run")
+            if rectangles_overlap(sauna, (riser_x - radius, pipe_y - radius, riser_x + radius, pipe_y + radius)):
+                obstructions.append(f"{service} water riser")
+            pipe_x = (riser_x - insulated / 2, riser_x + insulated / 2)
+            if rectangles_overlap(sauna, (pipe_x[0], end_y, pipe_x[1], pipe_y)):
+                inside = cabin[0] <= pipe_x[0] and pipe_x[1] <= cabin[1]
+                ceiling_crossings.append(f"{service} {'between side walls' if inside else 'runs along a side wall'}")
+
+        cold_z = pipes["wall_run_height"] - pipes["wall_spacing"] / 2
+        cold_riser_x = pipes["riser_from_north_wall"] + pipes["ceiling_spacing"] / 2
+        hot_riser_x = pipes["riser_from_north_wall"] - pipes["ceiling_spacing"] / 2
+        stub_end_x = cold_riser_x + pipes["cold_stub_past_riser"]
+        self.add_cylinder(group, "Room cold water stub past riser", (origin[0] + cold_riser_x, origin[1] + pipe_y, cold_z), (1, 0, 0), pipes["cold_stub_past_riser"], bare, category="Existing services placeholder", material="Bare metal water pipe", color="cold_water", notes="Continues from the T at the cold riser; formerly for a washing machine")
+        cold_tap_x = pipes["cold_tap_from_north_wall"]
+        body, spout = 50, 60
+        for name, x in (("Room cold tap beside sink", cold_tap_x), ("Room cold stub end valve", stub_end_x)):
+            add_fixture(f"{name} body", (x - body / 2, pipe_y - radius - body, x + body / 2, pipe_y + radius), cold_z - body / 2, body, "heater")
+            self.add_cylinder(group, f"{name} outlet", (origin[0] + x, origin[1] + pipe_y - radius - body / 2, cold_z - body / 2), (0, 0, -1), spout, 24, category="Existing fixture placeholder", material="Existing fixture", color="heater", notes="Former washing-machine connection; " + notes)
+        if rectangles_overlap(sauna, (pipes["start_from_north_wall"], pipe_y - radius - body, stub_end_x + body / 2, pipe_y + radius)):
+            obstructions.append("cold taps or stub")
+
+        tap_x, tap_front, tap_size = sink["tap_from_north_wall"], pipe_y - radius, 60
+        tap_z = pipes["wall_run_height"] - pipes["wall_spacing"] / 2
+        add_fixture("Room sink tap body", (tap_x - tap_size / 2, tap_front - tap_size, tap_x + tap_size / 2, tap_front + radius), tap_z, pipes["wall_spacing"], "heater")
+        self.add_cylinder(group, "Room sink tap spout", (origin[0] + tap_x, origin[1] + tap_front - tap_size, tap_z + 15), (0, -1, 0), 120, 24, category="Existing fixture placeholder", material="Existing fixture", color="heater", notes=notes)
+
+        self.checks.append(
+            {
+                "check": "Sauna versus shower, sink and wall pipes",
+                "status": "REVIEW" if obstructions else "PASS",
+                "value": "obstructs: " + "; ".join(obstructions) if obstructions else "no obstructions",
+                "requirement": "Sauna must clear the existing fixtures, the space in front of them, and the pipes on the wall",
+                "notes": f"Wall pipes need {pipes['wall_clearance'] + bare:.0f} mm behind the sauna; dimensions estimated from photos",
+            }
+        )
+        fittings = {"sink tap": tap_x, "cold tap": cold_tap_x, "hot riser bend": hot_riser_x, "cold riser T": cold_riser_x, "cold stub valve": stub_end_x}
+        behind = [f"{name} {x - sauna[0]:.0f} mm from north end, {sauna[2] - x:.0f} mm from south end" for name, x in fittings.items() if sauna[0] < x < sauna[2]]
+        self.checks.append(
+            {
+                "check": "Access to wall pipe connections behind sauna",
+                "status": "REVIEW" if behind else "PASS",
+                "value": "; ".join(behind) or "no connections behind sauna",
+                "requirement": "Keep valves, taps and joints reachable for repair",
+                "notes": f"Rear gap {width - sauna[3]:.0f} mm; {width - sauna[3] - pipes['wall_clearance'] - bare:.0f} mm in front of the pipes; the sink restricts access from the north end",
+            }
+        )
+        soffit = ceiling_pipe_soffit(self.p)
+        ceiling_top = self.p["room"]["interior_height"] + ceiling_build_up(self.p)
+        framed = not ceiling_crossings or self.pipe_opening() is not None
+        self.checks.append(
+            {
+                "check": "Ceiling pipes versus sauna framing",
+                "status": "PASS" if framed and soffit > ceiling_top else "REVIEW",
+                "value": f"pipe soffit {soffit:.0f} mm; sauna ceiling build-up top {ceiling_top:.0f} mm; " + ("; ".join(ceiling_crossings) or "pipes clear of sauna"),
+                "requirement": "Pipes pass above the sauna ceiling and through framed openings in the front and back walls",
+                "notes": "Room height, pipe positions and insulated diameter estimated from photos",
+            }
+        )
 
     def write_schedules(self):
         OUTPUT_DIR.mkdir(exist_ok=True)
@@ -1158,7 +1500,8 @@ class ModelBuilder:
             ("Benches", "10 Benches"),
             ("Heater", "11 Heater placeholder"),
             ("HeaterGuard", "12 Heater guard placeholder"),
-            ("CeilingServices", "90 Ceiling pipe placeholders"),
+            ("BasementRoom", "80 Existing basement room"),
+            ("RoomServices", "81 Room fixtures and water pipes"),
             ("References", "99 Reference / keep-clear volumes"),
         ):
             self.group(name, label)
@@ -1168,6 +1511,8 @@ class ModelBuilder:
         self.build_benches()
         self.build_heater_placeholder()
         self.build_reference_geometry()
+        self.build_sauna_door_placeholder()
+        self.build_basement_room()
         self.write_schedules()
         self.save_and_export()
 

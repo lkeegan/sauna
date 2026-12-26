@@ -7,8 +7,131 @@
   "room": {
     "outer_width": 2100,
     "outer_depth": 1800,
-    "interior_height": 1946,
-    "basement_clear_height": 2100
+    "interior_height": "auto",
+    "basement_clear_height": 2280
+  },
+  "basement_room": {
+    "name": "Wasch-/Trockenraum",
+    "status": "plan size confirmed; openings scaled from the plan; heights are placeholders",
+    "length_north_south": 5440,
+    "width_east_west": 3500,
+    "wall_thickness": 300,
+    "floor_thickness_display": 10,
+    "door_leaf_thickness": 40,
+    "doors": [
+      {
+        "name": "Flur door",
+        "wall": "north",
+        "offset": 380,
+        "width": 800,
+        "height": 2000,
+        "hinge": "start",
+        "swing": "in"
+      },
+      {
+        "name": "Exterior stair door",
+        "wall": "south",
+        "offset": 110,
+        "width": 900,
+        "height": 2000,
+        "hinge": "start",
+        "swing": "in"
+      },
+      {
+        "name": "Keller Einlieger door",
+        "wall": "west",
+        "offset": 1800,
+        "width": 880,
+        "height": 2000,
+        "hinge": "end",
+        "swing": "out"
+      }
+    ],
+    "windows": [
+      {
+        "name": "Light-shaft window",
+        "wall": "south",
+        "offset": 1760,
+        "width": 1000,
+        "sill_height": 1200,
+        "height": 800,
+        "hinge": "end",
+        "swing": "in"
+      }
+    ],
+    "shower": {
+      "status": "estimated from photos; north-east corner",
+      "length_north_south": 1170,
+      "width_east_west": 800,
+      "front_access": 700,
+      "tray_height": 350,
+      "enclosure_height": 2000
+    },
+    "sink": {
+      "status": "proposed smaller replacement; the existing cabinet is about 980 x 560 mm",
+      "gap_to_shower": 50,
+      "width": 900,
+      "projection": 450,
+      "front_access": 700,
+      "rim_height": 850,
+      "body_height": 850,
+      "tap_from_north_wall": 1740
+    },
+    "floor_drain": {
+      "status": "estimated from the edge of one photo; size not visible",
+      "centre_from_north_wall": 1880,
+      "centre_from_east_wall": 1900,
+      "size": 150
+    },
+    "ceiling_lights": {
+      "status": "estimated from photos",
+      "width": 100,
+      "depth": 80,
+      "lights": [
+        {
+          "name": "Ceiling light 1",
+          "from_north_wall": 1560,
+          "from_west_wall": 1750,
+          "length": 1240,
+          "axis": "north-south"
+        },
+        {
+          "name": "Ceiling light 2",
+          "from_north_wall": 4350,
+          "from_west_wall": 1235,
+          "length": 1240,
+          "axis": "east-west"
+        }
+      ]
+    },
+    "radiator": {
+      "status": "estimated from photos; partly hidden by furniture",
+      "from_west_wall": 1850,
+      "length": 1100,
+      "projection": 150,
+      "bottom_height": 150,
+      "height": 600
+    },
+    "water_pipes": {
+      "status": "route described by owner; positions estimated from photos",
+      "bare_diameter": 22,
+      "wall_spacing": 100,
+      "wall_clearance": 30,
+      "wall_run_height": 1230,
+      "start_from_north_wall": 700,
+      "riser_from_north_wall": 3495,
+      "cold_tap_from_north_wall": 2460,
+      "cold_stub_past_riser": 500,
+      "ceiling_insulated_diameter": 100,
+      "ceiling_spacing": 115,
+      "ceiling_clearance": 30,
+      "extension_past_west_wall": 300
+    },
+    "sauna_position": {
+      "status": "provisional",
+      "offset_from_north_wall": 2200,
+      "gap_to_east_wall": 500
+    }
   },
   "wall": {
     "stud_width": 45,
@@ -34,6 +157,8 @@
     "width": 700,
     "height": 1900,
     "position": "centered",
+    "hinge": "right",
+    "leaf_thickness": 40,
     "frame_width": 45
   },
   "benches": {
@@ -68,20 +193,11 @@
   "ceiling": {
     "joist_width": 45,
     "joist_depth": 70,
-    "joist_spacing": 600
+    "joist_spacing": 600,
+    "pipe_clearance": 20
   },
   "ceiling_attachment": {
     "rail_width": 70,
     "rail_depth": 45
-  },
-  "ceiling_pipes": {
-    "status": "position and size are placeholders",
-    "axis": "y",
-    "outer_diameter": 160,
-    "centre_height": 2060,
-    "centre_x": [
-      300,
-      520
-    ]
   }
 }
