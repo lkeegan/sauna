@@ -9,12 +9,13 @@ Back ceiling anchor rail left part,CeilingAttachment,Ceiling attachment rail,Str
 Back ceiling anchor rail right part,CeilingAttachment,Ceiling attachment rail,Structural softwood,45x70,714.5,1,Flat to reinforced concrete; anchors and joints not designed; interrupted for ceiling pipes
 Left ceiling anchor rail,CeilingAttachment,Ceiling attachment rail,Structural softwood,45x70,1544,1,Flat to reinforced concrete; anchors and joints not designed
 Right ceiling anchor rail,CeilingAttachment,Ceiling attachment rail,Structural softwood,45x70,1544,1,Flat to reinforced concrete; anchors and joints not designed
-Front joist trimmer,Framing,Joist trimmer,Structural softwood,45x70,1280.0,1,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
+Front joist trimmer,Framing,Joist trimmer,Structural softwood,45x70,745.0,1,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
 Back joist trimmer,Framing,Joist trimmer,Structural softwood,45x70,1225.0,1,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
 Front stud 01,Framing,Stud,Structural softwood,45x70,2190,1,
-Front stud 04,Framing,Stud,Structural softwood,45x70,2190,1,
+Front stud 02,Framing,Stud,Structural softwood,45x70,2190,1,
 Door left king stud,Framing,Stud,Structural softwood,45x70,2190,1,Door rough opening provisional
 Door right king stud,Framing,Stud,Structural softwood,45x70,2014,1,Door rough opening provisional
+Door hinge post,Framing,Stud,Structural softwood,45x70,2190,1,Screw to the king stud along its full height; both carry the hinge pin plates
 Door header,Framing,Header,Structural softwood,45x70,790,1,Size/detail provisional
 Back stud 01,Framing,Stud,Structural softwood,45x70,2190,1,
 Back stud 02,Framing,Stud,Structural softwood,45x70,2190,1,
@@ -220,12 +221,12 @@ Back external larch board 01,ExternalCladding,External cladding board,Siberian l
 Left external larch board 01,ExternalCladding,External cladding board,Siberian larch,19x90,1976,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Right external larch board 01,ExternalCladding,External cladding board,Siberian larch,19x90,1976,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Front left external larch board 01,ExternalCladding,External cladding board,Siberian larch,19x90,753.0,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
-Front right external larch board 01,ExternalCladding,External cladding board,Siberian larch,19x90,753.0,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Front right external larch board 01,ExternalCladding,External cladding board,Siberian larch,19x90,753.0,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile; notch for the hinge pin plate"
 Back external larch board 02,ExternalCladding,External cladding board,Siberian larch,19x90,2168,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Left external larch board 02,ExternalCladding,External cladding board,Siberian larch,19x90,1976,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Right external larch board 02,ExternalCladding,External cladding board,Siberian larch,19x90,1976,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Front left external larch board 02,ExternalCladding,External cladding board,Siberian larch,19x90,753.0,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
-Front right external larch board 02,ExternalCladding,External cladding board,Siberian larch,19x90,753.0,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Front right external larch board 02,ExternalCladding,External cladding board,Siberian larch,19x90,753.0,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile; notch for the hinge pin plate"
 Back external larch board 03,ExternalCladding,External cladding board,Siberian larch,19x90,2168,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Left external larch board 03,ExternalCladding,External cladding board,Siberian larch,19x90,1976,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Right external larch board 03,ExternalCladding,External cladding board,Siberian larch,19x90,1976,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
@@ -330,12 +331,12 @@ Back external larch board 23,ExternalCladding,External cladding board,Siberian l
 Left external larch board 23,ExternalCladding,External cladding board,Siberian larch,19x90,1976,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Right external larch board 23,ExternalCladding,External cladding board,Siberian larch,19x90,1976,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Front left external larch board 23,ExternalCladding,External cladding board,Siberian larch,19x90,753.0,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
-Front right external larch board 23,ExternalCladding,External cladding board,Siberian larch,19x90,753.0,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Front right external larch board 23,ExternalCladding,External cladding board,Siberian larch,19x90,753.0,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile; notch for the hinge pin plate"
 Back external larch board 24,ExternalCladding,External cladding board,Siberian larch,19x90,2168,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Left external larch board 24,ExternalCladding,External cladding board,Siberian larch,19x90,1976,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Right external larch board 24,ExternalCladding,External cladding board,Siberian larch,19x90,1976,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Front left external larch board 24,ExternalCladding,External cladding board,Siberian larch,19x90,753.0,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
-Front right external larch board 24,ExternalCladding,External cladding board,Siberian larch,19x90,753.0,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Front right external larch board 24,ExternalCladding,External cladding board,Siberian larch,19x90,753.0,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile; notch for the hinge pin plate"
 Front header external larch board 24,ExternalCladding,External cladding board,Siberian larch,19x90,2206,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Back external larch board 25,ExternalCladding,External cladding board,Siberian larch,19x90,2168,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Left external larch board 25,ExternalCladding,External cladding board,Siberian larch,19x90,1976,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
@@ -355,6 +356,10 @@ Left external larch board 28,ExternalCladding,External cladding board,Siberian l
 Right external larch board 28,ExternalCladding,External cladding board,Siberian larch,19x90,1976,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Front header external larch board 28 left of pipes,ExternalCladding,External cladding board,Siberian larch,19x90,1217.5,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Front header external larch board 28 right of pipes,ExternalCladding,External cladding board,Siberian larch,19x90,733.5,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Door edge strip latch side,Door,Door edge strip,Siberian larch,19x40,1833,1,"Flat face for the door seal, flush with the inner boards"
+Door edge strip hinge side,Door,Door edge strip,Siberian larch,19x40,1833,1,"Flat face for the door seal, flush with the inner boards"
+Door edge strip bottom,Door,Door edge strip,Siberian larch,19x40,596.0,1,"Flat face for the door seal, flush with the inner boards"
+Door edge strip top,Door,Door edge strip,Siberian larch,19x40,596.0,1,"Flat face for the door seal, flush with the inner boards"
 Door outer larch board 01,Door,Door cladding board,Siberian larch,19x90,692.0,1,Door board aligned with the wall courses
 Door outer larch board 02,Door,Door cladding board,Siberian larch,19x90,692.0,1,Door board aligned with the wall courses
 Door outer larch board 03,Door,Door cladding board,Siberian larch,19x90,692.0,1,Door board aligned with the wall courses
@@ -394,62 +399,62 @@ Door outer larch board 21 right of window,Door,Door cladding board,Siberian larc
 Door outer larch board 22,Door,Door cladding board,Siberian larch,19x90,692.0,1,Door board aligned with the wall courses
 Door outer larch board 23,Door,Door cladding board,Siberian larch,19x90,692.0,1,Door board aligned with the wall courses
 Door outer larch board 24,Door,Door cladding board,Siberian larch,19x90,692.0,1,Door board aligned with the wall courses
-Door inner larch board 01,Door,Door cladding board,Siberian larch,19x90,680.0,1,Door board aligned with the wall courses
-Door inner larch board 02,Door,Door cladding board,Siberian larch,19x90,680.0,1,Door board aligned with the wall courses
-Door inner larch board 03,Door,Door cladding board,Siberian larch,19x90,680.0,1,Door board aligned with the wall courses
-Door inner larch board 04,Door,Door cladding board,Siberian larch,19x90,680.0,1,Door board aligned with the wall courses
-Door inner larch board 05,Door,Door cladding board,Siberian larch,19x90,680.0,1,Door board aligned with the wall courses
-Door inner larch board 06,Door,Door cladding board,Siberian larch,19x90,680.0,1,Door board aligned with the wall courses; notched for the window
-Door inner larch board 07 left of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 07 right of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 08 left of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 08 right of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 09 left of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 09 right of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 10 left of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 10 right of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 11 left of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 11 right of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 12 left of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 12 right of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 13 left of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 13 right of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 14 left of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 14 right of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 15 left of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 15 right of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 16 left of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 16 right of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 17 left of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 17 right of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 18 left of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 18 right of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 19 left of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 19 right of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 20 left of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 20 right of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 21 left of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 21 right of window,Door,Door cladding board,Siberian larch,19x90,225.0,1,Door board aligned with the wall courses
-Door inner larch board 22,Door,Door cladding board,Siberian larch,19x90,680.0,1,Door board aligned with the wall courses; notched for the window
-Door inner larch board 23,Door,Door cladding board,Siberian larch,19x90,680.0,1,Door board aligned with the wall courses
-Door inner larch board 24,Door,Door cladding board,Siberian larch,19x90,680.0,1,Door board aligned with the wall courses
-Door latch stile,Door,Door frame member,Structural softwood,45x70,1835,1,"Straight, dry timber; joints and bracing against sagging not designed"
-Door hinge stile,Door,Door frame member,Structural softwood,45x70,1835,1,"Straight, dry timber; joints and bracing against sagging not designed"
-Door bottom rail,Door,Door frame member,Structural softwood,45x70,540.0,1,"Straight, dry timber; joints and bracing against sagging not designed"
-Door top rail,Door,Door frame member,Structural softwood,45x70,540.0,1,"Straight, dry timber; joints and bracing against sagging not designed"
-Door window mullion latch side,Door,Door frame member,Structural softwood,45x45,1695,1,"Straight, dry timber; joints and bracing against sagging not designed"
-Door window mullion hinge side,Door,Door frame member,Structural softwood,45x45,1695,1,"Straight, dry timber; joints and bracing against sagging not designed"
+Door inner larch board 01,Door,Door cladding board,Siberian larch,19x90,596.0,1,Door board aligned with the wall courses
+Door inner larch board 02,Door,Door cladding board,Siberian larch,19x90,596.0,1,Door board aligned with the wall courses
+Door inner larch board 03,Door,Door cladding board,Siberian larch,19x90,596.0,1,Door board aligned with the wall courses
+Door inner larch board 04,Door,Door cladding board,Siberian larch,19x90,596.0,1,Door board aligned with the wall courses
+Door inner larch board 05,Door,Door cladding board,Siberian larch,19x90,596.0,1,Door board aligned with the wall courses; notched for the window
+Door inner larch board 06 left of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 06 right of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 07 left of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 07 right of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 08 left of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 08 right of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 09 left of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 09 right of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 10 left of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 10 right of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 11 left of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 11 right of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 12 left of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 12 right of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 13 left of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 13 right of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 14 left of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 14 right of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 15 left of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 15 right of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 16 left of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 16 right of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 17 left of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 17 right of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 18 left of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 18 right of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 19 left of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 19 right of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 20 left of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 20 right of window,Door,Door cladding board,Siberian larch,19x90,183.0,1,Door board aligned with the wall courses
+Door inner larch board 21,Door,Door cladding board,Siberian larch,19x90,596.0,1,Door board aligned with the wall courses; notched for the window
+Door inner larch board 22,Door,Door cladding board,Siberian larch,19x90,596.0,1,Door board aligned with the wall courses
+Door latch stile,Door,Door frame member,Structural softwood,45x70,1833,1,"Straight, dry timber; joints and bracing against sagging not designed"
+Door hinge stile,Door,Door frame member,Structural softwood,45x70,1833,1,"Straight, dry timber; joints and bracing against sagging not designed"
+Door bottom rail,Door,Door frame member,Structural softwood,45x70,536.0,1,"Straight, dry timber; joints and bracing against sagging not designed"
+Door top rail,Door,Door frame member,Structural softwood,45x70,536.0,1,"Straight, dry timber; joints and bracing against sagging not designed"
+Door window mullion latch side,Door,Door frame member,Structural softwood,45x45,1693,1,"Straight, dry timber; joints and bracing against sagging not designed"
+Door window mullion hinge side,Door,Door frame member,Structural softwood,45x45,1693,1,"Straight, dry timber; joints and bracing against sagging not designed"
 Door window trimmer below,Door,Door frame member,Structural softwood,45x45,230.0,1,"Straight, dry timber; joints and bracing against sagging not designed"
 Door window trimmer above,Door,Door frame member,Structural softwood,45x45,230.0,1,"Straight, dry timber; joints and bracing against sagging not designed"
-Door middle rail latch side,Door,Door frame member,Structural softwood,45x45,110.0,1,"Straight, dry timber; joints and bracing against sagging not designed"
-Door middle rail hinge side,Door,Door frame member,Structural softwood,45x45,110.0,1,"Straight, dry timber; joints and bracing against sagging not designed"
+Door middle rail latch side,Door,Door frame member,Structural softwood,45x45,108.0,1,"Straight, dry timber; joints and bracing against sagging not designed"
+Door middle rail hinge side,Door,Door frame member,Structural softwood,45x45,108.0,1,"Straight, dry timber; joints and bracing against sagging not designed"
 Door glazing bead latch side,Door,Glazing bead,Siberian larch,15x50,1230,1,Screwed from inside so that the glass can be replaced
 Door glazing bead hinge side,Door,Glazing bead,Siberian larch,15x50,1230,1,Screwed from inside so that the glass can be replaced
 Door glazing bead bottom,Door,Glazing bead,Siberian larch,15x50,200.0,1,Screwed from inside so that the glass can be replaced
 Door glazing bead top,Door,Glazing bead,Siberian larch,15x50,200.0,1,Screwed from inside so that the glass can be replaced
-Door stop latch side,Door,Door stop,Siberian larch,20x45,1855,1,Door closes against this; add a heat-resistant seal
-Door stop hinge side,Door,Door stop,Siberian larch,20x45,1855,1,Door closes against this; add a heat-resistant seal
-Door stop top,Door,Door stop,Siberian larch,20x45,660,1,Door closes against this; add a heat-resistant seal
+Door hinge bar 1,Door,Door hinge bar,Siberian larch,12.5x60,692.0,1,Packs the strap out to the pin; plane to thickness with the hinges in hand
+Door hinge bar 2,Door,Door hinge bar,Siberian larch,12.5x60,692.0,1,Packs the strap out to the pin; plane to thickness with the hinges in hand
+Door stop latch side,Door,Door stop,Siberian larch,30x45,1855,1,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove sideways into the inner corner; fix last, with slotted holes for adjustment towards the door"
+Door stop hinge side,Door,Door stop,Siberian larch,30x45,1855,1,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove sideways into the inner corner; fix last, with slotted holes for adjustment towards the door"
+Door stop top,Door,Door stop,Siberian larch,30x45,640,1,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove sideways into the inner corner; fix last, with slotted holes for adjustment towards the door"
 Ceiling joist 01,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Hung from wall studs and joist trimmers below the pipes; connection not designed
 Ceiling joist 02,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Hung from wall studs and joist trimmers below the pipes; connection not designed
 Ceiling joist 03,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Hung from wall studs and joist trimmers below the pipes; connection not designed

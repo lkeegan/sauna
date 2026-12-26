@@ -28,15 +28,27 @@ Status: **concept only — not construction-ready**
    wall framing.
 6. The door is centred on the front wall and opens outward. It is built like the
    walls but thinner: 19 mm larch, a 45 x 70 mm frame with 45 mm mineral wool,
-   aluminium foil and 19 mm larch, 83 mm in total and about 41 kg. At the full
+   aluminium foil and 19 mm larch, 83 mm in total and about 42 kg. At the full
    128 mm wall thickness its inner edge would hit the latch-side stud. Timber
-   stops at both sides and the top leave 660 mm clear, or about 590 mm when the
+   stops at both sides and the top leave 640 mm clear, or about 610 mm when the
    door stands open at 90 degrees. The bottom plate forms a 45 mm threshold,
-   leaving a clear height of about 1835 mm. The right-hand hinge side, as seen
+   leaving a clear height of about 1825 mm. The right-hand hinge side, as seen
    from outside, is provisional and keeps the approach from the shower side open.
    A 200 x 1200 mm window uses one 224 x 1224 x 8 mm tempered (ESG) pane, held by
    beads screwed from inside. Order the glass only after the door frame is built
-   and measured. Hinges, seal, catch and bracing are not yet selected. The door must
+   and measured. Two galvanised strap hinges (HAUS&DACH HUD1000-03-003,
+   500 mm straps, 13 mm pins) are drawn from the dimension sheet of the 300 mm set. The pin
+   stands 43 mm off its plate and adjusts 15 mm in and out, which sets the
+   pressure on the seal but not the side gaps. The plates sit in cladding
+   cut-outs, on the joint between the king stud and a second, full-height hinge
+   post. 12.5 mm larch bars pack the straps out to the pins. No load rating is
+   published. Check the pin position with the hinges in hand before cutting.
+   The seal (Edinger 278935) is drawn from the shop's profile drawing. The stops
+   are L-shaped 30 x 45 mm strips: the seal's barbed edge goes sideways into a
+   5 x 5 mm groove in the inside corner, its back lies on the stop face, and the
+   door closes against it with a flat 40 mm strip around its inner edge. The seal
+   is 9.5 mm wide uncompressed; 7 mm with the door closed is an assumption. Fix the
+   stops last, through slotted holes. Catch, bracing and glazing tape are not yet selected. The door must
    open by pushing, without a lock or latch that could trap someone.
 7. Four 70 x 45 mm timber rails are modelled flat against the concrete ceiling
    in a perimeter square. They act as top plates for the four vertical walls.
@@ -68,9 +80,9 @@ Status: **concept only — not construction-ready**
     ceiling boards run front-to-back. The geometry shows flat 80 mm cover strips
     rather than the detailed tongue-and-groove profile. Board attachment, corner
     trims, movement joints and the required substrate remain to be detailed.
-    The modeled cutting estimate is 55 lengths inside and 60 outside if optimized
-    separately, or 113 lengths when all cuts are combined; the purchasing
-    allowance is 125 lengths.
+    The modeled cutting estimate is 54 lengths inside and 60 outside if optimized
+    separately, or 112 lengths when all cuts are combined; the purchasing
+    allowance is 124 lengths.
 14. The existing Wasch-/Trockenraum is modelled as 5440 mm north-south by
     3500 mm east-west with 300 mm walls, as dimensioned on the basement plan. In
     the model +x is south and +y is east. Door and window positions and widths
@@ -104,7 +116,8 @@ Status: **concept only — not construction-ready**
     2020 mm interior height. Studs still run up to the ceiling rails. In the
     front and back walls the rails and cladding are interrupted for a 255 mm wide
     pipe opening. One stud per wall (the right door king stud in front) stops
-    under a 45 x 70 mm trimmer that also carries the ceiling joists. Trimmers,
+    under a 45 x 70 mm trimmer that also carries the ceiling joists. The hinge
+    post beside it runs full height. Trimmers,
     hangers and the interrupted rails are not structurally designed.
 19. Wall insulation and vapour barrier stop at the sauna ceiling. The space above
     it, containing the pipes, is open to the room only at the two pipe openings;
@@ -139,7 +152,7 @@ Status: **concept only — not construction-ready**
 - Preferred sauna position and the ventilation gap needed behind it
 - Intended stud cross-section and spacing
 - Exact mineral-wool product, available thickness and cutting width
-- Door product or desired clear opening and preferred location
+- Hinge pin position and compressed seal width, from the bought parts
 - Exact heater make and model, including control/sensor arrangement
 - Available ventilation route into and out of the basement room
 
