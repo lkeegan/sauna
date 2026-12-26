@@ -128,6 +128,7 @@ class ModelBuilder:
         self.quantities: list[dict] = []
         self.checks: list[dict] = []
         self.wall_insulation_area = 0.0
+        self.door_foil_area = 0.0
         self.ceiling_insulation_area = 0.0
         self.internal_cladding_cut_lengths: list[float] = []
         self.external_cladding_cut_lengths: list[float] = []
@@ -1004,6 +1005,7 @@ class ModelBuilder:
         self.add_layer("Foil", "Aluminium vapour barrier", inside + batten, foil, "Vapour barrier", "Sauna aluminium foil", "foil", layer_height=height + inside + batten + foil)
         self.build_bay_insulation()
         self.build_external_cladding(rail_bottom)
+        self.build_sauna_door()
 
         self.add_box("Foil", "Ceiling aluminium vapour barrier", (0, 0, height + inside + batten), (width, depth, foil), category="Vapour barrier", material="Sauna aluminium foil", color="foil")
 
@@ -1015,7 +1017,7 @@ class ModelBuilder:
         for index, x in enumerate(self.stud_positions(width, joist["joist_width"], joist["joist_spacing"]), start=1):
             self.add_box("CeilingFraming", f"Ceiling joist {index:02d}", (x, joist_y, joist_z), (joist["joist_width"], joist_length, joist["joist_depth"]), category="Ceiling joist", material="Structural softwood", color="framing", cut_length=joist_length, section=section, notes="Hung from wall studs and joist trimmers below the pipes; connection not designed", count_in_cutlist=True)
 
-        foil_wall_area = 2 * (width + depth) * (height + inside + batten) - self.p["door"]["width"] * self.p["door"]["height"]
+        foil_wall_area = 2 * (width + depth) * (height + inside + batten) - self.p["door"]["width"] * self.p["door"]["height"] + self.door_foil_area
         ceiling_area = width * depth
         stock_length = wall["cladding_stock_length"]
         internal_stock_count = self.stock_piece_count(self.internal_cladding_cut_lengths, stock_length)
@@ -1200,23 +1202,167 @@ class ModelBuilder:
             }
         )
 
-    def build_sauna_door_placeholder(self):
-        """Show the sauna door open at 90 degrees with its swing, like the room doors.
+    def build_sauna_door(self):
+        """Build a framed, insulated and clad door that continues the wall boards.
 
-        The hinge side is as seen from outside, facing the door.
+        The leaf is thinner than the wall so that its inner edge clears the latch-side
+        stud. Geometry is laid out closed with right-hand hinges, mirrored for left-hand
+        ones, then turned about the hinge axis by open_angle.
         """
-        door = self.p["door"]
+        room, wall, door = self.p["room"], self.p["wall"], self.p["door"]
         if door["hinge"] not in ("left", "right"):
             raise ValueError("Sauna door hinge must be 'left' or 'right'")
         hinge_left = door["hinge"] == "left"
-        width, leaf = door["width"], door["leaf_thickness"]
+        opening_start, opening_end = door["x"], door["x"] + door["width"]
         front_y = -wall_build_up(self.p)
-        hinge_x = door["x"] if hinge_left else door["x"] + width
-        leaf_x = hinge_x if hinge_left else hinge_x - leaf
-        self.add_box("References", "Sauna door leaf", (leaf_x, front_y - width, 0), (leaf, width, door["height"]), category="Door placeholder", material="Not selected", color="room_door", notes="Shown open at 90 degrees; product and hinge side not selected")
-        swing = self.add_cylinder("References", "Sauna door swing", (hinge_x, front_y, 0), (0, 0, 1), 5, 2 * width, category="Reference only", material="Not applicable", color="reference", notes="Outward door swing area; hinge side provisional")
+        outer, inner = wall["external_cladding_thickness"], wall["internal_cladding_thickness"]
+        core, member, foil = door["frame_depth"], door["frame_width"], wall["foil_thickness_display"]
+        thickness = outer + core + inner
+        gap, inset = door["edge_gap"], door["core_inset"]
+        face_x = (opening_start + gap, opening_end - gap)
+        core_x = (face_x[0] + inset, face_x[1] - inset)
+        top = door["height"] - gap
+        core_z = (wall["stud_width"] + door["threshold_clearance"], top - inset)
+        core_y, inner_y = front_y + outer, front_y + outer + core
+        hinge_x = face_x[1]
+        reach = math.hypot(hinge_x - core_x[0], thickness)
+        if reach >= hinge_x - opening_start:
+            raise ValueError("Sauna door leaf is too thick to swing clear of the latch-side stud")
+
+        pivot = App.Vector(opening_start + opening_end - hinge_x if hinge_left else hinge_x, front_y, 0)
+        turn = App.Placement(App.Vector(), App.Rotation(App.Vector(0, 0, 1), door["open_angle"] * (-1 if hinge_left else 1)), pivot)
+        mass = 0.0
+        densities = {"Tempered safety glass": 2500, "Siberian larch": 600, "Structural softwood": 450, "Mineral wool": 40}
+
+        def add(name, x, y, z, *, moves=True, **properties):
+            nonlocal mass
+            x_start = opening_start + opening_end - x[1] if hinge_left else x[0]
+            size = (x[1] - x[0], y[1] - y[0], z[1] - z[0])
+            obj = self.add_box("Door", name, (x_start, y[0], z[0]), size, **properties)
+            if moves:
+                obj.Placement = turn.multiply(obj.Placement)
+                mass += size[0] * size[1] * size[2] / 1e9 * densities.get(properties["material"], 0)
+            return obj
+
+        # Window: (x_start, x_end, z_start, z_end) of the visible glass, the pane and the core opening.
+        window = door["window"]
+        window_x = (opening_start + opening_end - window["width"]) / 2
+        visible = (window_x, window_x + window["width"], window["bottom_height"], window["bottom_height"] + window["height"])
+
+        def grown(margin):
+            return visible[0] - margin, visible[1] + margin, visible[2] - margin, visible[3] + margin
+
+        pane, rebate = grown(window["glass_lap"]), grown(window["glass_lap"] + window["glass_edge_gap"])
+
+        cover = wall["cladding_cover_width"]
+        board_notes = "Door board aligned with the wall courses"
+        for side, x, y, first, z_range, color, lengths, hole in (
+            ("outer", face_x, (front_y, core_y), wall["external_cladding_floor_gap"], (wall["external_cladding_floor_gap"], top), "cladding_outside", self.external_cladding_cut_lengths, visible),
+            ("inner", core_x, (inner_y, inner_y + inner), wall["internal_cladding_perimeter_gap"], core_z, "cladding_inside", self.internal_cladding_cut_lengths, rebate),
+        ):
+            course = math.floor((z_range[0] - first) / cover)
+            number = 0
+            while first + course * cover < z_range[1]:
+                z = (max(z_range[0], first + course * cover), min(z_range[1], first + (course + 1) * cover))
+                number, course = number + 1, course + 1
+                label = f"Door {side} larch board {number:02d}"
+                style = {"category": "Door cladding board", "material": "Siberian larch", "color": color, "section": f"{int(y[1] - y[0])}x{int(wall['cladding_board_width'])}"}
+                beside = (("left of window", (x[0], hole[0])), ("right of window", (hole[1], x[1])))
+                if hole[2] <= z[0] and z[1] <= hole[3]:
+                    for suffix, part in beside:
+                        add(f"{label} {suffix}", part, y, z, cut_length=part[1] - part[0], notes=board_notes, count_in_cutlist=True, **style)
+                        lengths.append(part[1] - part[0])
+                    continue
+                full = (z[0], hole[2]) if z[0] < hole[2] < z[1] else (hole[3], z[1]) if z[0] < hole[3] < z[1] else z
+                add(label, x, y, full, cut_length=x[1] - x[0], notes=board_notes + ("" if full == z else "; notched for the window"), count_in_cutlist=True, **style)
+                lengths.append(x[1] - x[0])
+                if full != z:
+                    rest = (full[1], z[1]) if full[0] == z[0] else (z[0], full[0])
+                    for suffix, part in beside:
+                        add(f"{label} notch {suffix}", part, y, rest, notes="Part of the notched board", **style)
+
+        section = f"{int(core)}x{int(member)}"
+        frame = {"category": "Door frame member", "material": "Structural softwood", "color": "framing", "section": section, "notes": "Straight, dry timber; joints and bracing against sagging not designed", "count_in_cutlist": True}
+        core_faces = (core_y, inner_y)
+        for name, x in (("latch stile", (core_x[0], core_x[0] + member)), ("hinge stile", (core_x[1] - member, core_x[1]))):
+            add(f"Door {name}", x, core_faces, core_z, cut_length=core_z[1] - core_z[0], **frame)
+        rail_x = (core_x[0] + member, core_x[1] - member)
+        cavity_z = (core_z[0] + member, core_z[1] - member)
+        for name, z in (("bottom rail", (core_z[0], cavity_z[0])), ("top rail", (cavity_z[1], core_z[1]))):
+            add(f"Door {name}", rail_x, core_faces, z, cut_length=rail_x[1] - rail_x[0], **frame)
+
+        mullion = window["mullion_width"]
+        mullions = ((rebate[0] - mullion, rebate[0]), (rebate[1], rebate[1] + mullion))
+        trimmers = ((rebate[2] - mullion, rebate[2]), (rebate[3], rebate[3] + mullion))
+        if mullions[0][0] < rail_x[0] or mullions[1][1] > rail_x[1] or trimmers[0][0] < cavity_z[0] or trimmers[1][1] > cavity_z[1]:
+            raise ValueError("Sauna door window does not fit between the door stiles and rails")
+        small = {**frame, "section": f"{int(core)}x{int(mullion)}"}
+        for name, x in zip(("latch side", "hinge side"), mullions):
+            add(f"Door window mullion {name}", x, core_faces, cavity_z, cut_length=cavity_z[1] - cavity_z[0], **small)
+        for name, z in zip(("below", "above"), trimmers):
+            add(f"Door window trimmer {name}", rebate[:2], core_faces, z, cut_length=rebate[1] - rebate[0], **small)
+        middle = (core_z[0] + core_z[1] - mullion) / 2
+        cells = [(rebate[:2], (cavity_z[0], trimmers[0][0])), (rebate[:2], (trimmers[1][1], cavity_z[1]))]
+        for name, x in (("latch side", (rail_x[0], mullions[0][0])), ("hinge side", (mullions[1][1], rail_x[1]))):
+            add(f"Door middle rail {name}", x, core_faces, (middle, middle + mullion), cut_length=x[1] - x[0], **small)
+            cells += [(x, (cavity_z[0], middle)), (x, (middle + mullion, cavity_z[1]))]
+        wool_area = 0.0
+        for index, (x, z) in enumerate(cells, start=1):
+            if z[1] > z[0]:
+                add(f"Door insulation {index}", x, core_faces, z, category="Insulation", material="Mineral wool", color="insulation", notes="Cut for a firm fit so that it cannot settle")
+                wool_area += (x[1] - x[0]) * (z[1] - z[0])
+        self.door_foil_area = 0.0
+        for name, x, z in (
+            ("latch side", (core_x[0], rebate[0]), core_z),
+            ("hinge side", (rebate[1], core_x[1]), core_z),
+            ("below window", rebate[:2], (core_z[0], rebate[2])),
+            ("above window", rebate[:2], (rebate[3], core_z[1])),
+        ):
+            add(f"Door aluminium vapour barrier {name}", x, (inner_y - foil, inner_y), z, category="Vapour barrier", material="Sauna aluminium foil", color="foil", notes="On the warm side; wrap and tape at the door and window edges")
+            self.door_foil_area += (x[1] - x[0]) * (z[1] - z[0])
+
+        glass_y = (core_y + window["glass_seal"], core_y + window["glass_seal"] + window["glass_thickness"])
+        glass_size = (pane[1] - pane[0], pane[3] - pane[2], window["glass_thickness"])
+        add("Door window glass", pane[:2], glass_y, pane[2:], category="Door glass", material="Tempered safety glass", color="room_window", notes="ESG; order to size, it cannot be cut later; bed in heat-resistant silicone tape")
+        bead_y = (glass_y[1] + window["glass_seal"], inner_y + inner)
+        bead = visible[0] - rebate[0]
+        beads = {"category": "Glazing bead", "material": "Siberian larch", "color": "cladding_inside", "section": f"{bead:.0f}x{bead_y[1] - bead_y[0]:.0f}", "notes": "Screwed from inside so that the glass can be replaced", "count_in_cutlist": True}
+        for name, x in (("latch side", (rebate[0], visible[0])), ("hinge side", (visible[1], rebate[1]))):
+            add(f"Door glazing bead {name}", x, bead_y, rebate[2:], cut_length=rebate[3] - rebate[2], **beads)
+        for name, z in (("bottom", (rebate[2], visible[2])), ("top", (visible[3], rebate[3]))):
+            add(f"Door glazing bead {name}", visible[:2], bead_y, z, cut_length=visible[1] - visible[0], **beads)
+
+        hinge_notes = "Stainless steel, sized for the door mass; type and screws not selected"
+        for index, z in enumerate(door["hinge_heights"], start=1):
+            add(f"Door hinge {index} leaf plate", (hinge_x - 45, hinge_x), (front_y - 4, front_y), (z, z + door["hinge_length"]), category="Hinge", material="Stainless steel", color="heater", notes=hinge_notes)
+            add(f"Door hinge {index} fixed plate", (hinge_x + gap, hinge_x + gap + 45), (front_y - 4, front_y), (z, z + door["hinge_length"]), moves=False, category="Hinge", material="Stainless steel", color="heater", notes=hinge_notes)
+        handle_x = (core_x[0] + 20, core_x[0] + 50)
+        for side, y in (("outer", (front_y - 50, front_y)), ("inner", (inner_y + inner, inner_y + inner + 50))):
+            add(f"Door {side} handle", handle_x, y, (900, 1200), category="Door handle", material="Aspen", color="bench", notes="Wood on both sides; fixings must not conduct heat to the hand")
+
+        stop, stop_y = door["stop_width"], (front_y + thickness, front_y + thickness + door["stop_depth"])
+        stops = {"moves": False, "category": "Door stop", "material": "Siberian larch", "color": "cladding_inside", "section": f"{int(stop)}x{int(door['stop_depth'])}", "notes": "Door closes against this; add a heat-resistant seal", "count_in_cutlist": True}
+        side_z = (wall["stud_width"], door["height"])
+        add("Door stop latch side", (opening_start, opening_start + stop), stop_y, side_z, cut_length=side_z[1] - side_z[0], **stops)
+        add("Door stop hinge side", (opening_end - stop, opening_end), stop_y, side_z, cut_length=side_z[1] - side_z[0], **stops)
+        add("Door stop top", (opening_start + stop, opening_end - stop), stop_y, (door["height"] - stop, door["height"]), cut_length=door["width"] - 2 * stop, **stops)
+
+        swing = self.add_cylinder("References", "Sauna door swing", (pivot.x, front_y, 0), (0, 0, 1), 5, 2 * door["width"], category="Reference only", material="Not applicable", color="reference", notes="Outward door swing area; hinge side provisional")
         swing.Angle = 90
         swing.Placement.Rotation = App.Rotation(App.Vector(0, 0, 1), 270 if hinge_left else 180)
+
+        self.quantities.append({"item": f"Door mineral wool {int(core)} mm", "quantity": round(wool_area / 1_000_000, 2), "unit": "m2", "basis": "Modeled door cavity; no waste"})
+        self.quantities.append({"item": f"Door glass, tempered (ESG) {glass_size[0]:.0f}x{glass_size[1]:.0f}x{glass_size[2]:.0f} mm", "quantity": 1, "unit": "pieces", "basis": f"Visible window {window['width']:.0f} x {window['height']:.0f} mm"})
+        self.quantities.append({"item": "Stainless steel door hinges", "quantity": len(door["hinge_heights"]), "unit": "pieces", "basis": "Load rating to suit the door mass"})
+        self.checks.append(
+            {
+                "check": "Sauna door",
+                "status": "PENDING",
+                "value": f"{thickness:.0f} mm thick; about {mass:.0f} kg; {door['width'] - 2 * stop:.0f} mm between stops; {hinge_x - thickness - opening_start - stop:.0f} mm clear when open at 90 degrees; {hinge_x - opening_start - reach:.0f} mm latch-side swing clearance",
+                "requirement": "Opens outwards by pushing, without a lock or latch that can trap someone; hinges and hinge post rated for the mass",
+                "notes": "Mass excludes screws, hinges and moisture; allow for warping between hot and cold faces",
+            }
+        )
 
     def build_basement_room(self):
         """Add the existing room around the sauna.
@@ -1535,6 +1681,7 @@ class ModelBuilder:
             ("Benches", "10 Benches"),
             ("Heater", "11 Heater placeholder"),
             ("HeaterGuard", "12 Heater guard placeholder"),
+            ("Door", "13 Sauna door"),
             ("BasementRoom", "80 Existing basement room"),
             ("RoomServices", "81 Room fixtures and water pipes"),
             ("References", "99 Reference / keep-clear volumes"),
@@ -1546,7 +1693,6 @@ class ModelBuilder:
         self.build_benches()
         self.build_heater_placeholder()
         self.build_reference_geometry()
-        self.build_sauna_door_placeholder()
         self.build_basement_room()
         self.write_schedules()
         self.save_and_export()

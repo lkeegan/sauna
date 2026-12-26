@@ -5,6 +5,8 @@ Upper bench fascia board,Aspen,28x90,1950,1,1950,Aspen; cut from 2100 mm stock
 Upper bench top board,Aspen,28x90,1950,6,11700,Aspen; cut from 2100 mm stock; 12 mm gaps
 Heater guard,Sauna timber,35x35,650,2,1300,Placeholder geometry; manufacturer clearances govern
 Heater guard,Sauna timber,35x35,610,1,610,Placeholder geometry; manufacturer clearances govern
+Glazing bead,Siberian larch,15x50,1230,2,2460,Screwed from inside so that the glass can be replaced
+Glazing bead,Siberian larch,15x50,200.0,2,400.0,Screwed from inside so that the glass can be replaced
 External cladding board,Siberian larch,19x90,2206,3,6618,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 External cladding board,Siberian larch,19x90,2206,1,2206,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile; notch top edge around ceiling pipes"
 External cladding board,Siberian larch,19x90,2168,26,56368,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
@@ -19,7 +21,14 @@ External cladding board,Siberian larch,19x90,1198.5,1,1198.5,"Siberian larch AB 
 External cladding board,Siberian larch,19x90,753.0,48,36144.0,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 External cladding board,Siberian larch,19x90,733.5,1,733.5,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 External cladding board,Siberian larch,19x90,714.5,1,714.5,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
+Door cladding board,Siberian larch,19x90,692.0,9,6228.0,Door board aligned with the wall courses
+Door cladding board,Siberian larch,19x90,680.0,7,4760.0,Door board aligned with the wall courses
+Door cladding board,Siberian larch,19x90,680.0,2,1360.0,Door board aligned with the wall courses; notched for the window
 Internal cladding board,Siberian larch,19x90,615.0,48,29520.0,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal walls; flat visible-cover geometry omits the tongue-and-groove profile; perimeter gap remains open behind trim"
+Door cladding board,Siberian larch,19x90,246.0,30,7380.0,Door board aligned with the wall courses
+Door cladding board,Siberian larch,19x90,225.0,30,6750.0,Door board aligned with the wall courses
+Door stop,Siberian larch,20x45,1855,2,3710,Door closes against this; add a heat-resistant seal
+Door stop,Siberian larch,20x45,660,1,660,Door closes against this; add a heat-resistant seal
 Rear closure batten,Softwood,20x45,2215,1,2215,Joins the side boards at the masonry; fixing not designed
 Internal batten,Softwood,20x45,1980,16,31680,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Internal batten,Softwood,20x45,1910,4,7640,Ends kept clear for cavity drainage and drying; align wall battens with framing
@@ -27,6 +36,9 @@ Rear closure batten,Softwood,20x45,1134.0,1,1134.0,Joins the side boards at the 
 Rear closure batten,Softwood,20x45,929.0,1,929.0,Joins the side boards at the masonry; fixing not designed
 Internal batten,Softwood,20x45,100,2,200,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Backrest support,Structural softwood,20x45,396,4,1584,Align with rear-wall framing; attachment and vapour-barrier sealing detail pending
+Door frame member,Structural softwood,45x45,1695,2,3390,"Straight, dry timber; joints and bracing against sagging not designed"
+Door frame member,Structural softwood,45x45,230.0,2,460.0,"Straight, dry timber; joints and bracing against sagging not designed"
+Door frame member,Structural softwood,45x45,110.0,2,220.0,"Straight, dry timber; joints and bracing against sagging not designed"
 Stud,Structural softwood,45x70,2190,13,28470,
 Stud,Structural softwood,45x70,2190,1,2190,Door rough opening provisional
 Stud,Structural softwood,45x70,2014,1,2014,Door rough opening provisional
@@ -34,6 +46,7 @@ Stud,Structural softwood,45x70,2014,1,2014,
 Bench rail,Structural softwood,45x70,1950,4,7800,
 Bench wall ledger,Structural softwood,45x70,1950,1,1950,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
 Plate,Structural softwood,45x70,1950,2,3900,Provide capillary break at tiled floor
+Door frame member,Structural softwood,45x70,1835,2,3670,"Straight, dry timber; joints and bracing against sagging not designed"
 Ceiling joist,Structural softwood,45x70,1622,4,6488,Hung from wall studs and joist trimmers below the pipes; connection not designed
 Ceiling attachment rail,Structural softwood,45x70,1544,2,3088,Flat to reinforced concrete; anchors and joints not designed
 Plate,Structural softwood,45x70,1544,2,3088,Provide capillary break at tiled floor
@@ -47,6 +60,7 @@ Bench wall ledger,Structural softwood,45x70,600,2,1200,Fix through the lining in
 Bench ledger blocking,Structural softwood,45x70,590.0,3,1770.0,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Bench ledger blocking,Structural softwood,45x70,555,4,2220,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
 Bench ledger blocking,Structural softwood,45x70,555,2,1110,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Door frame member,Structural softwood,45x70,540.0,2,1080.0,"Straight, dry timber; joints and bracing against sagging not designed"
 Bench cross rail,Structural softwood,45x70,450,4,1800,
 Bench wall ledger,Structural softwood,45x70,450,2,900,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
 Bench ledger blocking,Structural softwood,45x70,254,2,508,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed

@@ -26,10 +26,18 @@ Status: **concept only — not construction-ready**
    boards. All adjacent boards have 12 mm clear gaps. The backrest starts 150 mm
    above the upper bench and is fixed to vertical supports aligned with the rear
    wall framing.
-6. The door is centred on the front wall and opens outward. Its exact product,
-   rough opening, threshold and glass specification are not yet selected. It is
-   drawn open with its swing area; the right-hand hinge, as seen from outside, is
-   provisional and keeps the approach from the shower side open.
+6. The door is centred on the front wall and opens outward. It is built like the
+   walls but thinner: 19 mm larch, a 45 x 70 mm frame with 45 mm mineral wool,
+   aluminium foil and 19 mm larch, 83 mm in total and about 41 kg. At the full
+   128 mm wall thickness its inner edge would hit the latch-side stud. Timber
+   stops at both sides and the top leave 660 mm clear, or about 590 mm when the
+   door stands open at 90 degrees. The bottom plate forms a 45 mm threshold,
+   leaving a clear height of about 1835 mm. The right-hand hinge side, as seen
+   from outside, is provisional and keeps the approach from the shower side open.
+   A 200 x 1200 mm window uses one 224 x 1224 x 8 mm tempered (ESG) pane, held by
+   beads screwed from inside. Order the glass only after the door frame is built
+   and measured. Hinges, seal, catch and bracing are not yet selected. The door must
+   open by pushing, without a lock or latch that could trap someone.
 7. Four 70 x 45 mm timber rails are modelled flat against the concrete ceiling
    in a perimeter square. They act as top plates for the four vertical walls.
    Their section, joints, anchors and exact offsets remain provisional.
@@ -60,9 +68,9 @@ Status: **concept only — not construction-ready**
     ceiling boards run front-to-back. The geometry shows flat 80 mm cover strips
     rather than the detailed tongue-and-groove profile. Board attachment, corner
     trims, movement joints and the required substrate remain to be detailed.
-    The modeled cutting estimate is 53 lengths inside and 59 outside if optimized
-    separately, or 109 lengths when all cuts are combined; the purchasing
-    allowance is 120 lengths.
+    The modeled cutting estimate is 55 lengths inside and 60 outside if optimized
+    separately, or 113 lengths when all cuts are combined; the purchasing
+    allowance is 125 lengths.
 14. The existing Wasch-/Trockenraum is modelled as 5440 mm north-south by
     3500 mm east-west with 300 mm walls, as dimensioned on the basement plan. In
     the model +x is south and +y is east. Door and window positions and widths

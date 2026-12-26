@@ -1,4 +1,5 @@
 check,status,value,requirement,notes
+Sauna door,PENDING,83 mm thick; about 41 kg; 660 mm between stops; 593 mm clear when open at 90 degrees; 5 mm latch-side swing clearance,"Opens outwards by pushing, without a lock or latch that can trap someone; hinges and hinge post rated for the mass","Mass excludes screws, hinges and moisture; allow for warping between hot and cold faces"
 Finished outside footprint,PASS,2206 x 1800 mm,2206 x 1800 mm,Derived clear interior 1950 x 1544 mm
 Ceiling build-up to attachment-rail underside,PASS,finish top 2129.0 mm; rail underside 2235.0 mm,Ceiling build-up must not extend above rail underside,106 mm between ceiling build-up and rail underside
 Heater minimum room height,PENDING,2020 mm clear,Selected heater installation manual,Some 8 kW wall heaters require 2000 mm

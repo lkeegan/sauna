@@ -159,8 +159,26 @@
     "height": 1900,
     "position": "centered",
     "hinge": "right",
-    "leaf_thickness": 40,
-    "frame_width": 45
+    "open_angle": 90,
+    "edge_gap": 4,
+    "core_inset": 6,
+    "frame_depth": 45,
+    "frame_width": 70,
+    "threshold_clearance": 10,
+    "stop_width": 20,
+    "stop_depth": 45,
+    "hinge_heights": [150, 850, 1650],
+    "hinge_length": 120,
+    "window": {
+      "width": 200,
+      "height": 1200,
+      "bottom_height": 500,
+      "glass_thickness": 8,
+      "glass_lap": 12,
+      "glass_edge_gap": 3,
+      "glass_seal": 3,
+      "mullion_width": 45
+    }
   },
   "benches": {
     "support": "wall_ledgers",
