@@ -55,8 +55,8 @@ committed before a rebuild and reflected back into `parameters.json` or
 
 ## Current concept
 
-- Finished outside footprint: 2100 x 1800 mm
-- Derived clear internal cabin: 1844 x 1544 x 2020 mm
+- Finished outside footprint: 2206 x 1800 mm
+- Derived clear internal cabin: 1950 x 1544 x 2020 mm
 - Reinforced-concrete ceiling height: 2280 mm, estimated from photos. The sauna's
   interior height is derived from it (`"interior_height": "auto"`) so that the
   sauna ceiling passes below the water pipes.
@@ -66,11 +66,14 @@ committed before a rebuild and reflected back into `parameters.json` or
   and the hot/cold water pipes in that room, estimated from photos. The 100 mm
   insulated ceiling pipes pass above the sauna ceiling and through framed
   openings in the tops of the front and back walls.
-- Sauna provisionally placed 500 mm off the east wall, for access to the pipes and
-  wall, and 2200 mm from the north wall with its door facing west; move it with
+- Sauna provisionally placed 200 mm off the east wall, to clear the water pipes,
+  and 2150 mm from the north wall with its door facing west; move it with
   `basement_room.sauna_position`
+- Side cladding extended to the masonry, closing the 200 mm gap behind the sauna
+- External cladding starts 20 mm above the floor (`external_cladding_floor_gap`)
 - Four freestanding walls on the existing tiled floor
-- 45 x 70 mm timber studs at nominal 600 mm centres
+- 45 x 70 mm timber studs at nominal 600 mm centres; 635 mm in the front and back
+  walls, to avoid a sliver bay
 - Four 70 x 45 mm rails fixed flat beneath the concrete in a perimeter square;
   these act as the wall top plates
 - 70 mm mineral wool modelled as individual wall and ceiling bay fills, cut
@@ -81,9 +84,9 @@ committed before a rebuild and reflected back into `parameters.json` or
 - Individual Siberian-larch AB Softline tongue-and-groove boards internally and
   externally: 19 x 90 x 4000 mm, with 80 mm cover width. Wall boards run
   horizontally; ceiling boards run front-to-back.
-- The modeled cutting estimate is 52 four-metre boards for the interior and 54
-  for the exterior if ordered separately, or 104 when all cuts are optimized
-  together. The schedule recommends 115 boards including a 10% allowance.
+- The modeled cutting estimate is 53 four-metre boards for the interior and 59
+  for the exterior if ordered separately, or 109 when all cuts are optimized
+  together. The schedule recommends 120 boards including a 10% allowance.
 - Two full-width tiered benches supported without floor legs on wall ledgers,
   with full-clear-bay blocking end-fixed between studs behind every ledger
 - Bench tops, upper fascia and backrest from fifteen 28 x 90 x 2100 mm aspen

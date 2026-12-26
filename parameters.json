@@ -5,7 +5,7 @@
     "status": "concept"
   },
   "room": {
-    "outer_width": 2100,
+    "outer_width": 2206,
     "outer_depth": 1800,
     "interior_height": "auto",
     "basement_clear_height": 2280
@@ -129,8 +129,8 @@
     },
     "sauna_position": {
       "status": "provisional",
-      "offset_from_north_wall": 2200,
-      "gap_to_east_wall": 500
+      "offset_from_north_wall": 2150,
+      "gap_to_east_wall": 200
     }
   },
   "wall": {
@@ -146,6 +146,7 @@
     "internal_cladding_thickness": 19,
     "internal_cladding_perimeter_gap": 10,
     "external_cladding_thickness": 19,
+    "external_cladding_floor_gap": 20,
     "cladding_board_width": 90,
     "cladding_cover_width": 80,
     "cladding_stock_length": 4000,
@@ -195,6 +196,10 @@
     "joist_depth": 70,
     "joist_spacing": 600,
     "pipe_clearance": 20
+  },
+  "rear_closure": {
+    "wall_gap": 5,
+    "pipe_clearance": 15
   },
   "ceiling_attachment": {
     "rail_width": 70,

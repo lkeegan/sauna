@@ -262,6 +262,7 @@ class ModelBuilder:
             ("Internal cladding perimeter gap", self.p["wall"]["internal_cladding_perimeter_gap"], "mm", "CladdingPerimeterGap"),
             ("Insulation depth", self.p["wall"]["insulation_depth"], "mm", "InsulationDepth"),
             ("External cladding", self.p["wall"]["external_cladding_thickness"], "mm", "OutsideCladding"),
+            ("External cladding floor gap", self.p["wall"]["external_cladding_floor_gap"], "mm", "CladdingFloorGap"),
             ("Cladding board width", self.p["wall"]["cladding_board_width"], "mm", "CladdingBoardWidth"),
             ("Cladding cover width", self.p["wall"]["cladding_cover_width"], "mm", "CladdingBoardCover"),
             ("Cladding stock length", self.p["wall"]["cladding_stock_length"], "mm", "CladdingBoardStockLength"),
@@ -295,12 +296,13 @@ class ModelBuilder:
 
     @staticmethod
     def stud_positions(span: float, stud_width: float, spacing: float) -> list[float]:
-        positions = [0.0]
-        position = spacing
-        while position + stud_width < span:
-            positions.append(position)
-            position += spacing
         last = span - stud_width
+        full_bays = math.floor(last / spacing)
+        remainder = last - full_bays * spacing
+        if full_bays and 0 < remainder < stud_width + 100 and last / full_bays <= 1.1 * spacing:
+            # Spread a sliver bay evenly instead of adding a member beside the last one.
+            return [index * last / full_bays for index in range(full_bays + 1)]
+        positions = [index * spacing for index in range(full_bays + 1)]
         if not math.isclose(positions[-1], last):
             positions.append(last)
         return positions
@@ -318,6 +320,22 @@ class ModelBuilder:
         if centre - half < 0 or centre + half > self.p["room"]["interior_width"]:
             return None
         return centre - half, centre + half, ceiling_pipe_soffit(self.p) - clearance
+
+    def wall_pipe_slots(self) -> tuple[float, dict[str, list[tuple[float, float]]]]:
+        """Return the slot start and the slot heights in each side wall extension for the wall pipes."""
+        pipes, position = self.p["basement_room"]["water_pipes"], self.p["basement_room"]["sauna_position"]
+        bare, clearance = pipes["bare_diameter"], self.p["rear_closure"]["pipe_clearance"]
+        build_up = wall_build_up(self.p)
+        masonry = self.p["room"]["interior_depth"] + build_up + position["gap_to_east_wall"]
+        cold_end = pipes["riser_from_north_wall"] + pipes["ceiling_spacing"] / 2 + pipes["cold_stub_past_riser"]
+        hot_end = pipes["riser_from_north_wall"] - pipes["ceiling_spacing"] / 2
+        runs = ((pipes["wall_run_height"] - pipes["wall_spacing"] / 2, cold_end), (pipes["wall_run_height"] + pipes["wall_spacing"] / 2, hot_end))
+        left = position["offset_from_north_wall"]
+        slots = {
+            side: [(z - bare / 2 - clearance, z + bare / 2 + clearance) for z, end in runs if pipes["start_from_north_wall"] < x < end]
+            for side, x in (("Left", left), ("Right", left + self.p["room"]["outer_width"]))
+        }
+        return masonry - pipes["wall_clearance"] - bare - clearance, slots
 
     def front_stud_positions(self) -> list[float]:
         door, sw = self.p["door"], self.p["wall"]["stud_width"]
@@ -706,7 +724,10 @@ class ModelBuilder:
         outer_left = -finished_offset
         outer_width = width + 2 * finished_offset
         side_start = -core_offset
-        side_length = depth + 2 * core_offset
+        # Side boards cover the ends of the back boards and run on to the masonry.
+        rear_gap = self.p["basement_room"]["sauna_position"]["gap_to_east_wall"]
+        side_end = depth + finished_offset + rear_gap - self.p["rear_closure"]["wall_gap"]
+        side_length = side_end + core_offset
         front_y = -finished_offset
         back_y = depth + core_offset
         left_x = -finished_offset
@@ -738,28 +759,40 @@ class ModelBuilder:
             for suffix, side_start, side_end in sides:
                 self.add_box("ExternalCladding", f"{name} notch {suffix}", (side_start, y, opening[2]), (side_end - side_start, thickness, end - opening[2]), category="External cladding board", material="Siberian larch", color="cladding_outside", notes="Upper part of the notched board below")
 
-        course_count = math.ceil(layer_height / cover)
+        floor_gap = wall["external_cladding_floor_gap"]
+        slot_start, slots = self.wall_pipe_slots()
+
+        def add_side_course(name: str, side: str, x: float, start: float, end: float):
+            """Add a side course, slotted at the masonry end where wall pipes pass through."""
+            cuts = [(max(start, low), min(end, high)) for low, high in slots[side] if low < end and high > start]
+            board_end = slot_start if cuts else side_end
+            self.add_box("ExternalCladding", name, (x, side_start, start), (thickness, board_end - side_start, end - start), category="External cladding board", material="Siberian larch", color="cladding_outside", cut_length=side_length, section=f"{int(thickness)}x{int(board_width)}", notes=notes + ("; slot the masonry end for the water pipe" if cuts else ""), count_in_cutlist=True)
+            self.external_cladding_cut_lengths.append(side_length)
+            z = start
+            for index, (low, high) in enumerate(cuts + [(end, end)] if cuts else [], start=1):
+                if low > z:
+                    self.add_box("ExternalCladding", f"{name} beside slot {index}", (x, slot_start, z), (thickness, side_end - slot_start, low - z), category="External cladding board", material="Siberian larch", color="cladding_outside", notes="Part of the slotted board")
+                z = high
+
+        # A batten joins the board ends at the masonry, interrupted at the pipe slots.
+        batten_depth, batten_width = wall["internal_batten_depth"], wall["internal_batten_width"]
+        for side, x in (("Left", left_x + thickness), ("Right", right_x - batten_depth)):
+            z = floor_gap
+            for index, (low, high) in enumerate(slots[side] + [(layer_height, layer_height)], start=1):
+                if low - z >= 100:
+                    self.add_box("Battens", f"{side} rear closure batten {index:02d}", (x, side_end - batten_width, z), (batten_depth, batten_width, low - z), category="Rear closure batten", material="Softwood", color="batten", cut_length=low - z, section=f"{int(batten_depth)}x{int(batten_width)}", notes="Joins the side boards at the masonry; fixing not designed", count_in_cutlist=True)
+                z = high
+
+        course_count = math.ceil((layer_height - floor_gap) / cover)
         for course in range(course_count):
-            z_start = course * cover
+            z_start = floor_gap + course * cover
             z_end = min(layer_height, z_start + cover)
             visible_height = z_end - z_start
             number = course + 1
 
-            add_course(f"Back external larch board {number:02d}", outer_left, back_y, outer_width, z_start, z_end)
-            self.add_external_cladding_board(
-                f"Left external larch board {number:02d}",
-                (left_x, side_start, z_start),
-                (thickness, side_length, visible_height),
-                side_length,
-                notes,
-            )
-            self.add_external_cladding_board(
-                f"Right external larch board {number:02d}",
-                (right_x, side_start, z_start),
-                (thickness, side_length, visible_height),
-                side_length,
-                notes,
-            )
+            add_course(f"Back external larch board {number:02d}", outer_left + thickness, back_y, outer_width - 2 * thickness, z_start, z_end)
+            for side, x in (("Left", left_x), ("Right", right_x)):
+                add_side_course(f"{side} external larch board {number:02d}", side, x, z_start, z_end)
 
             lower_height = max(0.0, min(z_end, door["height"]) - z_start)
             if lower_height > 0:
@@ -1000,7 +1033,7 @@ class ModelBuilder:
             [
                 {"item": "Internal Siberian larch Softline 19x90 mm", "quantity": internal_stock_count, "unit": "4000 mm pieces", "basis": "Walls and ceiling; first-fit-decreasing estimate from modeled cuts; 80 mm cover"},
                 {"item": "Internal Siberian larch installed length", "quantity": round(internal_installed_length, 2), "unit": "lfm", "basis": "Modeled wall and ceiling board cuts before saw kerf"},
-                {"item": "External Siberian larch Softline 19x90 mm", "quantity": external_stock_count, "unit": "4000 mm pieces", "basis": "Walls; first-fit-decreasing estimate from modeled horizontal cuts; 80 mm cover"},
+                {"item": "External Siberian larch Softline 19x90 mm", "quantity": external_stock_count, "unit": "4000 mm pieces", "basis": "Walls, extended to the masonry behind the sauna; first-fit-decreasing estimate from modeled horizontal cuts; 80 mm cover"},
                 {"item": "External Siberian larch installed length", "quantity": round(external_installed_length, 2), "unit": "lfm", "basis": "Modeled board cuts before saw kerf"},
                 {"item": "Combined Siberian larch optimized purchase", "quantity": combined_stock_count, "unit": "4000 mm pieces", "basis": "Interior and exterior cuts optimized together; no saw kerf or defect allowance"},
                 {"item": "Combined Siberian larch practical order", "quantity": allowance_stock_count, "unit": "4000 mm pieces", "basis": "Combined cutting estimate plus 10% allowance, rounded up"},
@@ -1154,14 +1187,16 @@ class ModelBuilder:
                 "notes": "Seal vapour-barrier penetrations and verify the complete load path before construction",
             }
         )
-        clear_stud_bay = self.p["wall"]["stud_spacing"] - self.p["wall"]["stud_width"]
+        sw = self.p["wall"]["stud_width"]
+        grids = [self.stud_positions(span, sw, self.p["wall"]["stud_spacing"]) for span in (room["interior_width"], room["interior_depth"])]
+        centres = [grid[1] - grid[0] for grid in grids]
         self.checks.append(
             {
                 "check": "Mineral-wool product and framing grid",
                 "status": "PENDING",
-                "value": f"{self.p['wall']['stud_spacing']:.0f} mm stud centres; {clear_stud_bay:.0f} mm clear bays; {self.p['wall']['insulation_depth']:.0f} mm depth",
+                "value": f"stud centres {centres[0]:.0f} mm front/back, {centres[1]:.0f} mm sides; clear bays up to {centres[0] - sw:.0f} and {centres[1] - sw:.0f} mm; {self.p['wall']['insulation_depth']:.0f} mm depth",
                 "requirement": "Select an insulation product suitable for the assembly and cut it for a firm, gap-free fit",
-                "notes": "The 600 mm grid suits common German 575/600 mm flexible products better than a 400 mm grid; verify the required 70 mm thickness",
+                "notes": "Sized for common German 575/600 mm flexible products; verify the required 70 mm thickness",
             }
         )
 
@@ -1414,11 +1449,11 @@ class ModelBuilder:
         behind = [f"{name} {x - sauna[0]:.0f} mm from north end, {sauna[2] - x:.0f} mm from south end" for name, x in fittings.items() if sauna[0] < x < sauna[2]]
         self.checks.append(
             {
-                "check": "Access to wall pipe connections behind sauna",
+                "check": "Wall pipe connections enclosed behind sauna",
                 "status": "REVIEW" if behind else "PASS",
                 "value": "; ".join(behind) or "no connections behind sauna",
-                "requirement": "Keep valves, taps and joints reachable for repair",
-                "notes": f"Rear gap {width - sauna[3]:.0f} mm; {width - sauna[3] - pipes['wall_clearance'] - bare:.0f} mm in front of the pipes; the sink restricts access from the north end",
+                "requirement": "Remove unused taps and joints before closing the gap",
+                "notes": f"Rear gap {width - sauna[3]:.0f} mm; {width - sauna[3] - pipes['wall_clearance'] - bare:.0f} mm in front of the pipes; the side cladding closes the gap, so boards must be unscrewed for repairs",
             }
         )
         soffit = ceiling_pipe_soffit(self.p)

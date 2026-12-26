@@ -6,9 +6,9 @@ Status: **concept only — not construction-ready**
 
 1. "70 cm wide studs" has been interpreted as **45 x 70 mm studs**, not 700 mm
    timber and not 700 mm stud spacing.
-2. The finished outside footprint is 2100 mm across the door wall by 1800 mm
+2. The finished outside footprint is 2206 mm across the door wall by 1800 mm
    deep. The 128 mm wall build-up on each side gives a derived clear interior of
-   1844 x 1544 mm. The 19 mm ceiling lining reduces the clear height to 2020 mm
+   1950 x 1544 mm. The 19 mm ceiling lining reduces the clear height to 2020 mm
    (see note 18).
 3. The basement clear height is taken as 2280 mm, estimated from photos. It must be measured at
    the lowest point over the complete cabin footprint.
@@ -45,10 +45,12 @@ Status: **concept only — not construction-ready**
     10 mm perimeter gap, to keep the cavity open for drainage and drying. Final
     spacing and orientation must suit the selected cladding and all fixture and
     penetration locations.
-11. The wall studs and aligned wall battens remain at nominal 600 mm spacing.
-    With 45 mm studs this gives approximately 555 mm clear insulation bays and
-    suits common German 575/600 mm flexible mineral-wool formats more efficiently
-    than a 400 mm grid. The exact 70 mm-thick product is not yet selected.
+11. The wall studs and aligned wall battens are at nominal 600 mm spacing in the
+    side walls, with clear bays of up to 555 mm. In the front and back walls and
+    the ceiling joists they are spread evenly at 635 mm, with 590 mm clear bays,
+    because a strict 600 mm grid would leave a 60 mm sliver bay. Both suit common
+    German 575/600 mm flexible mineral-wool formats. The exact 70 mm-thick
+    product is not yet selected.
 12. Mineral wool is modelled as separate snug-fit pieces within each clear stud
     and ceiling-joist bay. Wall pieces are divided around the door header and
     modeled bench/heater blocking.
@@ -58,9 +60,9 @@ Status: **concept only — not construction-ready**
     ceiling boards run front-to-back. The geometry shows flat 80 mm cover strips
     rather than the detailed tongue-and-groove profile. Board attachment, corner
     trims, movement joints and the required substrate remain to be detailed.
-    The modeled cutting estimate is 52 lengths inside and 54 outside if optimized
-    separately, or 104 lengths when all cuts are combined; the purchasing
-    allowance is 115 lengths.
+    The modeled cutting estimate is 53 lengths inside and 59 outside if optimized
+    separately, or 109 lengths when all cuts are combined; the purchasing
+    allowance is 120 lengths.
 14. The existing Wasch-/Trockenraum is modelled as 5440 mm north-south by
     3500 mm east-west with 300 mm walls, as dimensioned on the basement plan. In
     the model +x is south and +y is east. Door and window positions and widths
@@ -70,11 +72,11 @@ Status: **concept only — not construction-ready**
     are estimated from photos, which also show the handle on the right, so the
     window is hinged on the left seen from inside. It opens into the room and is
     assumed to pivot at the inside wall face.
-15. The sauna position in the room is provisional: 500 mm off the east wall, to
-    keep the pipes and wall accessible for maintenance, and 2200 mm from the
-    north wall. This clears the sink, floor drain, window and all door swings,
-    keeps both ceiling pipes between the side walls, and leaves 1200 mm in front
-    of the sauna and 1140 mm to the south wall.
+15. The sauna position in the room is provisional: 200 mm off the east wall, to
+    clear the water pipes, and 2150 mm from the north wall. This clears the sink,
+    floor drain, window and all door swings, keeps both ceiling pipes between the
+    side walls, and leaves 1500 mm in front of the sauna and 1084 mm to the south
+    wall. The sauna clears the open window by 84 mm and the sink by 30 mm.
 16. The shower, sink cabinet, taps, pipes and floor drain follow the owner's
     description and two photos of the room. Positions were calculated from the
     photos using the wall tiles as a scale (about 153 mm per tile and joint) and
@@ -87,29 +89,36 @@ Status: **concept only — not construction-ready**
     They run straight west, over the sauna and into the next room.
 17. The sink is modelled as a proposed 900 x 450 mm replacement directly beside
     the shower. The existing cabinet is about 980 x 560 mm and would conflict
-    with the sauna. The window limits the sauna to at most 2340 mm from the
+    with the sauna. The window limits the sauna to at most 2234 mm from the
     north wall.
 18. The photos suggest a 2280 mm ceiling and a lowest pipe point of 2150 mm. The
     sauna ceiling build-up stops about 20 mm below the pipes, which sets the
     2020 mm interior height. Studs still run up to the ceiling rails. In the
     front and back walls the rails and cladding are interrupted for a 255 mm wide
-    pipe opening, and one stud per wall (the right door king stud in front) stops
+    pipe opening. One stud per wall (the right door king stud in front) stops
     under a 45 x 70 mm trimmer that also carries the ceiling joists. Trimmers,
     hangers and the interrupted rails are not structurally designed.
 19. Wall insulation and vapour barrier stop at the sauna ceiling. The space above
     it, containing the pipes, is open to the room only at the two pipe openings;
     its ventilation is not yet designed.
-20. Ceiling light 1 crosses the sauna's north wall and has to be moved. Ceiling
-    light 2 clears the south wall by only about 50 mm. Both positions, and the
-    partly hidden radiator below the window, are estimated from photos. Heating
+20. Both ceiling lights are within the sauna footprint and have to be moved. Their
+    positions, and the partly hidden radiator below the window, are estimated from photos. Heating
     pipes near the ceiling on the south, west and north walls are not modelled.
 21. The lower bench overlaps the heater placeholder by 96 mm front-to-back. The
     bench depth or heater position has to change to suit the heater selected.
+22. The side cladding runs past the sauna to the masonry and closes the 200 mm gap
+    behind it. The left boards are slotted for the two wall pipes. The gap is not
+    accessible without unscrewing boards, so the two unused cold connections
+    should be removed first and the side boards fixed with accessible screws.
+23. The enclosed gap contains uninsulated water pipes. It is ventilated by the
+    20 mm floor gap below the external cladding and the 45 mm above the side
+    boards. Whether this is enough, and insulation of the cold pipe, remain to be
+    decided. The bottom plates still stand on the tiled floor.
 
 ## Measurements needed next
 
 - Basement ceiling height at all four cabin corners and at the centre
-- Verify the available footprint against the 2100 x 1800 mm finished outside size
+- Verify the available footprint against the 2206 x 1800 mm finished outside size
 - Centreline, direction, insulated outside diameter and lowest soffit of each
   ceiling pipe; include valves, unions, hangers and other projections
 - Door and window positions, widths and heights, and the window sill height, to
