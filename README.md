@@ -10,7 +10,7 @@ heater-specific safety requirements still need to be confirmed.
 freecad sauna.FCStd
 ```
 
-The model tree separates framing, envelope layers, benches, heater placeholders,
+The model tree separates framing, envelope layers, benches, heater and guard,
 and reference geometry. Every generated solid is a normal editable FreeCAD box.
 The materials use distinct colours and graduated transparency so the layered
 construction remains visible. The `Inputs` spreadsheet records the controlling
@@ -55,25 +55,25 @@ committed before a rebuild and reflected back into `parameters.json` or
 
 ## Current concept
 
-- Finished outside footprint: 2206 x 1800 mm
-- Derived clear internal cabin: 1950 x 1544 x 2020 mm
+- Finished outside footprint: 2296 x 1800 mm
+- Derived clear internal cabin: 2040 x 1544 x 2020 mm
 - Reinforced-concrete ceiling height: 2280 mm, estimated from photos. The sauna's
   interior height is derived from it (`"interior_height": "auto"`) so that the
   sauna ceiling passes below the water pipes.
 - Existing basement room (Wasch-/Trockenraum) modelled at 5440 x 3500 mm with
   three doors and one window; opening positions are scaled from the floor plan
-- Shower, a proposed 900 x 450 mm sink, floor drain, radiator, two ceiling lights
+- Shower, a proposed 800 x 450 mm sink, floor drain, radiator, two ceiling lights
   and the hot/cold water pipes in that room, estimated from photos. The 100 mm
   insulated ceiling pipes pass above the sauna ceiling and through framed
   openings in the tops of the front and back walls.
 - Sauna provisionally placed 200 mm off the east wall, to clear the water pipes,
-  and 2150 mm from the north wall with its door facing west; move it with
+  and 2060 mm from the north wall with its door facing west; move it with
   `basement_room.sauna_position`
 - Side cladding extended to the masonry, closing the 200 mm gap behind the sauna
 - External cladding starts 20 mm above the floor (`external_cladding_floor_gap`)
 - Four freestanding walls on the existing tiled floor
-- 45 x 70 mm timber studs at nominal 600 mm centres; 635 mm in the front and back
-  walls, to avoid a sliver bay
+- 45 x 70 mm timber studs at nominal 600 mm centres, with one narrower bay of
+  150 mm at the right end of the front and back walls
 - Four 70 x 45 mm rails fixed flat beneath the concrete in a perimeter square;
   these act as the wall top plates
 - 70 mm mineral wool modelled as individual wall and ceiling bay fills, cut
@@ -84,10 +84,10 @@ committed before a rebuild and reflected back into `parameters.json` or
 - Individual Siberian-larch AB Softline tongue-and-groove boards internally and
   externally: 19 x 90 x 4000 mm, with 80 mm cover width. Wall boards run
   horizontally; ceiling boards run front-to-back.
-- The modeled cutting estimate is 56 four-metre boards for the interior and 61
-  for the exterior if ordered separately, or 115 when all cuts are optimized
-  together. The schedule recommends 127 boards including a 10% allowance.
-- Two full-width tiered benches supported without floor legs on wall ledgers,
+- The modeled cutting estimate is 59 four-metre boards for the interior and 61
+  for the exterior if ordered separately, or 117 when all cuts are optimized
+  together. The schedule recommends 129 boards including a 10% allowance.
+- Two tiered benches, the lower one notched around the heater, supported without floor legs on wall ledgers,
   with full-clear-bay blocking end-fixed between studs behind every ledger
 - Bench tops, upper fascia and backrest from fifteen 28 x 90 x 2100 mm aspen
   boards, trimmed to fit and spaced 12 mm apart
@@ -95,7 +95,8 @@ committed before a rebuild and reflected back into `parameters.json` or
   frame, larch boards on both faces aligned with the walls, 83 mm thick, on two
   galvanised strap hinges with adjustable pins, with an outside
   roller latch, a push-in seal in the door stops and a 300 x 480 mm safety-glass window. `door.open_angle` sets how far open it is drawn.
-- 8 kW wall-mounted heater placeholder on the left wall near the door
+- Harvia Spirit SP60FC, 6 kW, on the left wall near the door, with its safety
+  distances, timber guard, sensor, Fenix panel and power unit
 
 See [DESIGN_NOTES.md](DESIGN_NOTES.md) before treating any part of the concept as
 construction information.

@@ -32,6 +32,7 @@ COLORS = {
     "hinge": (0.70, 0.73, 0.76),
     "seal": (0.15, 0.15, 0.15),
     "roller": (0.93, 0.92, 0.88),
+    "person": (0.42, 0.56, 0.72),
     "reference": (0.85, 0.20, 0.16),
     "room_wall": (0.62, 0.62, 0.60),
     "room_floor": (0.72, 0.74, 0.75),
@@ -57,6 +58,7 @@ TRANSPARENCY = {
     "hinge": 0,
     "seal": 0,
     "roller": 0,
+    "person": 0,
     "reference": 85,
     "room_wall": 70,
     "room_floor": 0,
@@ -109,7 +111,7 @@ def load_parameters() -> dict:
     if room["interior_height"] <= door["height"] + parameters["wall"]["internal_batten_end_clearance"]:
         raise ValueError(f"Interior height {room['interior_height']:.0f} mm leaves no room above the {door['height']:.0f} mm door")
     if door.get("position") == "centered":
-        door["x"] = (room["interior_width"] - door["width"]) / 2
+        door["x"] = (room["interior_width"] - door["width"]) / 2 + door.get("offset_from_centre", 0)
     elif "x" not in door:
         raise ValueError("Door requires either position='centered' or an x coordinate")
     return parameters
@@ -134,6 +136,7 @@ class ModelBuilder:
         self.quantities: list[dict] = []
         self.checks: list[dict] = []
         self.wall_insulation_area = 0.0
+        self.ceiling_upper_insulation_area = 0.0
         self.door_foil_area = 0.0
         self.ceiling_insulation_area = 0.0
         self.internal_cladding_cut_lengths: list[float] = []
@@ -286,6 +289,7 @@ class ModelBuilder:
             ("Bench board stock length", self.p["benches"]["board_stock_length"], "mm", "BenchBoardStockLength"),
             ("Bench board gap", self.p["benches"]["slat_gap"], "mm", "BenchBoardGap"),
             ("Bench support", self.p["benches"]["support"].replace("_", " "), "", "BenchSupport"),
+            ("Heater model", self.p["heater"]["model"], "", "HeaterModel"),
             ("Heater power", self.p["heater"]["power_kw"], "kW", "HeaterPower"),
             ("Ceiling attachment rail width", self.p["ceiling_attachment"]["rail_width"], "mm", "CeilingRailWidth"),
             ("Ceiling attachment rail depth", self.p["ceiling_attachment"]["rail_depth"], "mm", "CeilingRailDepth"),
@@ -495,10 +499,12 @@ class ModelBuilder:
                 f"Full clear-bay nogging between studs behind {tier.lower()} bench ledger; "
                 "end fixing and load capacity not designed"
             )
-            supported_side_bays = [
-                bay for bay in side_bays if bay[0] < ledger_end and bay[1] > y_start
-            ]
+            notch = self.lower_bench_notch() if tier == "Lower" else None
             for side, wall_x in (("left", x_left), ("right", x_right)):
+                ledger_start = notch[1] if notch and side == self.p["heater"]["wall"] else y_start
+                supported_side_bays = [
+                    bay for bay in side_bays if bay[0] < ledger_end and bay[1] > ledger_start
+                ]
                 for bay_index, (bay_start, bay_end) in enumerate(supported_side_bays, start=1):
                     bay_length = bay_end - bay_start
                     self.add_box(
@@ -532,10 +538,22 @@ class ModelBuilder:
                     )
 
         heater = self.p["heater"]
-        heater_block_y = heater["offset_from_front"] + heater["width"] / 2 - sw / 2
         heater_wall_x = x_left if heater["wall"] == "left" else x_right
-        self.add_box("Blocking", "Heater mounting block lower", (heater_wall_x, heater_block_y, heater["bottom_height"] + 100), (sd, sw, sw), category="Blocking", material="Structural softwood", color="blocking", cut_length=sw, section=section, notes="Placeholder only; relocate to selected heater bracket", count_in_cutlist=True)
-        self.add_box("Blocking", "Heater mounting block upper", (heater_wall_x, heater_block_y, heater["bottom_height"] + heater["height"] - 100), (sd, sw, sw), category="Blocking", material="Structural softwood", color="blocking", cut_length=sw, section=section, notes="Placeholder only; relocate to selected heater bracket", count_in_cutlist=True)
+        for level, (y_start, y_end, z_start, z_end) in zip(("lower", "upper"), self.heater_noggings()):
+            self.add_box("Blocking", f"Heater mounting nogging {level}", (heater_wall_x, y_start, z_start), (sd, y_end - y_start, z_end - z_start), category="Heater mounting nogging", material="Structural softwood", color="blocking", cut_length=y_end - y_start, section=section, notes="Carries the two heater battens at the bracket screw heights; heater and stones weigh about 75 kg; fixing not designed", count_in_cutlist=True)
+
+    def heater_noggings(self) -> list[tuple[float, float, float, float]]:
+        """Full-bay noggings behind the heater bracket as (y start, y end, z start, z end)."""
+        heater, wall = self.p["heater"], self.p["wall"]
+        centre = heater["offset_from_front"] + heater["width"] / 2
+        depth, sw = self.p["room"]["interior_depth"], wall["stud_width"]
+        reach = heater["bracket"]["upright_spacing"] / 2
+        bays = self.clear_bays(depth, sw, self.stud_positions(depth, sw, wall["stud_spacing"]))
+        bay = next((bay for bay in bays if bay[0] <= centre - reach and bay[1] >= centre + reach), None)
+        if bay is None:
+            raise ValueError("Heater bracket must sit within one stud bay")
+        levels = (heater["bottom_height"] + heater["bracket"][key] for key in ("lower_screw", "upper_screw"))
+        return [(*bay, level - sw / 2, level + sw / 2) for level in levels]
 
     def wall_segments(self, depth_from_inner: float, thickness: float, layer_height: float | None = None):
         room, wall, door = self.p["room"], self.p["wall"], self.p["door"]
@@ -590,6 +608,13 @@ class ModelBuilder:
         for side, x in (("Left", left_x), ("Right", right_x)):
             for index, y in enumerate(self.stud_positions(depth, batten_width, spacing), start=1):
                 self.add_box("Battens", f"{side} internal batten {index:02d}", (x, y, end_clearance), (batten_depth, batten_width, full_batten_height), category="Internal batten", material="Softwood", color="batten", cut_length=full_batten_height, section=section, notes=notes, count_in_cutlist=True)
+
+        heater = self.p["heater"]
+        bracket = heater["bracket"]
+        heater_centre = heater["offset_from_front"] + heater["width"] / 2
+        heater_x = left_x if heater["wall"] == "left" else right_x
+        for index, offset in enumerate((-bracket["upright_spacing"] / 2, bracket["upright_spacing"] / 2), start=1):
+            self.add_box("Battens", f"Heater mounting batten {index:02d}", (heater_x, heater_centre + offset - batten_width / 2, end_clearance), (batten_depth, batten_width, full_batten_height), category="Internal batten", material="Softwood", color="batten", cut_length=full_batten_height, section=section, notes="At the hole spacing of the heater bracket; fix through to both noggings and seal the vapour barrier", count_in_cutlist=True)
 
         ceiling_z = height + inside
         ceiling_span = depth - 2 * end_clearance
@@ -929,7 +954,7 @@ class ModelBuilder:
                     if blocked:
                         continue
                     part_index += 1
-                    if wall_name in ("Front", "Back"):
+                    if wall_name.startswith(("Front", "Back")):
                         xyz = (span_start, fixed_coordinate, z_start)
                         size = (span_end - span_start, wall_depth, z_end - z_start)
                     else:
@@ -957,7 +982,7 @@ class ModelBuilder:
         y_front = -inside_offset - sd
         y_back = depth + inside_offset
         cavity_bottom = sw
-        # The insulated envelope stops at the top of the sauna ceiling, below the pipes.
+        # Lower part of the envelope, up to the top of the joists; the part above follows below.
         cavity_top = room["interior_height"] + ceiling_build_up(self.p)
         joist_z = cavity_top - self.p["ceiling"]["joist_depth"]
         trimmer_obstructions = {name: [(start, end, joist_z, cavity_top)] for name, (start, end) in self.joist_trimmers().items()}
@@ -996,19 +1021,20 @@ class ModelBuilder:
         lower_y = upper_y - bench["lower_depth"]
         lower_frame_z = bench["lower_height"] - bench["slat_thickness"] - bench["frame_depth"]
         lower_ledger_z = lower_frame_z - ledger_height
-        side_obstructions = []
-        for bay_start, bay_end in standard_bays_y:
-            if bay_start < upper_y and bay_end > lower_y:
-                side_obstructions.append((bay_start, bay_end, lower_ledger_z, lower_ledger_z + ledger_height))
-            if bay_start < depth and bay_end > upper_y:
-                side_obstructions.append((bay_start, bay_end, upper_ledger_z, upper_ledger_z + ledger_height))
-        left_obstructions = list(side_obstructions)
-        right_obstructions = list(side_obstructions)
-        heater_block_start = heater["offset_from_front"] + heater["width"] / 2 - sw / 2
-        heater_obstructions = [
-            (heater_block_start, heater_block_start + sw, heater["bottom_height"] + 100, heater["bottom_height"] + 100 + sw),
-            (heater_block_start, heater_block_start + sw, heater["bottom_height"] + heater["height"] - 100, heater["bottom_height"] + heater["height"] - 100 + sw),
-        ]
+        notch = self.lower_bench_notch()
+
+        def ledger_obstructions(side: str) -> list[tuple[float, float, float, float]]:
+            lower_start = notch[1] if notch and side == heater["wall"] else lower_y
+            obstructions = []
+            for bay_start, bay_end in standard_bays_y:
+                if bay_start < upper_y and bay_end > lower_start:
+                    obstructions.append((bay_start, bay_end, lower_ledger_z, lower_ledger_z + ledger_height))
+                if bay_start < depth and bay_end > upper_y:
+                    obstructions.append((bay_start, bay_end, upper_ledger_z, upper_ledger_z + ledger_height))
+            return obstructions
+
+        left_obstructions, right_obstructions = ledger_obstructions("left"), ledger_obstructions("right")
+        heater_obstructions = self.heater_noggings()
         if heater["wall"] == "left":
             left_obstructions.extend(heater_obstructions)
         else:
@@ -1031,6 +1057,37 @@ class ModelBuilder:
                 notes="Nominal snug-fit cavity fill between ceiling joists",
             )
             self.ceiling_insulation_area += (x_end - x_start) * depth
+
+        # Above the joists, insulation fills up to the concrete beside a channel for the
+        # pipes; the wall insulation continues up to the rails to meet it.
+        concrete = room["basement_clear_height"]
+        rail_bottom = concrete - self.p["ceiling_attachment"]["rail_depth"]
+        opening = self.pipe_opening()
+        fill_start, fill_end = -inside_offset, width + inside_offset
+        blocks = (("left of pipes", fill_start, opening[0]), ("right of pipes", opening[1], fill_end)) if opening else (("", fill_start, fill_end),)
+        for suffix, x_start, x_end in blocks:
+            self.add_box(
+                "Insulation",
+                f"Ceiling upper insulation {suffix}".strip(),
+                (x_start, -inside_offset, cavity_top),
+                (x_end - x_start, depth + 2 * inside_offset, concrete - cavity_top),
+                category="Insulation",
+                material="Mineral wool",
+                color="insulation",
+                notes="Fills up to the concrete; cut to the measured height and line the pipe channel with breathable membrane",
+            )
+            self.ceiling_upper_insulation_area += (x_end - x_start) * (depth + 2 * inside_offset)
+        channel = [(opening[0], opening[1], cavity_top, rail_bottom)] if opening else []
+        back_positions, side_positions = self.stud_positions(width, sw, spacing), self.stud_positions(depth, sw, spacing)
+        for wall_name, fixed, span, positions, obstructions in (
+            ("Front", y_front, width, front_positions, channel),
+            ("Back", y_back, width, back_positions, channel),
+            ("Left", x_left, depth, side_positions, []),
+            ("Right", x_right, depth, side_positions, []),
+        ):
+            # Studs cut short below the pipes do not reach this height.
+            full = [x for x in positions if not (channel and wall_name in ("Front", "Back") and x < opening[1] and x + sw > opening[0])]
+            self.add_wall_insulation_bays(f"{wall_name} upper", fixed, self.clear_bays(span, sw, full), obstructions, cavity_top, rail_bottom)
 
     def build_envelope(self):
         room, wall = self.p["room"], self.p["wall"]
@@ -1083,13 +1140,34 @@ class ModelBuilder:
                 {"item": "Combined Siberian larch estimate with allowance", "quantity": round(allowance_price, 2), "unit": "EUR", "basis": f"{allowance_stock_count} pieces at EUR {wall['cladding_price_per_piece_eur']:.2f}; shipping excluded"},
                 {"item": "Wall mineral wool 70 mm", "quantity": round(self.wall_insulation_area / 1_000_000, 2), "unit": "m2", "basis": "Modeled cavity area excluding framing, door, header and blocking; no waste"},
                 {"item": "Ceiling mineral wool 70 mm", "quantity": round(self.ceiling_insulation_area / 1_000_000, 2), "unit": "m2", "basis": "Modeled cavity area between joists; no waste"},
+                {"item": f"Ceiling mineral wool above joists, {self.p['room']['basement_clear_height'] - self.p['room']['interior_height'] - ceiling_build_up(self.p):.0f} mm", "quantity": round(self.ceiling_upper_insulation_area / 1_000_000, 2), "unit": "m2", "basis": "Up to the concrete beside the pipe channel; no waste; thickness follows the estimated room height"},
                 {"item": "Aluminium vapour barrier", "quantity": round((foil_wall_area + ceiling_area) / 1_000_000, 2), "unit": "m2", "basis": "Net area; overlaps and waste excluded"},
             ]
         )
 
-    def build_bench(self, tier: str, height: float, depth: float, y_start: float, board_count: int):
+    def lower_bench_notch(self) -> tuple[float, float] | None:
+        """Return (length along the heater wall end, depth position where full-width boards start).
+
+        Lower bench boards in front of that position stop short of the heater guard.
+        None means that the whole bench is already behind the heater zone.
+        """
+        room, bench, heater = self.p["room"], self.p["benches"], self.p["heater"]
+        pitch = bench["slat_width"] + bench["slat_gap"]
+        bench_y = room["interior_depth"] - bench["upper_depth"] - bench["lower_depth"]
+        zone_end = heater["offset_from_front"] + heater["width"] + heater["side_clearance"] + heater["guard"]["section"]
+        short_boards = math.ceil(max(0, zone_end - bench_y) / pitch)
+        if short_boards == 0:
+            return None
+        if short_boards >= bench["lower_board_count"]:
+            raise ValueError("Heater zone leaves no full-width lower bench board to carry the notched bench")
+        return heater["depth"] + heater["front_clearance"] + heater["guard"]["section"] + bench["lower_heater_gap"], bench_y + short_boards * pitch
+
+    def build_bench(self, tier: str, height: float, depth: float, y_start: float, board_count: int, notch: tuple[float, float] | None = None):
         room, bench = self.p["room"], self.p["benches"]
         width = room["interior_width"]
+        heater_left = self.p["heater"]["wall"] == "left"
+        notch_length, notch_y = notch or (0, y_start)
+        short_x, short_width = (notch_length if heater_left else 0), width - notch_length
         slat_t, slat_w, gap = bench["slat_thickness"], bench["slat_width"], bench["slat_gap"]
         boarded_depth = board_count * slat_w + max(0, board_count - 1) * gap
         if boarded_depth > depth:
@@ -1098,21 +1176,32 @@ class ModelBuilder:
         board_notes = f"Aspen; cut from {bench['board_stock_length']} mm stock; {int(gap)} mm gaps"
         for index in range(board_count):
             y = y_start + index * (slat_w + gap)
-            self.add_box("Benches", f"{tier} bench top board {index + 1:02d}", (0, y, height - slat_t), (width, slat_w, slat_t), category=f"{tier} bench top board", material="Aspen", color="bench", cut_length=width, section=section, notes=board_notes, count_in_cutlist=True)
+            board_x, board_length = (short_x, short_width) if y < notch_y else (0, width)
+            self.add_box("Benches", f"{tier} bench top board {index + 1:02d}", (board_x, y, height - slat_t), (board_length, slat_w, slat_t), category=f"{tier} bench top board", material="Aspen", color="bench", cut_length=board_length, section=section, notes=board_notes, count_in_cutlist=True)
 
         fw, fd = bench["frame_width"], bench["frame_depth"]
         frame_z = height - slat_t - fd
         frame_section = f"{int(fw)}x{int(fd)}"
-        for side, y in (("front", y_start), ("rear", y_start + depth - fw)):
-            self.add_box("Benches", f"{tier} bench {side} rail", (0, y, frame_z), (width, fw, fd), category="Bench rail", material="Structural softwood", color="bench", cut_length=width, section=frame_section, count_in_cutlist=True)
+        rails = [("front", y_start, short_x, short_width), ("rear", y_start + depth - fw, 0, width)]
+        if notch:
+            rails.insert(1, ("middle", notch_y, 0, width))
+        for side, y, rail_x, rail_length in rails:
+            self.add_box("Benches", f"{tier} bench {side} rail", (rail_x, y, frame_z), (rail_length, fw, fd), category="Bench rail", material="Structural softwood", color="bench", cut_length=rail_length, section=frame_section, count_in_cutlist=True)
         support_positions = self.stud_positions(width, fw, 600)
+        if notch:
+            support_positions = sorted(support_positions + [short_x if heater_left else short_width - fw])
         for index, x in enumerate(support_positions, start=1):
-            self.add_box("Benches", f"{tier} bench cross rail {index:02d}", (x, y_start, frame_z), (fw, depth, fd), category="Bench cross rail", material="Structural softwood", color="bench", cut_length=depth, section=frame_section, count_in_cutlist=True)
+            in_notch = x < notch_length if heater_left else x + fw > short_width
+            rail_y = notch_y if notch and in_notch else y_start
+            rail_depth = y_start + depth - rail_y
+            self.add_box("Benches", f"{tier} bench cross rail {index:02d}", (x, rail_y, frame_z), (fw, rail_depth, fd), category="Bench cross rail", material="Structural softwood", color="bench", cut_length=rail_depth, section=frame_section, count_in_cutlist=True)
 
         ledger_z = frame_z - fw
         ledger_notes = "Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed"
-        self.add_box("Benches", f"{tier} left wall ledger", (0, y_start, ledger_z), (fd, depth, fw), category="Bench wall ledger", material="Structural softwood", color="bench", cut_length=depth, section=frame_section, notes=ledger_notes, count_in_cutlist=True)
-        self.add_box("Benches", f"{tier} right wall ledger", (width - fd, y_start, ledger_z), (fd, depth, fw), category="Bench wall ledger", material="Structural softwood", color="bench", cut_length=depth, section=frame_section, notes=ledger_notes, count_in_cutlist=True)
+        for side, x in (("left", 0), ("right", width - fd)):
+            ledger_y = notch_y if (side == "left") == heater_left else y_start
+            ledger_length = y_start + depth - ledger_y
+            self.add_box("Benches", f"{tier} {side} wall ledger", (x, ledger_y, ledger_z), (fd, ledger_length, fw), category="Bench wall ledger", material="Structural softwood", color="bench", cut_length=ledger_length, section=frame_section, notes=ledger_notes, count_in_cutlist=True)
         if math.isclose(y_start + depth, room["interior_depth"]):
             self.add_box("Benches", f"{tier} rear wall ledger", (0, room["interior_depth"] - fd, ledger_z), (width, fd, fw), category="Bench wall ledger", material="Structural softwood", color="bench", cut_length=width, section=frame_section, notes=ledger_notes, count_in_cutlist=True)
 
@@ -1142,7 +1231,7 @@ class ModelBuilder:
         upper_y = room["interior_depth"] - bench["upper_depth"]
         lower_y = upper_y - bench["lower_depth"]
         self.build_bench("Upper", bench["upper_height"], bench["upper_depth"], upper_y, bench["upper_board_count"])
-        self.build_bench("Lower", bench["lower_height"], bench["lower_depth"], lower_y, bench["lower_board_count"])
+        self.build_bench("Lower", bench["lower_height"], bench["lower_depth"], lower_y, bench["lower_board_count"], self.lower_bench_notch())
 
         fascia_count = bench["upper_fascia_count"]
         if fascia_count != 1:
@@ -1163,25 +1252,118 @@ class ModelBuilder:
             }
         )
 
-    def build_heater_placeholder(self):
+    def build_heater(self):
+        """Simplified Harvia Spirit outline with its published safety distances, guard, sensor and controls."""
         room, heater = self.p["room"], self.p["heater"]
-        x = 0 if heater["wall"] == "left" else room["interior_width"] - heater["depth"]
-        y = heater["offset_from_front"]
-        z = heater["bottom_height"]
-        self.add_box("Heater", "8 kW heater placeholder", (x, y, z), (heater["depth"], heater["width"], heater["height"]), category="Heater placeholder", material="Metal", color="heater", notes="Replace with exact selected product")
-        clearance_x = heater["placeholder_front_clearance"]
-        clearance_y = heater["placeholder_side_clearance"]
-        keep_clear_x = 0 if heater["wall"] == "left" else x - clearance_x
-        self.add_box("References", "Heater provisional keep-clear volume", (keep_clear_x, max(0, y - clearance_y), 0), (heater["depth"] + clearance_x, heater["width"] + 2 * clearance_y, z + heater["height"] + 200), category="Reference only", material="Not applicable", color="reference", notes="Not an approved safety distance; use selected heater manual", transparency=85)
+        width, depth, height = heater["width"], heater["depth"], heater["height"]
+        side, front = heater["side_clearance"], heater["front_clearance"]
+        y, z = heater["offset_from_front"], heater["bottom_height"]
+        left = heater["wall"] == "left"
 
-        guard_height = 650
-        post = 35
-        guard_x = x + heater["depth"] + clearance_x - post if heater["wall"] == "left" else x - clearance_x
-        guard_front = max(0, y - clearance_y)
-        guard_back = min(room["interior_depth"], y + heater["width"] + clearance_y)
-        for index, gy in enumerate((guard_front, guard_back - post), start=1):
-            self.add_box("HeaterGuard", f"Heater guard post {index}", (guard_x, gy, 0), (post, post, guard_height), category="Heater guard", material="Sauna timber", color="guard", cut_length=guard_height, section=f"{post}x{post}", notes="Placeholder geometry; manufacturer clearances govern", count_in_cutlist=True)
-        self.add_box("HeaterGuard", "Heater guard top rail", (guard_x, guard_front, guard_height - post), (post, guard_back - guard_front, post), category="Heater guard", material="Sauna timber", color="guard", cut_length=guard_back - guard_front, section=f"{post}x{post}", notes="Placeholder geometry; manufacturer clearances govern", count_in_cutlist=True)
+        def from_wall(start: float, size: float) -> float:
+            """x origin of a part that starts the given distance from the heater wall."""
+            return start if left else room["interior_width"] - start - size
+
+        # Barrel-shaped cage, drawn at the origin and placed by add_box: widest at mid height,
+        # trimmed to the published envelope.
+        x = from_wall(0, depth)
+        rings = []
+        for level, scale in ((0, 0.60), (0.25, 0.90), (0.55, 1.0), (0.85, 0.84), (1.0, 0.45)):
+            circle = Part.Wire(Part.Circle(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 1).toShape())
+            half_depth, half_width = depth / 2 * max(scale, 0.7), width / 2 * scale
+            centre_x = half_depth if left else depth - half_depth
+            rings.append(circle.transformGeometry(App.Matrix(half_depth, 0, 0, centre_x, 0, half_width, 0, width / 2, 0, 0, 1, level * height)))
+        body = Part.makeLoft(rings, True).common(Part.makeBox(depth, width, height))
+        self.add_box("Heater", heater["model"], (x, y, z), (depth, width, height), category="Heater", material="Steel and stones", color="heater", notes=f"{heater['item_number']}, {heater['power_kw']} kW; simplified outline within {width}x{depth}x{height} mm", shape=body)
+        self.add_box("References", "Heater safety distances", (from_wall(0, depth + front), y - side, 0), (depth + front, width + 2 * side, z + height + heater["ceiling_clearance"]), category="Reference only", material="Not applicable", color="reference", notes="Harvia product page distances to combustible material; the supplied manual governs", transparency=85)
+
+        sensor = heater["sensor"]
+        self.add_box("Heater", "Heater temperature sensor", (from_wall(0, sensor["depth"]), y + width / 2 - sensor["width"] / 2, room["interior_height"] - sensor["ceiling_distance"] - sensor["height"]), (sensor["depth"], sensor["width"], sensor["height"]), category="Heater control", material="Control unit", color="seal", notes="On the heater centre line, 100 mm below the ceiling; no air inlet within 1000 mm")
+        outside = -wall_build_up(self.p)
+        unit, panel = heater["power_unit"], heater["control_panel"]
+        self.add_box("Heater", "Heater power unit", (unit["centre_x"] - unit["width"] / 2, outside - unit["depth"], unit["bottom_height"]), (unit["width"], unit["depth"], unit["height"]), category="Heater control", material="Control unit", color="seal", notes="Position provisional, electrician to confirm; cable glands must point down")
+        self.add_box("Heater", "Heater control panel", (panel["centre_x"] - panel["width"] / 2, outside - panel["depth"], panel["centre_height"] - panel["height"] / 2), (panel["width"], panel["depth"], panel["height"]), category="Heater control", material="Control unit", color="seal", notes="Fenix panel, included with the heater")
+
+        # The guard is timber, so it stands completely outside the safety distances.
+        guard = heater["guard"]
+        post, guard_height = guard["section"], guard["height"]
+        if guard_height > z + height:
+            raise ValueError("Heater guard must not be higher than the heater")
+        if y - side < post:
+            raise ValueError("No room for the heater guard between the heater and the front wall")
+        guard_front, guard_back = y - side - post, y + width + side + post
+        guard_x = from_wall(depth + front, post)
+        section, notes = f"{post}x{post}", "Outside the heater safety distances; not higher than the heater"
+
+        def add_guard(name, xyz, size, length):
+            self.add_box("HeaterGuard", f"Heater guard {name}", xyz, size, category="Heater guard", material="Sauna timber", color="guard", cut_length=length, section=section, notes=notes, count_in_cutlist=True)
+
+        for index, post_y in enumerate((guard_front, guard_back - post), start=1):
+            add_guard(f"post {index}", (guard_x, post_y, 0), (post, post, guard_height), guard_height)
+        for level, rail_z in (("lower", guard["lower_rail_height"] - post), ("top", guard_height - post)):
+            front_length = guard_back - guard_front - 2 * post
+            add_guard(f"{level} rail", (guard_x, guard_front + post, rail_z), (post, front_length, post), front_length)
+            add_guard(f"{level} bench-side rail", (from_wall(0, depth + front), guard_back - post, rail_z), (depth + front, post, post), depth + front)
+
+        clear_above = room["interior_height"] - z - height
+        floor_low, floor_high = heater["floor_clearance_range"]
+        volume_low, volume_high = heater["room_volume_range"]
+        window = self.p["door"]["window"]
+        glass_area = (window["width"] + 2 * window["glass_lap"]) * (window["height"] + 2 * window["glass_lap"]) / 1_000_000
+        volume = room["interior_width"] * room["interior_depth"] * room["interior_height"] / 1_000_000_000
+        sizing_volume = volume + heater["uninsulated_volume_per_m2"] * glass_area
+        source = f"{heater['model']}, Harvia product page"
+        for check, passed, value, requirement in (
+            ("Heater minimum room height", room["interior_height"] >= heater["min_room_height"], f"{room['interior_height']:.0f} mm clear", f"at least {heater['min_room_height']} mm"),
+            ("Heater distance to ceiling", clear_above >= heater["ceiling_clearance"], f"{clear_above:.0f} mm", f"at least {heater['ceiling_clearance']} mm"),
+            ("Heater distance to floor", floor_low <= z <= floor_high, f"{z:.0f} mm", f"{floor_low} to {floor_high} mm"),
+            ("Heater output for sauna volume", volume_low <= volume and sizing_volume <= volume_high, f"{volume:.2f} m3; {sizing_volume:.2f} m3 with door glass", f"{volume_low} to {volume_high} m3"),
+        ):
+            self.checks.append({"check": check, "status": "PASS" if passed else "FAIL", "value": value, "requirement": requirement, "notes": source})
+
+    def build_person(self):
+        """Add a simplified figure lying on the upper bench, for scale only."""
+        room, bench, person = self.p["room"], self.p["benches"], self.p["person"]
+        scale = person["height"] / 1800
+        if person["height"] > room["interior_width"]:
+            raise ValueError("Person is taller than the upper bench is long")
+        # Drawn at 1800 mm: distance from the crown along the body, offset across it, height above the bench.
+        x_dir = App.Vector(1, 0, 0)
+
+        def limb(sections, side=0):
+            wires = []
+            for along, across, half_width, half_height in sections:
+                ellipse_axes = (half_width, half_height)
+                circle = Part.Wire(Part.Circle(App.Vector(0, 0, 0), x_dir, 1).toShape())
+                matrix = App.Matrix(1, 0, 0, along, 0, ellipse_axes[0], 0, side * across, 0, 0, ellipse_axes[1], half_height)
+                wires.append(circle.transformGeometry(matrix))
+            return Part.makeLoft(wires, True)
+
+        def ellipsoid(centre, radii):
+            matrix = App.Matrix(radii[0], 0, 0, centre[0], 0, radii[1], 0, centre[1], 0, 0, radii[2], centre[2])
+            return Part.makeSphere(1).transformGeometry(matrix)
+
+        parts = [
+            ellipsoid((118, 0, 100), (118, 78, 98)),
+            limb(((190, 0, 58, 60), (330, 0, 70, 75))),
+            limb(((285, 0, 95, 70), (340, 0, 205, 98), (480, 0, 180, 115), (680, 0, 150, 98), (860, 0, 175, 108), (950, 0, 150, 85))),
+        ]
+        for side in (-1, 1):
+            parts += [
+                limb(((860, 90, 82, 85), (1270, 95, 56, 60), (1400, 95, 56, 58), (1730, 95, 36, 40)), side),
+                ellipsoid((1755, side * 100, 115), (45, 45, 115)),
+                limb(((320, 215, 40, 60), (620, 232, 40, 42), (880, 232, 27, 30)), side),
+                ellipsoid((950, side * 230, 24), (85, 38, 22)),
+            ]
+        figure = parts[0].multiFuse(parts[1:])
+        length_margin = (room["interior_width"] - person["height"]) / 2
+        bench_front = room["interior_depth"] - bench["upper_depth"]
+        bench_back = room["interior_depth"] - bench["slat_thickness"] - 20
+        head_right = person["head_end"] == "right"
+        origin_x = room["interior_width"] - length_margin if head_right else length_margin
+        placement = App.Placement(App.Vector(origin_x, (bench_front + bench_back) / 2, bench["upper_height"]), App.Rotation(App.Vector(0, 0, 1), 180 if head_right else 0))
+        figure = figure.scaled(scale) if scale != 1 else figure
+        self.add_box("Person", "Person lying on upper bench", (0, 0, 0), (1, 1, 1), category="Reference only", material="Not applicable", color="person", notes=f"{person['height']:.0f} mm tall figure for scale; hide or show with this group", shape=figure).Placement = placement
 
     def build_reference_geometry(self):
         room, wall = self.p["room"], self.p["wall"]
@@ -1193,6 +1375,17 @@ class ModelBuilder:
         rail_bottom = room["basement_clear_height"] - self.p["ceiling_attachment"]["rail_depth"]
         derived_outer_width = room["interior_width"] + 2 * wall_build_up(self.p)
         derived_outer_depth = room["interior_depth"] + 2 * wall_build_up(self.p)
+        opening, post = self.pipe_opening(), self.hinge_post_position()
+        clear_of_pipes = opening is None or post + wall["stud_width"] <= opening[0] or post >= opening[1]
+        self.checks.append(
+            {
+                "check": "Door hinge post runs full height",
+                "status": "PASS" if clear_of_pipes else "REVIEW",
+                "value": f"hinge post at {post:.0f} to {post + wall['stud_width']:.0f} mm" + (f"; pipe opening {opening[0]:.0f} to {opening[1]:.0f} mm" if opening else ""),
+                "requirement": "At least one door post on the hinge side must reach the ceiling rail beside the pipes",
+                "notes": "Shift the door with door.offset_from_centre once the pipes are measured",
+            }
+        )
         self.checks.append(
             {
                 "check": "Finished outside footprint",
@@ -1209,15 +1402,6 @@ class ModelBuilder:
                 "value": f"finish top {ceiling_top:.1f} mm; rail underside {rail_bottom:.1f} mm",
                 "requirement": "Ceiling build-up must not extend above rail underside",
                 "notes": f"{rail_bottom - ceiling_top:.0f} mm between ceiling build-up and rail underside",
-            }
-        )
-        self.checks.append(
-            {
-                "check": "Heater minimum room height",
-                "status": "PENDING",
-                "value": f"{room['interior_height']:.0f} mm clear",
-                "requirement": "Selected heater installation manual",
-                "notes": "Some 8 kW wall heaters require 2000 mm",
             }
         )
         self.checks.append(
@@ -1828,9 +2012,10 @@ class ModelBuilder:
             ("InternalCladding", "08 Internal Siberian larch cladding"),
             ("ExternalCladding", "09 External Siberian larch cladding"),
             ("Benches", "10 Benches"),
-            ("Heater", "11 Heater placeholder"),
-            ("HeaterGuard", "12 Heater guard placeholder"),
+            ("Heater", "11 Heater, sensor and controls"),
+            ("HeaterGuard", "12 Heater guard"),
             ("Door", "13 Sauna door"),
+            ("Person", "70 Person for scale"),
             ("BasementRoom", "80 Existing basement room"),
             ("RoomServices", "81 Room fixtures and water pipes"),
             ("References", "99 Reference / keep-clear volumes"),
@@ -1840,7 +2025,8 @@ class ModelBuilder:
         self.build_framing()
         self.build_envelope()
         self.build_benches()
-        self.build_heater_placeholder()
+        self.build_heater()
+        self.build_person()
         self.build_reference_geometry()
         self.build_basement_room()
         self.write_schedules()

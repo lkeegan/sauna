@@ -6,9 +6,9 @@ Status: **concept only — not construction-ready**
 
 1. "70 cm wide studs" has been interpreted as **45 x 70 mm studs**, not 700 mm
    timber and not 700 mm stud spacing.
-2. The finished outside footprint is 2206 mm across the door wall by 1800 mm
+2. The finished outside footprint is 2296 mm across the door wall by 1800 mm
    deep. The 128 mm wall build-up on each side gives a derived clear interior of
-   1950 x 1544 mm. The 19 mm ceiling lining reduces the clear height to 2020 mm
+   2040 x 1544 mm. The 19 mm ceiling lining reduces the clear height to 2020 mm
    (see note 18).
 3. The basement clear height is taken as 2280 mm, estimated from photos. It must be measured at
    the lowest point over the complete cabin footprint.
@@ -17,6 +17,9 @@ Status: **concept only — not construction-ready**
    sauna envelope.
 5. Both benches are on the rear wall. The upper bench is 600 mm deep at 900 mm;
    the lower bench is 450 mm deep at 450 mm and sits in front of the upper tier.
+   Next to the heater, the front board of the lower bench stops 450 mm from the
+   wall; the three behind it run full width. A middle rail carries this notch,
+   and the bench front cantilevers about 100 mm from it at that end.
    Neither tier has floor legs. Both rest on ledgers fixed to the side walls; the
    upper tier also has a rear-wall ledger. Each supporting block is a full-bay
    nogging fitted between and end-fixed to adjacent studs; blocks are included
@@ -26,7 +29,8 @@ Status: **concept only — not construction-ready**
    boards. All adjacent boards have 12 mm clear gaps. The backrest starts 150 mm
    above the upper bench and is fixed to vertical supports aligned with the rear
    wall framing.
-6. The door is centred on the front wall and opens outward. It is built like the
+6. The door sits 30 mm right of centre in the front wall, so that the hinge post
+   clears the ceiling pipes, and opens outward. It is built like the
    walls but thinner: 19 mm larch, a 45 x 70 mm frame with 45 mm mineral wool,
    aluminium foil and 19 mm larch, 83 mm in total and about 41 kg. At the full
    128 mm wall thickness its inner edge would hit the latch-side stud. Timber
@@ -63,9 +67,18 @@ Status: **concept only — not construction-ready**
 8. Two 100 mm overall-diameter insulated water pipes run above the sauna
    ceiling, front-to-back. They are clash markers, not surveyed services; their
    route is described in note 16.
-9. The heater is shown on the front-left and is only a dimensional placeholder.
-   Its mounting, safety zone,
-   guard, ventilation, controls, sensor and cable route are not approved.
+9. The heater is a Harvia Spirit SP60FC (HSP604MFC), 6 kW, wall-mounted at the
+   front left, 100 mm from the front wall and 150 mm above the floor. Harvia lists
+   it for 5-8 m3; the sauna has 6.4 m3, or 6.6 m3 with Harvia's allowance of
+   1.2 m3 per m2 of uninsulated surface for the door glass. Safety distances to
+   timber are 60 mm at the sides and front, 900 mm above, 100-300 mm below. The
+   timber guard stands outside them and must not be higher than the heater. The
+   bracket screws need two uprights 116 mm apart: two extra battens, carried by
+   two full-bay noggings. Bracket and guard details come from a North American
+   Spirit manual, so check them against the manual supplied. The Fenix panel,
+   power unit and temperature sensor are included; the sensor goes on the heater
+   centre line 100 mm below the ceiling. Panel and power unit are drawn outside,
+   left of the door; the electrician decides their final position.
 10. The 20 x 45 mm internal wall battens are shown vertically at nominal 600 mm
     spacing, and the ceiling battens run across the ceiling at the same nominal
     spacing. Batten ends stop 20 mm short of junctions, and the cladding has a
@@ -73,9 +86,9 @@ Status: **concept only — not construction-ready**
     spacing and orientation must suit the selected cladding and all fixture and
     penetration locations.
 11. The wall studs and aligned wall battens are at nominal 600 mm spacing in the
-    side walls, with clear bays of up to 555 mm. In the front and back walls and
-    the ceiling joists they are spread evenly at 635 mm, with 590 mm clear bays,
-    because a strict 600 mm grid would leave a 60 mm sliver bay. Both suit common
+    all walls and the ceiling joists, with clear bays of up to 555 mm. The front
+    and back walls and the ceiling end in a narrower 150 mm bay on the right.
+    This suits common
     German 575/600 mm flexible mineral-wool formats. The exact 70 mm-thick
     product is not yet selected.
 12. Mineral wool is modelled as separate snug-fit pieces within each clear stud
@@ -87,9 +100,9 @@ Status: **concept only — not construction-ready**
     ceiling boards run front-to-back. The geometry shows flat 80 mm cover strips
     rather than the detailed tongue-and-groove profile. Board attachment, corner
     trims, movement joints and the required substrate remain to be detailed.
-    The modeled cutting estimate is 56 lengths inside and 61 outside if optimized
-    separately, or 115 lengths when all cuts are combined; the purchasing
-    allowance is 127 lengths.
+    The modeled cutting estimate is 59 lengths inside and 61 outside if optimized
+    separately, or 117 lengths when all cuts are combined; the purchasing
+    allowance is 129 lengths.
 14. The existing Wasch-/Trockenraum is modelled as 5440 mm north-south by
     3500 mm east-west with 300 mm walls, as dimensioned on the basement plan. In
     the model +x is south and +y is east. Door and window positions and widths
@@ -100,10 +113,11 @@ Status: **concept only — not construction-ready**
     window is hinged on the left seen from inside. It opens into the room and is
     assumed to pivot at the inside wall face.
 15. The sauna position in the room is provisional: 200 mm off the east wall, to
-    clear the water pipes, and 2150 mm from the north wall. This clears the sink,
+    clear the water pipes, and 2060 mm from the north wall. This clears the sink,
     floor drain, window and all door swings, keeps both ceiling pipes between the
     side walls, and leaves 1500 mm in front of the sauna and 1084 mm to the south
-    wall. The sauna clears the open window by 84 mm and the sink by 30 mm.
+    wall. The sauna clears the open window by 84 mm and the sink by 40 mm.
+    The floor drain is about 105 mm from its north side.
 16. The shower, sink cabinet, taps, pipes and floor drain follow the owner's
     description and two photos of the room. Positions were calculated from the
     photos using the wall tiles as a scale (about 153 mm per tile and joint) and
@@ -114,9 +128,9 @@ Status: **concept only — not construction-ready**
     tap is about 2460 mm from the north wall. Both taps served washing machines.
     On the ceiling the pipes are continuous and insulated to about 100 mm each.
     They run straight west, over the sauna and into the next room.
-17. The sink is modelled as a proposed 900 x 450 mm replacement directly beside
-    the shower. The existing cabinet is about 980 x 560 mm and would conflict
-    with the sauna. The window limits the sauna to at most 2234 mm from the
+17. The sink is modelled as a proposed 800 x 450 mm replacement directly beside
+    the shower, with its basin at the sauna end under the existing tap. The existing cabinet is about 980 x 560 mm and would conflict
+    with the sauna. The window limits the sauna to at most 2144 mm from the
     north wall.
 18. The photos suggest a 2280 mm ceiling and a lowest pipe point of 2150 mm. The
     sauna ceiling build-up stops about 20 mm below the pipes, which sets the
@@ -126,14 +140,20 @@ Status: **concept only — not construction-ready**
     under a 45 x 70 mm trimmer that also carries the ceiling joists. The hinge
     post beside it runs full height. Trimmers,
     hangers and the interrupted rails are not structurally designed.
-19. Wall insulation and vapour barrier stop at the sauna ceiling. The space above
-    it, containing the pipes, is open to the room only at the two pipe openings;
-    its ventilation is not yet designed.
+19. The vapour barrier stops at the sauna ceiling, but the insulation continues
+    above it: the wall insulation up to the ceiling rails, and a 151 mm layer over
+    the joists up to the concrete. A 255 mm wide channel for the two pipes is left
+    free, open to the room in front and to the ventilated gap behind, so that air
+    keeps the cold water pipe from warming with the sauna. Line the channel with
+    breathable membrane, not foil. The insulation dries slowly, so the vapour
+    barrier must be fully taped. The slab above has underfloor heating in its
+    screed; the owner plans short dowels only, staying in the concrete below it.
 20. Both ceiling lights are within the sauna footprint and have to be moved. Their
     positions, and the partly hidden radiator below the window, are estimated from photos. Heating
     pipes near the ceiling on the south, west and north walls are not modelled.
-21. The lower bench overlaps the heater placeholder by 96 mm front-to-back. The
-    bench depth or heater position has to change to suit the heater selected.
+21. The lower bench is notched around the heater, its safety distances and the
+    guard; the notch follows the heater parameters. A 1800 mm figure on the upper
+    bench is for scale only.
 22. The side cladding runs past the sauna to the masonry and closes the 200 mm gap
     behind it. The left boards are slotted for the two wall pipes. The gap is not
     accessible without unscrewing boards, so the two unused cold connections
@@ -146,7 +166,7 @@ Status: **concept only — not construction-ready**
 ## Measurements needed next
 
 - Basement ceiling height at all four cabin corners and at the centre
-- Verify the available footprint against the 2206 x 1800 mm finished outside size
+- Verify the available footprint against the 2296 x 1800 mm finished outside size
 - Centreline, direction, insulated outside diameter and lowest soffit of each
   ceiling pipe; include valves, unions, hangers and other projections
 - Door and window positions, widths and heights, and the window sill height, to
@@ -160,22 +180,22 @@ Status: **concept only — not construction-ready**
 - Intended stud cross-section and spacing
 - Exact mineral-wool product, available thickness and cutting width
 - Hinge pin position and compressed seal width, from the bought parts
-- Exact heater make and model, including control/sensor arrangement
+- Final position of the heater power unit and control panel, and the cable routes
 - Available ventilation route into and out of the basement room
 
 ## Construction and safety hold points
 
 - The interior height is about 260 mm less than the room height, and 130 mm less
-  than the lowest pipe point. Some common 8 kW wall heaters, including the Harvia
-  SW80 example, require at least 2000 mm, so only about 20 mm is spare. Confirm
-  both heights on site before selecting a heater or cutting studs.
-- Heater clearances vary materially by model. Do not size the timber guard,
-  blocking, benches, air openings, or sensor position from the placeholder.
-- The heater manufacturer must confirm that the final cabin volume and height
-  suit the selected 8 kW heater. Glazing and other uninsulated surfaces can alter
-  the effective volume used for heater sizing.
-- Air inlet and outlet sizes and positions must follow the selected heater and
-  control-system instructions. Insufficient ventilation can overheat equipment.
+  than the lowest pipe point. Harvia lists a minimum room height of 2000 mm for
+  the heater, so only about 20 mm is spare. Confirm both heights on site before
+  buying the heater or cutting studs.
+- Check every heater distance, the bracket and the sensor position against the
+  manual supplied with the heater before fixing the guard, noggings or benches.
+- Air openings are not modelled. Harvia asks for six air changes per hour: an
+  inlet of 50-100 mm diameter under or beside the heater, at least 1000 mm from
+  the sensor (500 mm if it blows away from it), and an outlet of about twice that
+  diameter near the floor, as far from the heater as possible. Insufficient
+  ventilation can overheat equipment.
 - Electrical design and final connection must be completed by the electrician,
   including supply, protective devices, control unit, sensor, lighting and cable
   temperature ratings.
@@ -199,16 +219,11 @@ Status: **concept only — not construction-ready**
 
 ## Manufacturer references reviewed
 
-These are examples establishing that the final heater model matters; they are
-not specifications for the placeholder in this model.
-
-- Harvia The Wall SW80, 8 kW: published room range 7–12 m3 and model-specific
-  clearances and 2 m minimum room height:
-  <https://www.harvia.com/de/produkts/HSW800400M/the-wall-sw80-80-kw-blacksteel>
-- Harvia KIP80, 8 kW: a similar-size heater with different published clearance
-  values: <https://www.harvia.com/en/products/HBK800230S/kip80-steel>
-- EOS Majesty installation instructions: gives heater-specific cabin volume,
-  clearance, and air-opening requirements:
-  <https://www.eos-sauna.com/fileadmin/user_upload/EOS/pdf/gbaw/englisch/saunaoefen/Majesty_-_MA_en.pdf>
+- Harvia Spirit SP60FC, the heater modelled:
+  <https://www.harvia.com/en/products/HSP604MFC>
+- Harvia Spirit installation manual, North American edition, for the bracket, guard
+  and ventilation:
+  <https://cdn.shopify.com/s/files/1/0732/8625/4870/files/Harvia-Spirit-IOM.pdf>
+- Harvia Fenix 110 control unit manual, version 05/25, for the sensor and power unit
 - ROCKWOOL Flexirock 035: current German timber-frame slab dimensions and fitting
   guidance: <https://www.rockwool.com/de/produkte/flexirock-035/>
