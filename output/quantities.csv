@@ -1,20 +1,20 @@
 item,quantity,unit,basis
-Door mineral wool 45 mm,0.44,m2,Modeled door cavity; no waste
-"Door glass, tempered (ESG) 224x1224x8 mm",1,pieces,Visible window 200 x 1200 mm
+Door mineral wool 45 mm,0.61,m2,Modeled door cavity; no waste
+"Door glass, tempered (ESG) 340x520x8 mm",1,pieces,Visible window 300 x 480 mm
 "Galvanised strap hinge set, 500 mm straps, 13 mm adjustable pins",1,set,Two straps and two pin plates; screws and bolts not included; load rating not published
 "Surface-mounted sauna roller latch, 130-150 N spring",1,pieces,Eliga 85005 or colour variant; strike made from hardwood; screws not included
 "Sauna door seal, push-in, 5 mm groove",4.35,m,Top and both sides; order 5 m
-Internal Siberian larch Softline 19x90 mm,54,4000 mm pieces,Walls and ceiling; first-fit-decreasing estimate from modeled cuts; 80 mm cover
-Internal Siberian larch installed length,205.59,lfm,Modeled wall and ceiling board cuts before saw kerf
-External Siberian larch Softline 19x90 mm,60,4000 mm pieces,"Walls, extended to the masonry behind the sauna; first-fit-decreasing estimate from modeled horizontal cuts; 80 mm cover"
-External Siberian larch installed length,231.63,lfm,Modeled board cuts before saw kerf
-Combined Siberian larch optimized purchase,112,4000 mm pieces,Interior and exterior cuts optimized together; no saw kerf or defect allowance
-Combined Siberian larch practical order,124,4000 mm pieces,"Combined cutting estimate plus 10% allowance, rounded up"
-Combined Siberian larch material estimate,1635.2,EUR,112 pieces at EUR 14.60; shipping excluded
-Combined Siberian larch estimate with allowance,1810.4,EUR,124 pieces at EUR 14.60; shipping excluded
+Internal Siberian larch Softline 19x90 mm,56,4000 mm pieces,Walls and ceiling; first-fit-decreasing estimate from modeled cuts; 80 mm cover
+Internal Siberian larch installed length,206.97,lfm,Modeled wall and ceiling board cuts before saw kerf
+External Siberian larch Softline 19x90 mm,61,4000 mm pieces,"Walls, extended to the masonry behind the sauna; first-fit-decreasing estimate from modeled horizontal cuts; 80 mm cover"
+External Siberian larch installed length,232.83,lfm,Modeled board cuts before saw kerf
+Combined Siberian larch optimized purchase,115,4000 mm pieces,Interior and exterior cuts optimized together; no saw kerf or defect allowance
+Combined Siberian larch practical order,127,4000 mm pieces,"Combined cutting estimate plus 10% allowance, rounded up"
+Combined Siberian larch material estimate,1679.0,EUR,115 pieces at EUR 14.60; shipping excluded
+Combined Siberian larch estimate with allowance,1854.2,EUR,127 pieces at EUR 14.60; shipping excluded
 Wall mineral wool 70 mm,11.25,m2,"Modeled cavity area excluding framing, door, header and blocking; no waste"
 Ceiling mineral wool 70 mm,2.73,m2,Modeled cavity area between joists; no waste
-Aluminium vapour barrier,17.03,m2,Net area; overlaps and waste excluded
+Aluminium vapour barrier,17.13,m2,Net area; overlaps and waste excluded
 Aspen boards 28x90x2100 mm,15,pieces,6 upper top + 1 upper fascia + 4 backrest + 4 lower top
 Clear internal volume,6.08,m3,Before benches and heater
 Ceiling attachment zone to concrete,151,mm,Above the sauna ceiling build-up; contains ceiling rails and water pipes

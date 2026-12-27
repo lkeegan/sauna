@@ -28,13 +28,14 @@ Status: **concept only — not construction-ready**
    wall framing.
 6. The door is centred on the front wall and opens outward. It is built like the
    walls but thinner: 19 mm larch, a 45 x 70 mm frame with 45 mm mineral wool,
-   aluminium foil and 19 mm larch, 83 mm in total and about 42 kg. At the full
+   aluminium foil and 19 mm larch, 83 mm in total and about 41 kg. At the full
    128 mm wall thickness its inner edge would hit the latch-side stud. Timber
    stops at both sides and the top leave 640 mm clear, or about 610 mm when the
    door stands open at 90 degrees. The bottom plate forms a 45 mm threshold,
    leaving a clear height of about 1825 mm. The right-hand hinge side, as seen
    from outside, is provisional and keeps the approach from the shower side open.
-   A 200 x 1200 mm window uses one 224 x 1224 x 8 mm tempered (ESG) pane, held by
+   A 300 x 480 mm window at 1140-1620 mm height, six boards high, suits standing
+   adults and a 1.3 m tall child (eye height about 1.2 m). It uses one 340 x 520 x 8 mm tempered (ESG) pane with a 20 mm edge all round, held by
    beads screwed from inside. Order the glass only after the door frame is built
    and measured. Two galvanised strap hinges (HAUS&DACH HUD1000-03-003,
    500 mm straps, 13 mm pins) are drawn from the dimension sheet of the 300 mm set. The pin
@@ -86,9 +87,9 @@ Status: **concept only — not construction-ready**
     ceiling boards run front-to-back. The geometry shows flat 80 mm cover strips
     rather than the detailed tongue-and-groove profile. Board attachment, corner
     trims, movement joints and the required substrate remain to be detailed.
-    The modeled cutting estimate is 54 lengths inside and 60 outside if optimized
-    separately, or 112 lengths when all cuts are combined; the purchasing
-    allowance is 124 lengths.
+    The modeled cutting estimate is 56 lengths inside and 61 outside if optimized
+    separately, or 115 lengths when all cuts are combined; the purchasing
+    allowance is 127 lengths.
 14. The existing Wasch-/Trockenraum is modelled as 5440 mm north-south by
     3500 mm east-west with 300 mm walls, as dimensioned on the basement plan. In
     the model +x is south and +y is east. Door and window positions and widths

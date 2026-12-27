@@ -1357,18 +1357,22 @@ class ModelBuilder:
         if mullions[0][0] < rail_x[0] or mullions[1][1] > rail_x[1] or trimmers[0][0] < cavity_z[0] or trimmers[1][1] > cavity_z[1]:
             raise ValueError("Sauna door window does not fit between the door stiles and rails")
         small = {**frame, "section": f"{int(core)}x{int(mullion)}"}
-        for name, x in zip(("latch side", "hinge side"), mullions):
-            add(f"Door window mullion {name}", x, core_faces, cavity_z, cut_length=cavity_z[1] - cavity_z[0], **small)
         for name, z in zip(("below", "above"), trimmers):
-            add(f"Door window trimmer {name}", rebate[:2], core_faces, z, cut_length=rebate[1] - rebate[0], **small)
-        middle = (core_z[0] + core_z[1] - mullion) / 2
-        cells = [(rebate[:2], (cavity_z[0], trimmers[0][0])), (rebate[:2], (trimmers[1][1], cavity_z[1]))]
-        for name, x in (("latch side", (rail_x[0], mullions[0][0])), ("hinge side", (mullions[1][1], rail_x[1]))):
-            add(f"Door middle rail {name}", x, core_faces, (middle, middle + mullion), cut_length=x[1] - x[0], **small)
-            cells += [(x, (cavity_z[0], middle)), (x, (middle + mullion, cavity_z[1]))]
+            add(f"Door window rail {name}", rail_x, core_faces, z, cut_length=rail_x[1] - rail_x[0], **small)
+        for name, x in zip(("latch side", "hinge side"), mullions):
+            add(f"Door window mullion {name}", x, core_faces, rebate[2:], cut_length=rebate[3] - rebate[2], **small)
+        cells = [((rail_x[0], mullions[0][0]), rebate[2:]), ((mullions[1][1], rail_x[1]), rebate[2:])]
+        # A middle rail stiffens any tall cavity left above or below the window.
+        for name, (low, high) in (("lower", (cavity_z[0], trimmers[0][0])), ("upper", (trimmers[1][1], cavity_z[1]))):
+            if high - low > 800:
+                middle = (low + high - mullion) / 2
+                add(f"Door {name} middle rail", rail_x, core_faces, (middle, middle + mullion), cut_length=rail_x[1] - rail_x[0], **small)
+                cells += [(rail_x, (low, middle)), (rail_x, (middle + mullion, high))]
+            else:
+                cells.append((rail_x, (low, high)))
         wool_area = 0.0
         for index, (x, z) in enumerate(cells, start=1):
-            if z[1] > z[0]:
+            if x[1] > x[0] and z[1] > z[0]:
                 add(f"Door insulation {index}", x, core_faces, z, category="Insulation", material="Mineral wool", color="insulation", notes="Cut for a firm fit so that it cannot settle")
                 wool_area += (x[1] - x[0]) * (z[1] - z[0])
         self.door_foil_area = 0.0

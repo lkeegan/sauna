@@ -7,8 +7,6 @@ Door latch strike,Beech,35x52,45,1,45,"Trial piece with a 25 degree holding ramp
 Heater guard,Sauna timber,35x35,650,2,1300,Placeholder geometry; manufacturer clearances govern
 Heater guard,Sauna timber,35x35,610,1,610,Placeholder geometry; manufacturer clearances govern
 Door hinge bar,Siberian larch,12.5x60,692.0,2,1384.0,Packs the strap out to the pin; plane to thickness with the hinges in hand
-Glazing bead,Siberian larch,15x50,1230,2,2460,Screwed from inside so that the glass can be replaced
-Glazing bead,Siberian larch,15x50,200.0,2,400.0,Screwed from inside so that the glass can be replaced
 Door edge strip,Siberian larch,19x40,1833,2,3666,"Flat face for the door seal, flush with the inner boards"
 Door edge strip,Siberian larch,19x40,596.0,2,1192.0,"Flat face for the door seal, flush with the inner boards"
 External cladding board,Siberian larch,19x90,2206,3,6618,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
@@ -26,12 +24,14 @@ External cladding board,Siberian larch,19x90,753.0,44,33132.0,"Siberian larch AB
 External cladding board,Siberian larch,19x90,753.0,4,3012.0,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile; notch for the hinge pin plate"
 External cladding board,Siberian larch,19x90,733.5,1,733.5,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 External cladding board,Siberian larch,19x90,714.5,1,714.5,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
-Door cladding board,Siberian larch,19x90,692.0,9,6228.0,Door board aligned with the wall courses
+Door cladding board,Siberian larch,19x90,692.0,18,12456.0,Door board aligned with the wall courses
 Internal cladding board,Siberian larch,19x90,615.0,48,29520.0,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal walls; flat visible-cover geometry omits the tongue-and-groove profile; perimeter gap remains open behind trim"
-Door cladding board,Siberian larch,19x90,596.0,5,2980.0,Door board aligned with the wall courses
+Door cladding board,Siberian larch,19x90,596.0,14,8344.0,Door board aligned with the wall courses
 Door cladding board,Siberian larch,19x90,596.0,2,1192.0,Door board aligned with the wall courses; notched for the window
-Door cladding board,Siberian larch,19x90,246.0,30,7380.0,Door board aligned with the wall courses
-Door cladding board,Siberian larch,19x90,183.0,30,5490.0,Door board aligned with the wall courses
+Door cladding board,Siberian larch,19x90,196.0,12,2352.0,Door board aligned with the wall courses
+Door cladding board,Siberian larch,19x90,125.0,12,1500.0,Door board aligned with the wall courses
+Glazing bead,Siberian larch,23x50,526,2,1052,Screwed from inside so that the glass can be replaced
+Glazing bead,Siberian larch,23x50,300.0,2,600.0,Screwed from inside so that the glass can be replaced
 Door stop,Siberian larch,30x45,1855,2,3710,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove sideways into the inner corner; fix last, with slotted holes for adjustment towards the door"
 Door stop,Siberian larch,30x45,640,1,640,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove sideways into the inner corner; fix last, with slotted holes for adjustment towards the door"
 Rear closure batten,Softwood,20x45,2215,1,2215,Joins the side boards at the masonry; fixing not designed
@@ -41,9 +41,8 @@ Rear closure batten,Softwood,20x45,1134.0,1,1134.0,Joins the side boards at the 
 Rear closure batten,Softwood,20x45,929.0,1,929.0,Joins the side boards at the masonry; fixing not designed
 Internal batten,Softwood,20x45,100,2,200,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Backrest support,Structural softwood,20x45,396,4,1584,Align with rear-wall framing; attachment and vapour-barrier sealing detail pending
-Door frame member,Structural softwood,45x45,1693,2,3386,"Straight, dry timber; joints and bracing against sagging not designed"
-Door frame member,Structural softwood,45x45,230.0,2,460.0,"Straight, dry timber; joints and bracing against sagging not designed"
-Door frame member,Structural softwood,45x45,108.0,2,216.0,"Straight, dry timber; joints and bracing against sagging not designed"
+Door frame member,Structural softwood,45x45,536.0,3,1608.0,"Straight, dry timber; joints and bracing against sagging not designed"
+Door frame member,Structural softwood,45x45,526,2,1052,"Straight, dry timber; joints and bracing against sagging not designed"
 Stud,Structural softwood,45x70,2190,13,28470,
 Stud,Structural softwood,45x70,2190,1,2190,Door rough opening provisional
 Stud,Structural softwood,45x70,2190,1,2190,Screw to the king stud along its full height; both carry the hinge pin plates

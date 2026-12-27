@@ -84,9 +84,9 @@ committed before a rebuild and reflected back into `parameters.json` or
 - Individual Siberian-larch AB Softline tongue-and-groove boards internally and
   externally: 19 x 90 x 4000 mm, with 80 mm cover width. Wall boards run
   horizontally; ceiling boards run front-to-back.
-- The modeled cutting estimate is 54 four-metre boards for the interior and 60
-  for the exterior if ordered separately, or 112 when all cuts are optimized
-  together. The schedule recommends 124 boards including a 10% allowance.
+- The modeled cutting estimate is 56 four-metre boards for the interior and 61
+  for the exterior if ordered separately, or 115 when all cuts are optimized
+  together. The schedule recommends 127 boards including a 10% allowance.
 - Two full-width tiered benches supported without floor legs on wall ledgers,
   with full-clear-bay blocking end-fixed between studs behind every ledger
 - Bench tops, upper fascia and backrest from fifteen 28 x 90 x 2100 mm aspen
@@ -94,7 +94,7 @@ committed before a rebuild and reflected back into `parameters.json` or
 - Outward-opening door for the 700 x 1900 mm opening: 45 mm insulated timber
   frame, larch boards on both faces aligned with the walls, 83 mm thick, on two
   galvanised strap hinges with adjustable pins, with an outside
-  roller latch, a push-in seal in the door stops and a 200 x 1200 mm safety-glass window. `door.open_angle` sets how far open it is drawn.
+  roller latch, a push-in seal in the door stops and a 300 x 480 mm safety-glass window. `door.open_angle` sets how far open it is drawn.
 - 8 kW wall-mounted heater placeholder on the left wall near the door
 
 See [DESIGN_NOTES.md](DESIGN_NOTES.md) before treating any part of the concept as
