@@ -31,6 +31,7 @@ COLORS = {
     "guard": (0.86, 0.68, 0.42),
     "hinge": (0.70, 0.73, 0.76),
     "seal": (0.15, 0.15, 0.15),
+    "roller": (0.93, 0.92, 0.88),
     "reference": (0.85, 0.20, 0.16),
     "room_wall": (0.62, 0.62, 0.60),
     "room_floor": (0.72, 0.74, 0.75),
@@ -55,6 +56,7 @@ TRANSPARENCY = {
     "guard": 20,
     "hinge": 0,
     "seal": 0,
+    "roller": 0,
     "reference": 85,
     "room_wall": 70,
     "room_floor": 0,
@@ -158,12 +160,17 @@ class ModelBuilder:
         notes: str = "",
         transparency: int | None = None,
         count_in_cutlist: bool = False,
+        shape=None,
     ):
+        """Add a box, or a fixed shape in global coordinates when one is given."""
         if min(size) <= 0:
             raise ValueError(f"Non-positive size for {name}: {size}")
-        obj = self.doc.addObject("Part::Box", safe_name(name))
+        obj = self.doc.addObject("Part::Feature" if shape else "Part::Box", safe_name(name))
         obj.Label = name
-        obj.Length, obj.Width, obj.Height = size
+        if shape:
+            obj.Shape = shape
+        else:
+            obj.Length, obj.Width, obj.Height = size
         obj.Placement.Base = App.Vector(*xyz)
         obj.addProperty("App::PropertyString", "Category", "Schedule")
         obj.addProperty("App::PropertyString", "Material", "Schedule")
@@ -1408,6 +1415,39 @@ class ModelBuilder:
         for side, y in (("outer", (front_y - 50, front_y)), ("inner", (inner_y + inner, inner_y + inner + 50))):
             add(f"Door {side} handle", handle_x, y, (900, 1200), category="Door handle", material="Aspen", color="bench", notes="Wood on both sides; fixings must not conduct heat to the hand")
 
+        # Roller latch on the latch-side post and its strike on the door. Closing, the roller
+        # rides up the lead-in and over the ridge; it then rests on the holding ramp, whose
+        # angle to the door's movement sets the push needed to open.
+        latch = door["latch"]
+        z, half_strike = latch["centre_height"], latch["strike_length"] / 2
+        ramp_angle = math.radians(latch["strike_ramp_angle"])
+        ridge_x, ridge_h, strike_h = face_x[0] - latch["strike_overhang"], latch["strike_ridge_height"], latch["strike_height"]
+        ramp_back = (strike_h - ridge_h) * math.tan(ramp_angle)
+        profile = (
+            (ridge_x + latch["strike_lead_in"], 0),
+            (ridge_x, ridge_h),
+            (ridge_x + ramp_back, strike_h),
+            (face_x[0] + latch["strike_width"], strike_h),
+            (face_x[0] + latch["strike_width"], 0),
+        )
+        if profile[0][0] < face_x[0]:
+            raise ValueError("Sauna door strike foot must sit on the door")
+        points = [App.Vector(opening_start + opening_end - x if hinge_left else x, front_y - h, z - half_strike) for x, h in profile]
+        strike_shape = Part.Face(Part.makePolygon(points + points[:1])).extrude(App.Vector(0, 0, latch["strike_length"]))
+        strike = self.add_box("Door", "Door latch strike", (0, 0, 0), (1, 1, 1), category="Door latch strike", material="Beech", color="bench", cut_length=latch["strike_length"], section=f"{strike_h:g}x{latch['strike_width'] + latch['strike_overhang']:g}", notes=f"Trial piece with a {latch['strike_ramp_angle']:g} degree holding ramp; make 20, 25 and 30 degree versions, fix through slotted holes and aim for a 30 to 50 N push from inside", count_in_cutlist=True, shape=strike_shape)
+        strike.Placement = turn.multiply(strike.Placement)
+
+        latch_parts = {"moves": False, "category": "Door latch", "material": "Zinc die-cast", "color": "hinge", "notes": "Eliga 85005 roller latch; roller position estimated from photos; screw into the door post"}
+        radius = latch["roller_diameter"] / 2
+        roller_x = ridge_x + ramp_back / 2 - radius * math.cos(ramp_angle)
+        roller_y = front_y - (ridge_h + strike_h) / 2 - radius * math.sin(ramp_angle)
+        base_x = opening_start - (wall["stud_width"] + latch["base_width"]) / 2
+        body_end = roller_x - radius
+        half_base, half_roller = latch["base_length"] / 2, latch["roller_length"] / 2
+        add("Door latch base", (base_x, base_x + latch["base_width"]), (front_y - 5, front_y), (z - half_base, z + half_base), **latch_parts)
+        add("Door latch body", (base_x, body_end), (front_y - latch["height"], front_y - 5), (z - half_base / 2, z + half_base / 2), **latch_parts)
+        add_round("Door latch roller", roller_x, roller_y, z - half_roller, (0, 0, 1), latch["roller_length"], latch["roller_diameter"], moves=False, category="Door latch", material="Plastic", color="roller", notes="Sprung roller, drawn resting on the strike with the door closed")
+
         # Each stop is an L-shaped strip. The seal's barbed edge goes sideways into a groove
         # in its inner corner; the seal's flat back lies on the face that the door closes against.
         seal, stop, step = door["seal"], door["stop_width"], door["seal"]["step"]
@@ -1451,6 +1491,7 @@ class ModelBuilder:
         self.quantities.append({"item": f"Door mineral wool {int(core)} mm", "quantity": round(wool_area / 1_000_000, 2), "unit": "m2", "basis": "Modeled door cavity; no waste"})
         self.quantities.append({"item": f"Door glass, tempered (ESG) {glass_size[0]:.0f}x{glass_size[1]:.0f}x{glass_size[2]:.0f} mm", "quantity": 1, "unit": "pieces", "basis": f"Visible window {window['width']:.0f} x {window['height']:.0f} mm"})
         self.quantities.append({"item": f"Galvanised strap hinge set, {strap['length']:g} mm straps, {strap['pin_diameter']:g} mm adjustable pins", "quantity": 1, "unit": "set", "basis": "Two straps and two pin plates; screws and bolts not included; load rating not published"})
+        self.quantities.append({"item": "Surface-mounted sauna roller latch, 130-150 N spring", "quantity": 1, "unit": "pieces", "basis": "Eliga 85005 or colour variant; strike made from hardwood; screws not included"})
         self.quantities.append({"item": "Sauna door seal, push-in, 5 mm groove", "quantity": round(seal_length / 1000, 2), "unit": "m", "basis": "Top and both sides; order 5 m"})
         self.checks.append(
             {

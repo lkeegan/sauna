@@ -93,8 +93,8 @@ committed before a rebuild and reflected back into `parameters.json` or
   boards, trimmed to fit and spaced 12 mm apart
 - Outward-opening door for the 700 x 1900 mm opening: 45 mm insulated timber
   frame, larch boards on both faces aligned with the walls, 83 mm thick, on two
-  galvanised strap hinges with adjustable pins, with a push-in seal in the door
-  stops and a 200 x 1200 mm safety-glass window. `door.open_angle` sets how far open it is drawn.
+  galvanised strap hinges with adjustable pins, with an outside
+  roller latch, a push-in seal in the door stops and a 200 x 1200 mm safety-glass window. `door.open_angle` sets how far open it is drawn.
 - 8 kW wall-mounted heater placeholder on the left wall near the door
 
 See [DESIGN_NOTES.md](DESIGN_NOTES.md) before treating any part of the concept as

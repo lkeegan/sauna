@@ -48,7 +48,13 @@ Status: **concept only — not construction-ready**
    5 x 5 mm groove in the inside corner, its back lies on the stop face, and the
    door closes against it with a flat 40 mm strip around its inner edge. The seal
    is 9.5 mm wide uncompressed; 7 mm with the door closed is an assumption. Fix the
-   stops last, through slotted holes. Catch, bracing and glazing tape are not yet selected. The door must
+   stops last, through slotted holes. A surface-mounted
+   sauna roller latch (Eliga 85005, 130-150 N spring) sits on the latch-side post,
+   outside, and presses on a home-made hardwood strike on the door. The strike's
+   ramp angle and depth set the push needed to open: ignoring friction, roughly
+   spring force x tan(angle), so about 65 N at 25 degrees. Aim for 30-50 N,
+   measured from inside. The roller position is estimated from photos; shape the
+   strike with the latch in hand. Bracing and glazing tape are not yet selected. The door must
    open by pushing, without a lock or latch that could trap someone.
 7. Four 70 x 45 mm timber rails are modelled flat against the concrete ceiling
    in a perimeter square. They act as top plates for the four vertical walls.

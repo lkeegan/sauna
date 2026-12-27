@@ -178,6 +178,21 @@
       "free_width": 9.5,
       "closed_width": 7
     },
+    "latch": {
+      "centre_height": 800,
+      "base_length": 85,
+      "base_width": 40,
+      "height": 59,
+      "roller_diameter": 14,
+      "roller_length": 20,
+      "strike_height": 35,
+      "strike_width": 40,
+      "strike_length": 45,
+      "strike_ridge_height": 20,
+      "strike_overhang": 12,
+      "strike_lead_in": 14,
+      "strike_ramp_angle": 25
+    },
     "strap_hinge": {
       "heights": [106, 1853],
       "length": 500,
