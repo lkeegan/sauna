@@ -85,11 +85,10 @@ Status: **concept only — not construction-ready**
     10 mm perimeter gap, to keep the cavity open for drainage and drying. Final
     spacing and orientation must suit the selected cladding and all fixture and
     penetration locations.
-11. The wall studs and aligned wall battens are at nominal 600 mm spacing in the
-    all walls and the ceiling joists, with clear bays of up to 555 mm. The front
-    and back walls and the ceiling end in a narrower 150 mm bay on the right.
-    This suits common
-    German 575/600 mm flexible mineral-wool formats. The exact 70 mm-thick
+11. The wall studs and aligned wall battens are at nominal 600 mm spacing, as
+    are the ceiling joists, with clear bays of up to 555 mm. The front and back
+    walls and the ceiling end in a narrower 150 mm bay on the right. This suits
+    common German 575/600 mm flexible mineral-wool formats. The exact 70 mm-thick
     product is not yet selected.
 12. Mineral wool is modelled as separate snug-fit pieces within each clear stud
     and ceiling-joist bay. Wall pieces are divided around the door header and
