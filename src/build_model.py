@@ -133,6 +133,7 @@ class ModelBuilder:
         self.groups: dict[str, object] = {}
         self.solids: list[object] = []
         self.cut_parts: list[dict] = []
+        self.braces: dict[str, tuple] = {}
         self.quantities: list[dict] = []
         self.checks: list[dict] = []
         self.wall_insulation_area = 0.0
@@ -168,6 +169,8 @@ class ModelBuilder:
         """Add a box, or a fixed shape in global coordinates when one is given."""
         if min(size) <= 0:
             raise ValueError(f"Non-positive size for {name}: {size}")
+        if shape is None and group_name in ("Framing", "Blocking", "Insulation"):
+            shape = self.notched_for_braces(xyz, size)
         obj = self.doc.addObject("Part::Feature" if shape else "Part::Box", safe_name(name))
         obj.Label = name
         if shape:
@@ -573,6 +576,51 @@ class ModelBuilder:
                         notes=notes,
                         count_in_cutlist=True,
                     )
+
+    def plan_braces(self):
+        """Lay out one diagonal board per wall without a door, let into the outer faces of the studs."""
+        room, wall = self.p["room"], self.p["wall"]
+        inner, outer = self.corner_reach()
+        width, depth, thickness = room["interior_width"], room["interior_depth"], wall["brace_thickness"]
+        low, high = wall["floor_gap"], room["basement_clear_height"] - self.p["ceiling_attachment"]["rail_depth"]
+        for name, along_x, face, start, end in (
+            ("Back", True, depth + outer - thickness, -outer, width + outer),
+            # On the side walls the lower end is at the back, so that the brace passes well above the heater bracket.
+            ("Left", False, -outer, depth + inner, -inner),
+            ("Right", False, width + outer - thickness, depth + inner, -inner),
+        ):
+            run, rise = end - start, high - low
+            length = math.hypot(run, rise)
+            half = wall["brace_width"] / 2
+            across = math.copysign(half * length / rise, run)
+            up = half * length / abs(run)
+            outline = [(start, low), (start + across, low), (end, high - up), (end, high), (end - across, high), (start, low + up)]
+            points = [App.Vector(a, face, z) if along_x else App.Vector(face, a, z) for a, z in outline]
+            normal = App.Vector(0, thickness, 0) if along_x else App.Vector(thickness, 0, 0)
+            self.braces[name] = (points, normal, length)
+
+    def brace_shape(self, name: str, origin: tuple[float, float, float] = (0, 0, 0)):
+        """Return a brace relative to the origin given, because add_box places shapes at their corner."""
+        points, normal, _ = self.braces[name]
+        points = [point - App.Vector(*origin) for point in points]
+        return Part.Face(Part.makePolygon(points + points[:1])).extrude(normal)
+
+    def notched_for_braces(self, xyz: tuple[float, float, float], size: tuple[float, float, float]):
+        """Return the box, relative to its own corner, with brace notches cut out, or None if it has none."""
+        box, notched = Part.makeBox(*size), False
+        for name in self.braces:
+            brace = self.brace_shape(name, xyz)
+            if box.BoundBox.intersect(brace.BoundBox) and box.common(brace).Volume > 1e-6:
+                box, notched = box.cut(brace), True
+        return box if notched else None
+
+    def build_braces(self):
+        wall = self.p["wall"]
+        section = f"{wall['brace_thickness']:g}x{wall['brace_width']:g}"
+        for name, (_, _, length) in self.braces.items():
+            box = self.brace_shape(name).BoundBox
+            corner, size = (box.XMin, box.YMin, box.ZMin), (box.XLength, box.YLength, box.ZLength)
+            self.add_box("Blocking", f"{name} wall brace", corner, size, category="Wall brace", material="Structural softwood", color="batten", cut_length=length, section=section, notes="One board let into the outer faces; two screws per crossing, four at each end; joints not designed", count_in_cutlist=True, shape=self.brace_shape(name, corner))
 
     def build_noggings(self):
         wall, (inner, outer) = self.p["wall"], self.corner_reach()
@@ -2138,8 +2186,10 @@ class ModelBuilder:
         ):
             self.group(name, label)
         self.add_inputs_sheet()
+        self.plan_braces()
         self.build_framing()
         self.build_noggings()
+        self.build_braces()
         self.build_envelope()
         self.build_benches()
         self.build_heater()
