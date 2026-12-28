@@ -142,11 +142,12 @@
     "internal_batten_depth": 20,
     "internal_batten_width": 45,
     "internal_batten_spacing": 600,
+    "corner_batten_width": 70,
     "internal_batten_end_clearance": 20,
     "internal_cladding_thickness": 19,
     "internal_cladding_perimeter_gap": 10,
     "external_cladding_thickness": 19,
-    "external_cladding_floor_gap": 20,
+    "floor_gap": 20,
     "cladding_board_width": 90,
     "cladding_cover_width": 80,
     "cladding_stock_length": 4000,
@@ -166,7 +167,7 @@
     "edge_strip_width": 40,
     "frame_depth": 45,
     "frame_width": 70,
-    "threshold_clearance": 10,
+    "bottom_rail_width": 120,
     "stop_width": 30,
     "stop_depth": 45,
     "seal": {
@@ -289,6 +290,11 @@
       "centre_x": 240,
       "centre_height": 1400
     }
+  },
+  "ventilation": {
+    "air_changes_per_hour": 6,
+    "inlet_diameter": 80,
+    "outlet_diameter": 160
   },
   "ceiling": {
     "joist_width": 45,

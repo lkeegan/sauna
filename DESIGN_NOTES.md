@@ -13,7 +13,11 @@ Status: **concept only — not construction-ready**
 3. The basement clear height is taken as 2280 mm, estimated from photos. It must be measured at
    the lowest point over the complete cabin footprint.
 4. The cabin is modelled as four freestanding walls, with Siberian-larch
-   cladding inside and outside. No existing masonry wall is used as part of the
+   cladding inside and outside. The front and back walls run to the outer
+   corners and the side walls stand between them. At each corner the end stud of
+   the side wall is screwed to the corner stud along its height, so each corner has
+   three studs. A 70 mm wide batten on the side wall overlaps its end stud by
+   25 mm and backs the ends of the lining boards. No existing masonry wall is used as part of the
    sauna envelope.
 5. Both benches are on the rear wall. The upper bench is 600 mm deep at 900 mm;
    the lower bench is 450 mm deep at 450 mm and sits in front of the upper tier.
@@ -32,11 +36,12 @@ Status: **concept only — not construction-ready**
 6. The door sits 30 mm right of centre in the front wall, so that the hinge post
    clears the ceiling pipes, and opens outward. It is built like the
    walls but thinner: 19 mm larch, a 45 x 70 mm frame with 45 mm mineral wool,
-   aluminium foil and 19 mm larch, 83 mm in total and about 41 kg. At the full
+   aluminium foil and 19 mm larch, 83 mm in total and about 42 kg. At the full
    128 mm wall thickness its inner edge would hit the latch-side stud. Timber
    stops at both sides and the top leave 640 mm clear, or about 610 mm when the
-   door stands open at 90 degrees. The bottom plate forms a 45 mm threshold,
-   leaving a clear height of about 1825 mm. The right-hand hinge side, as seen
+   door stands open at 90 degrees. There is no threshold: the door ends 20 mm
+   above the floor like the walls, and the clear height is about 1870 mm. A
+   120 mm deep bottom rail carries the lower strap. The right-hand hinge side, as seen
    from outside, is provisional and keeps the approach from the shower side open.
    A 300 x 480 mm window at 1140-1620 mm height, six boards high, suits standing
    adults and a 1.3 m tall child (eye height about 1.2 m). It uses one 340 x 520 x 8 mm tempered (ESG) pane with a 20 mm edge all round, held by
@@ -73,8 +78,8 @@ Status: **concept only — not construction-ready**
    1.2 m3 per m2 of uninsulated surface for the door glass. Safety distances to
    timber are 60 mm at the sides and front, 900 mm above, 100-300 mm below. The
    timber guard stands outside them and must not be higher than the heater. The
-   bracket screws need two uprights 116 mm apart: two extra battens, carried by
-   two full-bay noggings. Bracket and guard details come from a North American
+   bracket screws need two uprights 116 mm apart: two extra floor-to-ceiling
+   studs in the left wall, each with a batten in front. Bracket and guard details come from a North American
    Spirit manual, so check them against the manual supplied. The Fenix panel,
    power unit and temperature sensor are included; the sensor goes on the heater
    centre line 100 mm below the ceiling. Panel and power unit are drawn outside,
@@ -85,11 +90,20 @@ Status: **concept only — not construction-ready**
     10 mm perimeter gap, to keep the cavity open for drainage and drying. Final
     spacing and orientation must suit the selected cladding and all fixture and
     penetration locations.
-11. The wall studs and aligned wall battens are at nominal 600 mm spacing, as
-    are the ceiling joists, with clear bays of up to 555 mm. The front and back
-    walls and the ceiling end in a narrower 150 mm bay on the right. This suits
-    common German 575/600 mm flexible mineral-wool formats. The exact 70 mm-thick
-    product is not yet selected.
+11. Studs are spaced evenly between fixed points (corners, door posts and the two
+    heater studs) at up to 600 mm centres plus 10 percent. The widest clear bays
+    are 610 mm in the front wall, 454 mm in the back, 560 mm in the left and
+    481 mm in the right wall. Battens, ceiling joists and bench supports follow
+    the same rule. The outer two joists lie against the side
+    walls and are screwed to every stud there. Where another joist has no stud
+    behind its end, a trimmer between the
+    neighbouring studs carries it. Noggings continue the row of upper bench
+    blocking round the cabin and across the corners at 757-802 mm, except
+    behind the heater; it also backs the
+    guard's top rail. Another nogging backs the heater power unit, and two short
+    blocks tie the heater studs together. Noggings do not brace the frame
+    diagonally. Cut the mineral wool to each bay width. The
+    exact 70 mm-thick product is not yet selected.
 12. Mineral wool is modelled as separate snug-fit pieces within each clear stud
     and ceiling-joist bay. Wall pieces are divided around the door header and
     modeled bench/heater blocking.
@@ -160,7 +174,17 @@ Status: **concept only — not construction-ready**
 23. The enclosed gap contains uninsulated water pipes. It is ventilated by the
     20 mm floor gap below the external cladding and the 45 mm above the side
     boards. Whether this is enough, and insulation of the cold pipe, remain to be
-    decided. The bottom plates still stand on the tiled floor.
+    decided.
+24. The walls have no bottom plates. Each stud and door post stands on a
+    45 x 70 x 20 mm pad of solid EPDM rubber (65-80 Shore A), and rails between the studs close the wall 20 mm above the
+    floor. This gap runs all round, also under the door and the back wall, and
+    replaces separate air openings: about 1270 cm2 in total and 90 cm2 beside
+    the heater, against 50 and 200 cm2 for the 80 mm inlet and 160 mm outlet that
+    would follow Harvia's manual. Harvia does not mention floor gaps, so confirm
+    this with the dealer. If openings are needed, there is room for an 80 mm one
+    in the left wall (centre 430 mm from the inside of the front wall, 95 mm above
+    the floor) and a 160 mm one in the right wall (1372 mm and 140 mm). Humid air
+    can also reach the cold pipe behind the sauna, so insulate that pipe.
 
 ## Measurements needed next
 
@@ -189,20 +213,22 @@ Status: **concept only — not construction-ready**
   the heater, so only about 20 mm is spare. Confirm both heights on site before
   buying the heater or cutting studs.
 - Check every heater distance, the bracket and the sensor position against the
-  manual supplied with the heater before fixing the guard, noggings or benches.
-- Air openings are not modelled. Harvia asks for six air changes per hour: an
-  inlet of 50-100 mm diameter under or beside the heater, at least 1000 mm from
-  the sensor (500 mm if it blows away from it), and an outlet of about twice that
-  diameter near the floor, as far from the heater as possible. Insufficient
-  ventilation can overheat equipment.
+  manual supplied with the heater before fixing the guard, heater studs or benches.
+- Harvia asks for six air changes per hour, about 38 m3/h here. The airflow
+  through the floor gap is not calculated. Check it in use, and add an opening or
+  a small extract fan if it is too weak. Insufficient ventilation can overheat
+  equipment. The basement room must be aired as well.
 - Electrical design and final connection must be completed by the electrician,
   including supply, protective devices, control unit, sensor, lighting and cable
   temperature ratings.
 - Fixings into the reinforced-concrete ceiling require a suitable anchor design,
   knowledge of reinforcement/services, and approval for the substrate. The model
   does not specify anchors.
-- Timber should not bear directly on a potentially wet tiled floor. The sill
-  detail, capillary break, drainage and drying strategy remain unresolved.
+- The rubber pads carry the walls, door, benches and heater, about 45 kg per stud
+  on average with three people. Granulate pads are too weak. The pads do not even
+  out a sloping floor: cut each stud to its measured length, or pack it with thin
+  hard plastic shims. Their load rating, and how the wall is held against sideways
+  movement at the floor, are not designed.
 - Bench ledgers, concealed blocking, connections and the bench frames must be
   sized for the intended occupancy and dynamic loads. Use corrosion-resistant
   fixings suitable for sauna conditions, fix through to the blocking rather

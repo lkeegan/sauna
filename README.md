@@ -70,10 +70,11 @@ committed before a rebuild and reflected back into `parameters.json` or
   and 2060 mm from the north wall with its door facing west; move it with
   `basement_room.sauna_position`
 - Side cladding extended to the masonry, closing the 200 mm gap behind the sauna
-- External cladding starts 20 mm above the floor (`external_cladding_floor_gap`)
+- No bottom plates: studs stand on solid rubber pads, and walls and door end 20 mm
+  above the floor all round (`wall.floor_gap`), which also ventilates the cabin
 - Four freestanding walls on the existing tiled floor
-- 45 x 70 mm timber studs at nominal 600 mm centres, with one narrower bay of
-  150 mm at the right end of the front and back walls
+- 45 x 70 mm timber studs spaced evenly at up to about 600 mm centres, with
+  three studs at each corner
 - Four 70 x 45 mm rails fixed flat beneath the concrete in a perimeter square;
   these act as the wall top plates
 - 70 mm mineral wool modelled as individual wall and ceiling bay fills, cut

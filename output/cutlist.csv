@@ -9,7 +9,7 @@ Heater guard,Sauna timber,35x35,800,2,1600,Outside the heater safety distances; 
 Heater guard,Sauna timber,35x35,505,2,1010,Outside the heater safety distances; not higher than the heater
 Heater guard,Sauna timber,35x35,395,2,790,Outside the heater safety distances; not higher than the heater
 Door hinge bar,Siberian larch,12.5x60,692.0,2,1384.0,Packs the strap out to the pin; plane to thickness with the hinges in hand
-Door edge strip,Siberian larch,19x40,1833,2,3666,"Flat face for the door seal, flush with the inner boards"
+Door edge strip,Siberian larch,19x40,1868,2,3736,"Flat face for the door seal, flush with the inner boards"
 Door edge strip,Siberian larch,19x40,596.0,2,1192.0,"Flat face for the door seal, flush with the inner boards"
 External cladding board,Siberian larch,19x90,2296,3,6888,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 External cladding board,Siberian larch,19x90,2296,1,2296,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile; notch top edge around ceiling pipes"
@@ -30,51 +30,68 @@ External cladding board,Siberian larch,19x90,714.5,1,714.5,"Siberian larch AB So
 Door cladding board,Siberian larch,19x90,692.0,18,12456.0,Door board aligned with the wall courses
 Internal cladding board,Siberian larch,19x90,690.0,24,16560.0,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal walls; flat visible-cover geometry omits the tongue-and-groove profile; perimeter gap remains open behind trim"
 Internal cladding board,Siberian larch,19x90,630.0,24,15120.0,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal walls; flat visible-cover geometry omits the tongue-and-groove profile; perimeter gap remains open behind trim"
-Door cladding board,Siberian larch,19x90,596.0,14,8344.0,Door board aligned with the wall courses
+Door cladding board,Siberian larch,19x90,596.0,15,8940.0,Door board aligned with the wall courses
 Door cladding board,Siberian larch,19x90,596.0,2,1192.0,Door board aligned with the wall courses; notched for the window
 Door cladding board,Siberian larch,19x90,196.0,12,2352.0,Door board aligned with the wall courses
 Door cladding board,Siberian larch,19x90,125.0,12,1500.0,Door board aligned with the wall courses
 Glazing bead,Siberian larch,23x50,526,2,1052,Screwed from inside so that the glass can be replaced
 Glazing bead,Siberian larch,23x50,300.0,2,600.0,Screwed from inside so that the glass can be replaced
-Door stop,Siberian larch,30x45,1855,2,3710,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove sideways into the inner corner; fix last, with slotted holes for adjustment towards the door"
+Door stop,Siberian larch,30x45,1880,2,3760,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove sideways into the inner corner; fix last, with slotted holes for adjustment towards the door"
 Door stop,Siberian larch,30x45,640,1,640,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove sideways into the inner corner; fix last, with slotted holes for adjustment towards the door"
 Rear closure batten,Softwood,20x45,2215,1,2215,Joins the side boards at the masonry; fixing not designed
-Internal batten,Softwood,20x45,2000,4,8000,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Internal batten,Softwood,20x45,1980,19,37620,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Internal batten,Softwood,20x45,1980,2,3960,At the hole spacing of the heater bracket; fix through to both noggings and seal the vapour barrier
+Internal batten,Softwood,20x45,2078,4,8312,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Internal batten,Softwood,20x45,1980,12,23760,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Internal batten,Softwood,20x45,1980,2,3960,At the hole spacing of the heater bracket; fix through to the stud behind and seal the vapour barrier
 Rear closure batten,Softwood,20x45,1134.0,1,1134.0,Joins the side boards at the masonry; fixing not designed
 Rear closure batten,Softwood,20x45,929.0,1,929.0,Joins the side boards at the masonry; fixing not designed
 Internal batten,Softwood,20x45,100,1,100,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Internal batten,Softwood,20x70,1980,4,7920,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Backrest support,Structural softwood,20x45,396,5,1980,Align with rear-wall framing; attachment and vapour-barrier sealing detail pending
+Door frame member,Structural softwood,45x120,536.0,1,536.0,"Straight, dry timber; joints and bracing against sagging not designed"
 Door frame member,Structural softwood,45x45,536.0,3,1608.0,"Straight, dry timber; joints and bracing against sagging not designed"
 Door frame member,Structural softwood,45x45,526,2,1052,"Straight, dry timber; joints and bracing against sagging not designed"
-Stud,Structural softwood,45x70,2190,16,35040,
-Stud,Structural softwood,45x70,2190,1,2190,Door rough opening provisional
-Stud,Structural softwood,45x70,2190,1,2190,Screw to the king stud along its full height; both carry the hinge pin plates
+Stud,Structural softwood,45x70,2215,20,44300,
+Stud,Structural softwood,45x70,2215,1,2215,Door rough opening provisional
+Stud,Structural softwood,45x70,2215,1,2215,Screw to the king stud along its full height; both carry the hinge pin plates
 Bench rail,Structural softwood,45x70,2040,4,8160,
 Bench wall ledger,Structural softwood,45x70,2040,1,2040,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
-Plate,Structural softwood,45x70,2040,2,4080,Provide capillary break at tiled floor
-Stud,Structural softwood,45x70,2014,1,2014,Door rough opening provisional
-Stud,Structural softwood,45x70,2014,1,2014,
-Door frame member,Structural softwood,45x70,1833,2,3666,"Straight, dry timber; joints and bracing against sagging not designed"
+Stud,Structural softwood,45x70,2039,1,2039,Door rough opening provisional
+Door frame member,Structural softwood,45x70,1868,2,3736,"Straight, dry timber; joints and bracing against sagging not designed"
+Ceiling attachment rail,Structural softwood,45x70,1622,2,3244,Flat to reinforced concrete; anchors and joints not designed
 Ceiling joist,Structural softwood,45x70,1622,5,8110,Hung from wall studs and joist trimmers below the pipes; connection not designed
 Bench rail,Structural softwood,45x70,1590,1,1590,
-Ceiling attachment rail,Structural softwood,45x70,1544,2,3088,Flat to reinforced concrete; anchors and joints not designed
-Plate,Structural softwood,45x70,1544,2,3088,Provide capillary break at tiled floor
 Ceiling attachment rail,Structural softwood,45x70,1288.5,2,2577.0,Flat to reinforced concrete; anchors and joints not designed; interrupted for ceiling pipes
-Joist trimmer,Structural softwood,45x70,1155,1,1155,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
-Header,Structural softwood,45x70,790,1,790,Size/detail provisional
 Joist trimmer,Structural softwood,45x70,745.0,1,745.0,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
 Ceiling attachment rail,Structural softwood,45x70,714.5,2,1429.0,Flat to reinforced concrete; anchors and joints not designed; interrupted for ceiling pipes
+Header,Structural softwood,45x70,700,1,700,"Between the king studs, screwed through them; size/detail provisional"
+Joist trimmer,Structural softwood,45x70,610.0,1,610.0,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
+Nogging,Structural softwood,45x70,610.0,1,610.0,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Nogging,Structural softwood,45x70,610.0,1,610.0,Behind the upper part of the heater power unit; match its screw holes
+Raised bottom rail,Structural softwood,45x70,610.0,1,610.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Bench cross rail,Structural softwood,45x70,600,5,3000,
 Bench wall ledger,Structural softwood,45x70,600,2,1200,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
-Bench ledger blocking,Structural softwood,45x70,555,4,2220,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
-Bench ledger blocking,Structural softwood,45x70,555,5,2775,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Heater mounting nogging,Structural softwood,45x70,555,2,1110,Carries the two heater battens at the bracket screw heights; heater and stones weigh about 75 kg; fixing not designed
-Door frame member,Structural softwood,45x70,536.0,2,1072.0,"Straight, dry timber; joints and bracing against sagging not designed"
+Bench ledger blocking,Structural softwood,45x70,560.0,1,560.0,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
+Bench ledger blocking,Structural softwood,45x70,560.0,1,560.0,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Nogging,Structural softwood,45x70,560.0,1,560.0,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Raised bottom rail,Structural softwood,45x70,560.0,2,1120.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Door frame member,Structural softwood,45x70,536.0,1,536.0,"Straight, dry timber; joints and bracing against sagging not designed"
+Joist trimmer,Structural softwood,45x70,505.0,1,505.0,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
+Nogging,Structural softwood,45x70,505.0,1,505.0,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Raised bottom rail,Structural softwood,45x70,505.0,1,505.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Bench ledger blocking,Structural softwood,45x70,480.7,1,480.7,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
+Bench ledger blocking,Structural softwood,45x70,480.7,2,961.4,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Nogging,Structural softwood,45x70,480.7,1,480.7,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Raised bottom rail,Structural softwood,45x70,480.7,3,1442.1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Bench ledger blocking,Structural softwood,45x70,453.8,4,1815.2,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Joist trimmer,Structural softwood,45x70,453.8,1,453.8,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
+Raised bottom rail,Structural softwood,45x70,453.8,4,1815.2,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Bench cross rail,Structural softwood,45x70,450,5,2250,
 Bench wall ledger,Structural softwood,45x70,450,1,450,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
 Bench cross rail,Structural softwood,45x70,348,1,348,
 Bench wall ledger,Structural softwood,45x70,348,1,348,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
-Bench ledger blocking,Structural softwood,45x70,254,2,508,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Bench ledger blocking,Structural softwood,45x70,150,1,150,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Nogging,Structural softwood,45x70,206.0,1,206.0,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Raised bottom rail,Structural softwood,45x70,206.0,1,206.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Nogging,Structural softwood,45x70,71.0,2,142.0,Ties the two heater studs together; assemble them before raising the wall
+Raised bottom rail,Structural softwood,45x70,71.0,1,71.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Nogging,Structural softwood,45x70,64.0,4,256.0,Ties the corner stud to the stud beside it
+Raised bottom rail,Structural softwood,45x70,64.0,4,256.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
