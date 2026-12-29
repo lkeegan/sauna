@@ -66,9 +66,11 @@ Status: **concept only — not construction-ready**
    measured from inside. The roller position is estimated from photos; shape the
    strike with the latch in hand. Bracing and glazing tape are not yet selected. The door must
    open by pushing, without a lock or latch that could trap someone.
-7. Four 70 x 45 mm timber rails are modelled flat against the concrete ceiling
-   in a perimeter square. They act as top plates for the four vertical walls.
-   Their section, joints, anchors and exact offsets remain provisional.
+7. The sauna stands free and is not fixed to the concrete ceiling. 70 x 45 mm
+   top plates are screwed down onto the studs of all four walls and end 20 mm
+   below the concrete (`top_plate.gap_to_concrete`), which leaves room to stand
+   the walls up. The front and back plates are interrupted at the pipes; the
+   trimmers below bridge them and need solid fixings to the studs on both sides.
 8. Two 100 mm overall-diameter insulated water pipes run above the sauna
    ceiling, front-to-back. They are clash markers, not surveyed services; their
    route is described in note 16.
@@ -105,8 +107,10 @@ Status: **concept only — not construction-ready**
     diagonally: one 19 x 74 mm board on each of the back, left and right walls
     does, let 19 mm into the outer faces of the studs, rails and noggings it
     crosses. They are cut from 3 m boards, so the one on the back wall ends about
-    270 mm below the top of the corner stud. The front wall has none, because of
-    the door posts. The mineral wool
+    250 mm below the top of the corner stud. The front wall has none, because of
+    the door posts. A fourth board, let into the undersides of the ceiling
+    joists from corner to corner, stiffens the ceiling so that it carries
+    sideways forces from the front wall to the braced walls. The mineral wool
     is squeezed behind the boards, not cut. Cut the mineral wool to each bay width. The
     exact 70 mm-thick product is not yet selected.
 12. Mineral wool is modelled as separate snug-fit pieces within each clear stud
@@ -152,20 +156,20 @@ Status: **concept only — not construction-ready**
     north wall.
 18. The photos suggest a 2280 mm ceiling and a lowest pipe point of 2150 mm. The
     sauna ceiling build-up stops about 20 mm below the pipes, which sets the
-    2020 mm interior height. Studs still run up to the ceiling rails. In the
+    2020 mm interior height. Studs still run up to the top plates. In the
     front and back walls the rails and cladding are interrupted for a 255 mm wide
     pipe opening. One stud per wall (the right door king stud in front) stops
     under a 45 x 70 mm trimmer that also carries the ceiling joists. The hinge
     post beside it runs full height. Trimmers,
-    hangers and the interrupted rails are not structurally designed.
+    hangers and the interrupted top plates are not structurally designed.
 19. The vapour barrier stops at the sauna ceiling, but the insulation continues
-    above it: the wall insulation up to the ceiling rails, and a 151 mm layer over
+    above it: the wall insulation up to the top plates, and a 151 mm layer over
     the joists up to the concrete. A 255 mm wide channel for the two pipes is left
     free, open to the room in front and to the ventilated gap behind, so that air
     keeps the cold water pipe from warming with the sauna. Line the channel with
     breathable membrane, not foil. The insulation dries slowly, so the vapour
     barrier must be fully taped. The slab above has underfloor heating in its
-    screed; the owner plans short dowels only, staying in the concrete below it.
+    screed; nothing is drilled into it.
 20. Both ceiling lights are within the sauna footprint and have to be moved. Their
     positions, and the partly hidden radiator below the window, are estimated from photos. Heating
     pipes near the ceiling on the south, west and north walls are not modelled.
@@ -226,9 +230,8 @@ Status: **concept only — not construction-ready**
 - Electrical design and final connection must be completed by the electrician,
   including supply, protective devices, control unit, sensor, lighting and cable
   temperature ratings.
-- Fixings into the reinforced-concrete ceiling require a suitable anchor design,
-  knowledge of reinforcement/services, and approval for the substrate. The model
-  does not specify anchors.
+- The frame stands free. The joints between the walls, top plates and ceiling
+  joists, and the bridging at the pipes, are not designed.
 - The rubber pads carry the walls, door, benches and heater, about 45 kg per stud
   on average with three people. Granulate pads are too weak. The pads do not even
   out a sloping floor: cut each stud to its measured length, or pack it with thin

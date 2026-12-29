@@ -1,5 +1,5 @@
 item,quantity,unit,basis
-"Bracing board, planed spruce 19x74 mm",3,3000 mm pieces,One per braced wall; no spare
+"Bracing board, planed spruce 19x74 mm",4,3000 mm pieces,"Back, left and right walls and ceiling; no spare"
 Door mineral wool 45 mm,0.6,m2,Modeled door cavity; no waste
 "Door glass, tempered (ESG) 340x520x8 mm",1,pieces,Visible window 300 x 480 mm
 "Galvanised strap hinge set, 500 mm straps, 13 mm adjustable pins",1,set,Two straps and two pin plates; screws and bolts not included; load rating not published
@@ -13,11 +13,11 @@ Combined Siberian larch optimized purchase,117,4000 mm pieces,Interior and exter
 Combined Siberian larch practical order,129,4000 mm pieces,"Combined cutting estimate plus 10% allowance, rounded up"
 Combined Siberian larch material estimate,1708.2,EUR,117 pieces at EUR 14.60; shipping excluded
 Combined Siberian larch estimate with allowance,1883.4,EUR,129 pieces at EUR 14.60; shipping excluded
-Wall mineral wool 70 mm,12.72,m2,"Modeled cavity area excluding framing, door, header and blocking; no waste"
+Wall mineral wool 70 mm,12.6,m2,"Modeled cavity area excluding framing, door, header and blocking; no waste"
 Ceiling mineral wool 70 mm,3.07,m2,Modeled cavity area between joists; no waste
 "Ceiling mineral wool above joists, 151 mm",3.02,m2,Up to the concrete beside the pipe channel; no waste; thickness follows the estimated room height
 Aluminium vapour barrier,18.45,m2,Net area; overlaps and waste excluded
 Aspen boards 28x90x2100 mm,15,pieces,6 upper top + 1 upper fascia + 4 backrest + 4 lower top
 "Solid EPDM rubber stud pads, 45x70x20 mm",23,pieces,One under each stud and door post
 Clear internal volume,6.36,m3,Before benches and heater
-Ceiling attachment zone to concrete,151,mm,Above the sauna ceiling build-up; contains ceiling rails and water pipes
+Space between ceiling build-up and concrete,151,mm,Above the sauna ceiling build-up; contains top plates and water pipes

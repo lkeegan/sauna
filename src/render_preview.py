@@ -70,7 +70,7 @@ for obj in list(bpy.context.scene.objects):
     elif "harvia" in label:
         show = True
         selected_material = heater_metal
-    elif "ceiling anchor rail" in label:
+    elif "top plate" in label:
         show = True
         selected_material = structural_wood
     elif "insulated ceiling run" in label:

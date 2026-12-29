@@ -74,9 +74,10 @@ committed before a rebuild and reflected back into `parameters.json` or
   above the floor all round (`wall.floor_gap`), which also ventilates the cabin
 - Four freestanding walls on the existing tiled floor
 - 45 x 70 mm timber studs spaced evenly at up to about 600 mm centres, with
-  three studs at each corner and a diagonal board let into the back and side walls
-- Four 70 x 45 mm rails fixed flat beneath the concrete in a perimeter square;
-  these act as the wall top plates
+  three studs at each corner and a diagonal board let into the back and side
+  walls and the ceiling
+- 70 x 45 mm top plates on all four walls, 20 mm below the concrete; the sauna
+  stands free and is not fixed to the ceiling
 - 70 mm mineral wool modelled as individual wall and ceiling bay fills, cut
   around framing and blocking
 - Aluminium vapour barrier

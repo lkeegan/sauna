@@ -91,6 +91,12 @@ def ceiling_pipe_soffit(parameters: dict) -> float:
     return parameters["room"]["basement_clear_height"] - pipes["ceiling_clearance"] - pipes["ceiling_insulated_diameter"]
 
 
+def top_plate_underside(parameters: dict) -> float:
+    """Height of the stud tops; the frame stands free below the concrete."""
+    plate = parameters["top_plate"]
+    return parameters["room"]["basement_clear_height"] - plate["gap_to_concrete"] - plate["depth"]
+
+
 def load_parameters() -> dict:
     with PARAMETERS_PATH.open(encoding="utf-8") as stream:
         parameters = json.load(stream)
@@ -101,10 +107,10 @@ def load_parameters() -> dict:
     if min(room["interior_width"], room["interior_depth"]) <= 0:
         raise ValueError("Finished outer dimensions are too small for the wall build-up")
     if room["interior_height"] == "auto":
-        # Highest ceiling, to the 10 mm below, whose build-up clears the pipes and rails.
+        # Highest ceiling, to the 10 mm below, whose build-up clears the pipes and top plates.
         limit = min(
             ceiling_pipe_soffit(parameters) - parameters["ceiling"]["pipe_clearance"],
-            room["basement_clear_height"] - parameters["ceiling_attachment"]["rail_depth"],
+            top_plate_underside(parameters),
         )
         room["interior_height"] = math.floor((limit - ceiling_build_up(parameters)) / 10) * 10
     door = parameters["door"]
@@ -169,7 +175,7 @@ class ModelBuilder:
         """Add a box, or a fixed shape in global coordinates when one is given."""
         if min(size) <= 0:
             raise ValueError(f"Non-positive size for {name}: {size}")
-        if shape is None and group_name in ("Framing", "Blocking", "Insulation"):
+        if shape is None and group_name in ("Framing", "Blocking", "CeilingFraming", "Insulation"):
             shape = self.notched_for_braces(xyz, size)
         obj = self.doc.addObject("Part::Feature" if shape else "Part::Box", safe_name(name))
         obj.Label = name
@@ -294,8 +300,9 @@ class ModelBuilder:
             ("Bench support", self.p["benches"]["support"].replace("_", " "), "", "BenchSupport"),
             ("Heater model", self.p["heater"]["model"], "", "HeaterModel"),
             ("Heater power", self.p["heater"]["power_kw"], "kW", "HeaterPower"),
-            ("Ceiling attachment rail width", self.p["ceiling_attachment"]["rail_width"], "mm", "CeilingRailWidth"),
-            ("Ceiling attachment rail depth", self.p["ceiling_attachment"]["rail_depth"], "mm", "CeilingRailDepth"),
+            ("Top plate width", self.p["top_plate"]["width"], "mm", "TopPlateWidth"),
+            ("Top plate depth", self.p["top_plate"]["depth"], "mm", "TopPlateDepth"),
+            ("Gap between top plates and concrete", self.p["top_plate"]["gap_to_concrete"], "mm", "TopPlateGap"),
         ]
         sheet.set("A1", "Parameter")
         sheet.set("B1", "Value")
@@ -442,10 +449,10 @@ class ModelBuilder:
         x_right = width + inside_offset
         y_front = -inside_offset - sd
         y_back = depth + inside_offset
-        rail = self.p["ceiling_attachment"]
-        rail_bottom = room["basement_clear_height"] - rail["rail_depth"]
+        plate = self.p["top_plate"]
+        plate_bottom = top_plate_underside(self.p)
         stud_z = wall["floor_gap"]
-        stud_height = rail_bottom - stud_z
+        stud_height = plate_bottom - stud_z
         section = f"{int(sw)}x{int(sd)}"
 
         # Only the studs reach the floor, on rubber pads. Rails between them close the wall above the floor gap.
@@ -470,18 +477,18 @@ class ModelBuilder:
                 self.add_box("Framing", f"{wall_name} raised bottom rail {index:02d}", xyz, size, category="Raised bottom rail", material="Structural softwood", color="framing", cut_length=end - start, section=section, notes="Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed", count_in_cutlist=True)
 
         outer_frame_width = width + 2 * (inside_offset + sd)
-        rail_section = f"{int(rail['rail_depth'])}x{int(rail['rail_width'])}"
+        plate_section = f"{int(plate['depth'])}x{int(plate['width'])}"
         opening = self.pipe_opening()
-        rail_notes = "Flat to reinforced concrete; anchors and joints not designed"
+        plate_notes = "Screwed down onto every stud; not fixed to the concrete"
         for wall_name, y in (("Front", y_front), ("Back", y_back)):
             if opening:
                 pieces = ((" left part", x_left, opening[0]), (" right part", opening[1], x_left + outer_frame_width))
             else:
                 pieces = (("", x_left, x_left + outer_frame_width),)
             for suffix, start, end in pieces:
-                self.add_box("CeilingAttachment", f"{wall_name} ceiling anchor rail{suffix}", (start, y, rail_bottom), (end - start, rail["rail_width"], rail["rail_depth"]), category="Ceiling attachment rail", material="Structural softwood", color="framing", cut_length=end - start, section=rail_section, notes=rail_notes + ("; interrupted for ceiling pipes" if opening else ""), count_in_cutlist=True)
+                self.add_box("TopPlates", f"{wall_name} top plate{suffix}", (start, y, plate_bottom), (end - start, plate["width"], plate["depth"]), category="Top plate", material="Structural softwood", color="framing", cut_length=end - start, section=plate_section, notes=plate_notes + ("; interrupted for ceiling pipes" if opening else ""), count_in_cutlist=True)
         for wall_name, x in (("Left", x_left), ("Right", x_right)):
-            self.add_box("CeilingAttachment", f"{wall_name} ceiling anchor rail", (x, -inside_offset, rail_bottom), (rail["rail_width"], depth + 2 * inside_offset, rail["rail_depth"]), category="Ceiling attachment rail", material="Structural softwood", color="framing", cut_length=depth + 2 * inside_offset, section=rail_section, notes=rail_notes, count_in_cutlist=True)
+            self.add_box("TopPlates", f"{wall_name} top plate", (x, -inside_offset, plate_bottom), (plate["width"], depth + 2 * inside_offset, plate["depth"]), category="Top plate", material="Structural softwood", color="framing", cut_length=depth + 2 * inside_offset, section=plate_section, notes=plate_notes, count_in_cutlist=True)
 
         joist_depth = self.p["ceiling"]["joist_depth"]
         joist_z = height + inside_offset
@@ -578,21 +585,26 @@ class ModelBuilder:
                     )
 
     def plan_braces(self):
-        """Lay out one diagonal board per wall without a door, let into the outer faces of the studs."""
+        """Lay out one diagonal board per wall without a door and one under the ceiling joists, all let in flush."""
         room, wall = self.p["room"], self.p["wall"]
         inner, outer = self.corner_reach()
         width, depth, thickness = room["interior_width"], room["interior_depth"], wall["brace_thickness"]
-        low, top = wall["floor_gap"], room["basement_clear_height"] - self.p["ceiling_attachment"]["rail_depth"]
+        low, top = wall["floor_gap"], top_plate_underside(self.p)
         longest = wall["brace_stock_length"] - 20  # allowance for trimming the ends
-        for name, along_x, face, start, end in (
-            ("Back", True, depth + outer - thickness, -outer, width + outer),
+        ceiling_z = room["interior_height"] + inner
+        layouts = (
+            # Name, point and thickness direction of a position (along, up) on the board, then its start, end, low and high limits.
+            ("Back", lambda a, u: App.Vector(a, depth + outer - thickness, u), App.Vector(0, thickness, 0), -outer, width + outer, low, top),
             # On the side walls the lower end is at the back, so that the brace passes well above the heater bracket.
-            ("Left", False, -outer, depth + inner, -inner),
-            ("Right", False, width + outer - thickness, depth + inner, -inner),
-        ):
+            ("Left", lambda a, u: App.Vector(-outer, a, u), App.Vector(thickness, 0, 0), depth + inner, -inner, low, top),
+            ("Right", lambda a, u: App.Vector(width + outer - thickness, a, u), App.Vector(thickness, 0, 0), depth + inner, -inner, low, top),
+            # The front wall has no brace, so the ceiling has to be stiff enough to hold it.
+            ("Ceiling", lambda a, u: App.Vector(a, u, ceiling_z), App.Vector(0, 0, thickness), -inner, width + inner, -inner, depth + inner),
+        )
+        for name, place, normal, start, end, low, top in layouts:
             run = end - start
             if abs(run) >= longest:
-                raise ValueError(f"{name} wall is too long for the bracing boards")
+                raise ValueError(f"{name} is too long for the bracing boards")
             # A board that is too short for the full height ends lower on the far corner stud.
             rise = min(top - low, math.sqrt(longest**2 - run**2))
             high, length = low + rise, math.hypot(run, rise)
@@ -600,9 +612,7 @@ class ModelBuilder:
             across = math.copysign(half * length / rise, run)
             up = half * length / abs(run)
             outline = [(start, low), (start + across, low), (end, high - up), (end, high), (end - across, high), (start, low + up)]
-            points = [App.Vector(a, face, z) if along_x else App.Vector(face, a, z) for a, z in outline]
-            normal = App.Vector(0, thickness, 0) if along_x else App.Vector(thickness, 0, 0)
-            self.braces[name] = (points, normal, length)
+            self.braces[name] = ([place(*point) for point in outline], normal, length)
 
     def brace_shape(self, name: str, origin: tuple[float, float, float] = (0, 0, 0)):
         """Return a brace relative to the origin given, because add_box places shapes at their corner."""
@@ -622,11 +632,12 @@ class ModelBuilder:
     def build_braces(self):
         wall = self.p["wall"]
         section = f"{wall['brace_thickness']:g}x{wall['brace_width']:g}"
-        self.quantities.append({"item": f"Bracing board, planed spruce {section} mm", "quantity": len(self.braces), "unit": f"{wall['brace_stock_length']:g} mm pieces", "basis": "One per braced wall; no spare"})
+        self.quantities.append({"item": f"Bracing board, planed spruce {section} mm", "quantity": len(self.braces), "unit": f"{wall['brace_stock_length']:g} mm pieces", "basis": "Back, left and right walls and ceiling; no spare"})
         for name, (_, _, length) in self.braces.items():
             box = self.brace_shape(name).BoundBox
             corner, size = (box.XMin, box.YMin, box.ZMin), (box.XLength, box.YLength, box.ZLength)
-            self.add_box("Blocking", f"{name} wall brace", corner, size, category="Wall brace", material="Structural softwood", color="batten", cut_length=length, section=section, notes="One board let into the outer faces; two screws per crossing, four at each end; joints not designed", count_in_cutlist=True, shape=self.brace_shape(name, corner))
+            label, face = ("Ceiling brace", "undersides of the joists") if name == "Ceiling" else (f"{name} wall brace", "outer faces")
+            self.add_box("Blocking", label, corner, size, category="Diagonal brace", material="Structural softwood", color="batten", cut_length=length, section=section, notes=f"One board let flush into the {face}; two screws per crossing, four at each end; joints not designed", count_in_cutlist=True, shape=self.brace_shape(name, corner))
 
     def build_noggings(self):
         wall, (inner, outer) = self.p["wall"], self.corner_reach()
@@ -1201,9 +1212,9 @@ class ModelBuilder:
             self.ceiling_insulation_area += (x_end - x_start) * (depth + 2 * inside_offset)
 
         # Above the joists, insulation fills up to the concrete beside a channel for the
-        # pipes; the wall insulation continues up to the rails to meet it.
+        # pipes; the wall insulation continues up to the top plates.
         concrete = room["basement_clear_height"]
-        rail_bottom = concrete - self.p["ceiling_attachment"]["rail_depth"]
+        plate_bottom = top_plate_underside(self.p)
         opening = self.pipe_opening()
         fill_start, fill_end = -inside_offset, width + inside_offset
         blocks = (("left of pipes", fill_start, opening[0]), ("right of pipes", opening[1], fill_end)) if opening else (("", fill_start, fill_end),)
@@ -1219,7 +1230,7 @@ class ModelBuilder:
                 notes="Fills up to the concrete; cut to the measured height and line the pipe channel with breathable membrane",
             )
             self.ceiling_upper_insulation_area += (x_end - x_start) * (depth + 2 * inside_offset)
-        channel = [(opening[0], opening[1], cavity_top, rail_bottom)] if opening else []
+        channel = [(opening[0], opening[1], cavity_top, plate_bottom)] if opening else []
         back_positions = self.stud_positions(width, sw, spacing)
         for wall_name, fixed, span, positions, obstructions in (
             ("Front", y_front, width, self.with_corner_studs(front_positions), channel),
@@ -1229,7 +1240,7 @@ class ModelBuilder:
         ):
             # Studs cut short below the pipes do not reach this height.
             full = [x for x in positions if not (channel and wall_name in ("Front", "Back") and x < opening[1] and x + sw > opening[0])]
-            self.add_wall_insulation_bays(f"{wall_name} upper", fixed, self.clear_bays(span, sw, full, inside_offset + sd if wall_name in ("Front", "Back") else 0), obstructions, cavity_top, rail_bottom)
+            self.add_wall_insulation_bays(f"{wall_name} upper", fixed, self.clear_bays(span, sw, full, inside_offset + sd if wall_name in ("Front", "Back") else 0), obstructions, cavity_top, plate_bottom)
 
     def build_envelope(self):
         room, wall = self.p["room"], self.p["wall"]
@@ -1237,13 +1248,13 @@ class ModelBuilder:
         inside = wall["internal_cladding_thickness"]
         batten = wall["internal_batten_depth"]
         foil = wall["foil_thickness_display"]
-        rail_bottom = room["basement_clear_height"] - self.p["ceiling_attachment"]["rail_depth"]
+        plate_bottom = top_plate_underside(self.p)
 
         self.build_internal_cladding()
         self.build_internal_battens()
         self.add_layer("Foil", "Aluminium vapour barrier", inside + batten, foil, "Vapour barrier", "Sauna aluminium foil", "foil", layer_height=height + inside + batten + foil)
         self.build_bay_insulation()
-        self.build_external_cladding(rail_bottom)
+        self.build_external_cladding(plate_bottom)
         self.build_sauna_door()
 
         self.add_box("Foil", "Ceiling aluminium vapour barrier", (-inside - batten, -inside - batten, height + inside + batten), (width + 2 * (inside + batten), depth + 2 * (inside + batten), foil), category="Vapour barrier", material="Sauna aluminium foil", color="foil")
@@ -1534,9 +1545,9 @@ class ModelBuilder:
         ceiling_top = room["interior_height"] + wall["internal_cladding_thickness"] + wall["internal_batten_depth"] + wall["insulation_depth"]
         remaining = room["basement_clear_height"] - ceiling_top
         self.quantities.append({"item": "Clear internal volume", "quantity": round(room["interior_width"] * room["interior_depth"] * room["interior_height"] / 1_000_000_000, 2), "unit": "m3", "basis": "Before benches and heater"})
-        self.quantities.append({"item": "Ceiling attachment zone to concrete", "quantity": round(remaining, 1), "unit": "mm", "basis": "Above the sauna ceiling build-up; contains ceiling rails and water pipes"})
+        self.quantities.append({"item": "Space between ceiling build-up and concrete", "quantity": round(remaining, 1), "unit": "mm", "basis": "Above the sauna ceiling build-up; contains top plates and water pipes"})
 
-        rail_bottom = room["basement_clear_height"] - self.p["ceiling_attachment"]["rail_depth"]
+        plate_bottom = top_plate_underside(self.p)
         derived_outer_width = room["interior_width"] + 2 * wall_build_up(self.p)
         derived_outer_depth = room["interior_depth"] + 2 * wall_build_up(self.p)
         opening, post = self.pipe_opening(), self.hinge_post_position()
@@ -1546,8 +1557,17 @@ class ModelBuilder:
                 "check": "Door hinge post runs full height",
                 "status": "PASS" if clear_of_pipes else "REVIEW",
                 "value": f"hinge post at {post:.0f} to {post + wall['stud_width']:.0f} mm" + (f"; pipe opening {opening[0]:.0f} to {opening[1]:.0f} mm" if opening else ""),
-                "requirement": "At least one door post on the hinge side must reach the ceiling rail beside the pipes",
+                "requirement": "At least one door post on the hinge side must reach the top plate beside the pipes",
                 "notes": "Shift the door with door.offset_from_centre once the pipes are measured",
+            }
+        )
+        self.checks.append(
+            {
+                "check": "Freestanding frame",
+                "status": "PENDING",
+                "value": f"top plates {self.p['top_plate']['gap_to_concrete']:.0f} mm below the concrete; diagonal braces: {', '.join(self.braces).lower()}",
+                "requirement": "Stands without fixings to the room; the ceiling carries sideways forces from the front wall to the braced walls",
+                "notes": "Joints between walls, top plates and joists, and the trimmers bridging the plates at the pipes, are not designed",
             }
         )
         self.checks.append(
@@ -1561,11 +1581,11 @@ class ModelBuilder:
         )
         self.checks.append(
             {
-                "check": "Ceiling build-up to attachment-rail underside",
-                "status": "PASS" if ceiling_top <= rail_bottom else "FAIL",
-                "value": f"finish top {ceiling_top:.1f} mm; rail underside {rail_bottom:.1f} mm",
-                "requirement": "Ceiling build-up must not extend above rail underside",
-                "notes": f"{rail_bottom - ceiling_top:.0f} mm between ceiling build-up and rail underside",
+                "check": "Ceiling build-up to top-plate underside",
+                "status": "PASS" if ceiling_top <= plate_bottom else "FAIL",
+                "value": f"finish top {ceiling_top:.1f} mm; top-plate underside {plate_bottom:.1f} mm",
+                "requirement": "Ceiling build-up must not extend above the top-plate underside",
+                "notes": f"{plate_bottom - ceiling_top:.0f} mm between ceiling build-up and top-plate underside",
             }
         )
         self.checks.append(
@@ -2175,7 +2195,7 @@ class ModelBuilder:
             ("Framing", "01 Wall framing"),
             ("Blocking", "02 Blocking"),
             ("CeilingFraming", "03 Ceiling framing"),
-            ("CeilingAttachment", "04 Concrete ceiling attachment rails"),
+            ("TopPlates", "04 Top plates"),
             ("Insulation", "05 Mineral wool"),
             ("Foil", "06 Aluminium vapour barrier"),
             ("Battens", "07 Internal battens"),

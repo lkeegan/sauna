@@ -309,8 +309,9 @@
     "wall_gap": 5,
     "pipe_clearance": 15
   },
-  "ceiling_attachment": {
-    "rail_width": 70,
-    "rail_depth": 45
+  "top_plate": {
+    "width": 70,
+    "depth": 45,
+    "gap_to_concrete": 20
   }
 }
