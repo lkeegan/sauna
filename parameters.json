@@ -303,6 +303,7 @@
     "joist_width": 45,
     "joist_depth": 70,
     "joist_spacing": 600,
+    "gap_to_concrete": 20,
     "pipe_clearance": 20
   },
   "rear_closure": {
@@ -311,7 +312,6 @@
   },
   "top_plate": {
     "width": 70,
-    "depth": 45,
-    "gap_to_concrete": 20
+    "depth": 45
   }
 }

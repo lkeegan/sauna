@@ -33,8 +33,9 @@ Status: **concept only — not construction-ready**
    boards. All adjacent boards have 12 mm clear gaps. The backrest starts 150 mm
    above the upper bench and is fixed to vertical supports aligned with the rear
    wall framing.
-6. The door sits 30 mm right of centre in the front wall, so that the hinge post
-   clears the ceiling pipes, and opens outward. It is built like the
+6. The door sits 30 mm right of centre in the front wall and opens outward. The
+   offset kept a door post clear of the ceiling pipes when the studs still ran up
+   beside them; it is no longer needed. It is built like the
    walls but thinner: 19 mm larch, a 45 x 70 mm frame with 45 mm mineral wool,
    aluminium foil and 19 mm larch, 83 mm in total and about 42 kg. At the full
    128 mm wall thickness its inner edge would hit the latch-side stud. Timber
@@ -67,10 +68,12 @@ Status: **concept only — not construction-ready**
    strike with the latch in hand. Bracing and glazing tape are not yet selected. The door must
    open by pushing, without a lock or latch that could trap someone.
 7. The sauna stands free and is not fixed to the concrete ceiling. 70 x 45 mm
-   top plates are screwed down onto the studs of all four walls and end 20 mm
-   below the concrete (`top_plate.gap_to_concrete`), which leaves room to stand
-   the walls up. The front and back plates are interrupted at the pipes; the
-   trimmers below bridge them and need solid fixings to the studs on both sides.
+   top plates are screwed down onto the studs of all four walls, directly below
+   the ceiling joists and the pipes, so they are not interrupted. The joists rest
+   on the front and back plates. A rim joist on each side plate is screwed to the
+   outermost ceiling joist, which holds the ends of the ceiling battens. Short
+   stud offcuts on the joists carry the outside boards and the edge of the wool
+   up to 20 mm below the concrete (`ceiling.gap_to_concrete`).
 8. Two 100 mm overall-diameter insulated water pipes run above the sauna
    ceiling, front-to-back. They are clash markers, not surveyed services; their
    route is described in note 16.
@@ -96,10 +99,7 @@ Status: **concept only — not construction-ready**
     heater studs) at up to 600 mm centres plus 10 percent. The widest clear bays
     are 610 mm in the front wall, 454 mm in the back, 560 mm in the left and
     481 mm in the right wall. Battens, ceiling joists and bench supports follow
-    the same rule. The outer two joists lie against the side
-    walls and are screwed to every stud there. Where another joist has no stud
-    behind its end, a trimmer between the
-    neighbouring studs carries it. Noggings continue the row of upper bench
+    the same rule. Noggings continue the row of upper bench
     blocking round the cabin and across the corners at 757-802 mm, except
     behind the heater; it also backs the
     guard's top rail. Another nogging backs the heater power unit, and two short
@@ -107,7 +107,7 @@ Status: **concept only — not construction-ready**
     diagonally: one 19 x 74 mm board on each of the back, left and right walls
     does, let 19 mm into the outer faces of the studs, rails and noggings it
     crosses. They are cut from 3 m boards, so the one on the back wall ends about
-    250 mm below the top of the corner stud. The front wall has none, because of
+    50 mm below the top of the corner stud. The front wall has none, because of
     the door posts. A fourth board, let into the undersides of the ceiling
     joists from corner to corner, stiffens the ceiling so that it carries
     sideways forces from the front wall to the braced walls. The mineral wool
@@ -156,14 +156,11 @@ Status: **concept only — not construction-ready**
     north wall.
 18. The photos suggest a 2280 mm ceiling and a lowest pipe point of 2150 mm. The
     sauna ceiling build-up stops about 20 mm below the pipes, which sets the
-    2020 mm interior height. Studs still run up to the top plates. In the
-    front and back walls the rails and cladding are interrupted for a 255 mm wide
-    pipe opening. One stud per wall (the right door king stud in front) stops
-    under a 45 x 70 mm trimmer that also carries the ceiling joists. The hinge
-    post beside it runs full height. Trimmers,
-    hangers and the interrupted top plates are not structurally designed.
+    2020 mm interior height. Studs, top plates and joists all stay below the
+    pipes. Only the cladding and the wool above the joists are interrupted, for a
+    255 mm wide pipe opening in the front and back walls.
 19. The vapour barrier stops at the sauna ceiling, but the insulation continues
-    above it: the wall insulation up to the top plates, and a 151 mm layer over
+    above it: a 151 mm layer over
     the joists up to the concrete. A 255 mm wide channel for the two pipes is left
     free, open to the room in front and to the ventilated gap behind, so that air
     keeps the cold water pipe from warming with the sauna. Line the channel with
@@ -231,7 +228,7 @@ Status: **concept only — not construction-ready**
   including supply, protective devices, control unit, sensor, lighting and cable
   temperature ratings.
 - The frame stands free. The joints between the walls, top plates and ceiling
-  joists, and the bridging at the pipes, are not designed.
+  joists are not designed.
 - The rubber pads carry the walls, door, benches and heater, about 45 kg per stud
   on average with three people. Granulate pads are too weak. The pads do not even
   out a sloping floor: cut each stud to its measured length, or pack it with thin

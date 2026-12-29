@@ -64,8 +64,8 @@ committed before a rebuild and reflected back into `parameters.json` or
   three doors and one window; opening positions are scaled from the floor plan
 - Shower, a proposed 800 x 450 mm sink, floor drain, radiator, two ceiling lights
   and the hot/cold water pipes in that room, estimated from photos. The 100 mm
-  insulated ceiling pipes pass above the sauna ceiling and through framed
-  openings in the tops of the front and back walls.
+  insulated ceiling pipes pass above the sauna ceiling and through openings in
+  the cladding above the front and back walls.
 - Sauna provisionally placed 200 mm off the east wall, to clear the water pipes,
   and 2060 mm from the north wall with its door facing west; move it with
   `basement_room.sauna_position`
@@ -76,8 +76,9 @@ committed before a rebuild and reflected back into `parameters.json` or
 - 45 x 70 mm timber studs spaced evenly at up to about 600 mm centres, with
   three studs at each corner and a diagonal board let into the back and side
   walls and the ceiling
-- 70 x 45 mm top plates on all four walls, 20 mm below the concrete; the sauna
-  stands free and is not fixed to the ceiling
+- Uninterrupted 70 x 45 mm top plates on all four walls, below the pipes, with
+  the ceiling joists resting on them; the sauna stands free, 20 mm below the
+  concrete, and is not fixed to it
 - 70 mm mineral wool modelled as individual wall and ceiling bay fills, cut
   around framing and blocking
 - Aluminium vapour barrier

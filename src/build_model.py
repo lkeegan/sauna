@@ -92,9 +92,15 @@ def ceiling_pipe_soffit(parameters: dict) -> float:
 
 
 def top_plate_underside(parameters: dict) -> float:
-    """Height of the stud tops; the frame stands free below the concrete."""
-    plate = parameters["top_plate"]
-    return parameters["room"]["basement_clear_height"] - plate["gap_to_concrete"] - plate["depth"]
+    """Height of the stud tops; the top plates lie directly below the ceiling joists."""
+    wall = parameters["wall"]
+    joist_underside = parameters["room"]["interior_height"] + wall["internal_cladding_thickness"] + wall["internal_batten_depth"]
+    return joist_underside - parameters["top_plate"]["depth"]
+
+
+def frame_top(parameters: dict) -> float:
+    """Height of the outside boards and their uprights; everything stands free below the concrete."""
+    return parameters["room"]["basement_clear_height"] - parameters["ceiling"]["gap_to_concrete"]
 
 
 def load_parameters() -> dict:
@@ -107,15 +113,17 @@ def load_parameters() -> dict:
     if min(room["interior_width"], room["interior_depth"]) <= 0:
         raise ValueError("Finished outer dimensions are too small for the wall build-up")
     if room["interior_height"] == "auto":
-        # Highest ceiling, to the 10 mm below, whose build-up clears the pipes and top plates.
+        # Highest ceiling, to the 10 mm below, whose build-up clears the pipes and the concrete.
         limit = min(
             ceiling_pipe_soffit(parameters) - parameters["ceiling"]["pipe_clearance"],
-            top_plate_underside(parameters),
+            frame_top(parameters),
         )
         room["interior_height"] = math.floor((limit - ceiling_build_up(parameters)) / 10) * 10
     door = parameters["door"]
     if room["interior_height"] <= door["height"] + parameters["wall"]["internal_batten_end_clearance"]:
         raise ValueError(f"Interior height {room['interior_height']:.0f} mm leaves no room above the {door['height']:.0f} mm door")
+    if top_plate_underside(parameters) < door["height"] + parameters["wall"]["stud_width"]:
+        raise ValueError("The door header does not fit below the top plate")
     if door.get("position") == "centered":
         door["x"] = (room["interior_width"] - door["width"]) / 2 + door.get("offset_from_centre", 0)
     elif "x" not in door:
@@ -302,7 +310,7 @@ class ModelBuilder:
             ("Heater power", self.p["heater"]["power_kw"], "kW", "HeaterPower"),
             ("Top plate width", self.p["top_plate"]["width"], "mm", "TopPlateWidth"),
             ("Top plate depth", self.p["top_plate"]["depth"], "mm", "TopPlateDepth"),
-            ("Gap between top plates and concrete", self.p["top_plate"]["gap_to_concrete"], "mm", "TopPlateGap"),
+            ("Gap between sauna and concrete", self.p["ceiling"]["gap_to_concrete"], "mm", "ConcreteGap"),
         ]
         sheet.set("A1", "Parameter")
         sheet.set("B1", "Value")
@@ -405,38 +413,20 @@ class ModelBuilder:
         )
 
     def joist_positions(self) -> list[float]:
-        """Joists in line with the back wall studs; the outer two lie against the side wall studs."""
+        """Joists in line with the back wall studs; the outer two hold the ends of the ceiling battens."""
         width, joist, inner = self.p["room"]["interior_width"], self.p["ceiling"], self.corner_reach()[0]
         middle = self.stud_positions(width, joist["joist_width"], joist["joist_spacing"])[1:-1]
         return [-inner, *middle, width + inner - joist["joist_width"]]
 
-    def joist_trimmers(self) -> dict[str, list[tuple[float, float]]]:
-        """Return spans of trimmers between full studs, wherever joists or cut studs need support."""
-        sw, door, opening = self.p["wall"]["stud_width"], self.p["door"], self.pipe_opening()
-        width, joist = self.p["room"]["interior_width"], self.p["ceiling"]
-        joists = self.joist_positions()[1:-1]  # the outer two are screwed to the side walls
-        walls = {
-            "Front": (self.front_stud_positions(), [(door["x"], door["x"] + door["width"])]),
-            "Back": (self.stud_positions(width, sw, self.p["wall"]["stud_spacing"]), []),
-        }
-        trimmers = {}
-        for wall_name, (full, needed) in walls.items():
-            if opening:
-                needed.append(opening[:2])
-                full = [x for x in full if x + sw <= opening[0] or x >= opening[1]]
-            for x in joists:
-                # A joist needs at least 20 mm of a full stud behind its end.
-                if not any(min(x + joist["joist_width"], stud + sw) - max(x, stud) >= 20 for stud in full):
-                    needed.append((x + joist["joist_width"] / 2,) * 2)
-            spans = {(max(x + sw for x in full if x + sw <= start), min(x for x in full if x >= end)) for start, end in needed}
-            merged: list[tuple[float, float]] = []
-            for start, end in sorted(spans):
-                if merged and start < merged[-1][1]:
-                    merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
-                else:
-                    merged.append((start, end))
-            trimmers[wall_name] = merged
-        return trimmers
+    def cladding_uprights(self) -> dict[str, list[float]]:
+        """Starts of the short uprights on the ceiling joists that hold the outside boards and wool above them.
+
+        The side rows run to the outer corners, where they serve the front and back walls as well.
+        """
+        outer, sw, opening = self.corner_reach()[1], self.p["wall"]["stud_width"], self.pipe_opening()
+        side = self.evenly_spaced(-outer, self.p["room"]["interior_depth"] + outer - sw, self.p["wall"]["stud_spacing"])
+        middle = [x for x in self.joist_positions()[1:-1] if not opening or x + sw <= opening[0] or x >= opening[1]]
+        return {"Front": middle, "Back": middle, "Left": side, "Right": side}
 
     def build_framing(self):
         room = self.p["room"]
@@ -478,40 +468,21 @@ class ModelBuilder:
 
         outer_frame_width = width + 2 * (inside_offset + sd)
         plate_section = f"{int(plate['depth'])}x{int(plate['width'])}"
-        opening = self.pipe_opening()
-        plate_notes = "Screwed down onto every stud; not fixed to the concrete"
+        plate_notes = "Screwed down onto every stud; carries the ceiling joists"
         for wall_name, y in (("Front", y_front), ("Back", y_back)):
-            if opening:
-                pieces = ((" left part", x_left, opening[0]), (" right part", opening[1], x_left + outer_frame_width))
-            else:
-                pieces = (("", x_left, x_left + outer_frame_width),)
-            for suffix, start, end in pieces:
-                self.add_box("TopPlates", f"{wall_name} top plate{suffix}", (start, y, plate_bottom), (end - start, plate["width"], plate["depth"]), category="Top plate", material="Structural softwood", color="framing", cut_length=end - start, section=plate_section, notes=plate_notes + ("; interrupted for ceiling pipes" if opening else ""), count_in_cutlist=True)
+            self.add_box("TopPlates", f"{wall_name} top plate", (x_left, y, plate_bottom), (outer_frame_width, plate["width"], plate["depth"]), category="Top plate", material="Structural softwood", color="framing", cut_length=outer_frame_width, section=plate_section, notes=plate_notes, count_in_cutlist=True)
         for wall_name, x in (("Left", x_left), ("Right", x_right)):
             self.add_box("TopPlates", f"{wall_name} top plate", (x, -inside_offset, plate_bottom), (plate["width"], depth + 2 * inside_offset, plate["depth"]), category="Top plate", material="Structural softwood", color="framing", cut_length=depth + 2 * inside_offset, section=plate_section, notes=plate_notes, count_in_cutlist=True)
-
-        joist_depth = self.p["ceiling"]["joist_depth"]
-        joist_z = height + inside_offset
-        for wall_name, spans in self.joist_trimmers().items():
-            y = -inside_offset - sw if wall_name == "Front" else y_back
-            for index, (start, end) in enumerate(spans, start=1):
-                self.add_box("Framing", f"{wall_name} joist trimmer {index:02d}", (start, y, joist_z), (end - start, sw, joist_depth), category="Joist trimmer", material="Structural softwood", color="framing", cut_length=end - start, section=section, notes="On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed", count_in_cutlist=True)
-
-        def fitted_stud_height(x: float) -> float:
-            """Studs that would hit the pipes stop below the joist trimmer."""
-            if opening and x < opening[1] and x + sw > opening[0]:
-                return joist_z - stud_z
-            return stud_height
 
         opening_start = door["x"]
         opening_end = opening_start + door["width"]
         hinge_post = self.hinge_post_position()
         front_positions = [x for x in front_studs if x not in (opening_start - sw, opening_end, hinge_post)]
         for index, x in enumerate(front_positions, start=1):
-            self.add_box("Framing", f"Front stud {index:02d}", (x, y_front, stud_z), (sw, sd, fitted_stud_height(x)), category="Stud", material="Structural softwood", color="framing", cut_length=fitted_stud_height(x), section=section, count_in_cutlist=True)
+            self.add_box("Framing", f"Front stud {index:02d}", (x, y_front, stud_z), (sw, sd, stud_height), category="Stud", material="Structural softwood", color="framing", cut_length=stud_height, section=section, count_in_cutlist=True)
         for side, x in (("left", opening_start - sw), ("right", opening_end)):
-            self.add_box("Framing", f"Door {side} king stud", (x, y_front, stud_z), (sw, sd, fitted_stud_height(x)), category="Stud", material="Structural softwood", color="framing", cut_length=fitted_stud_height(x), section=section, notes="Door rough opening provisional", count_in_cutlist=True)
-        self.add_box("Framing", "Door hinge post", (hinge_post, y_front, stud_z), (sw, sd, fitted_stud_height(hinge_post)), category="Stud", material="Structural softwood", color="framing", cut_length=fitted_stud_height(hinge_post), section=section, notes="Screw to the king stud along its full height; both carry the hinge pin plates", count_in_cutlist=True)
+            self.add_box("Framing", f"Door {side} king stud", (x, y_front, stud_z), (sw, sd, stud_height), category="Stud", material="Structural softwood", color="framing", cut_length=stud_height, section=section, notes="Door rough opening provisional", count_in_cutlist=True)
+        self.add_box("Framing", "Door hinge post", (hinge_post, y_front, stud_z), (sw, sd, stud_height), category="Stud", material="Structural softwood", color="framing", cut_length=stud_height, section=section, notes="Screw to the king stud along its full height; both carry the hinge pin plates", count_in_cutlist=True)
         header_z = door["height"]
         self.add_box("Framing", "Door header", (opening_start, y_front, header_z), (door["width"], sd, sw), category="Header", material="Structural softwood", color="framing", cut_length=door["width"], section=section, notes="Between the king studs, screwed through them; size/detail provisional", count_in_cutlist=True)
 
@@ -521,12 +492,11 @@ class ModelBuilder:
             ("Right", x_right, self.side_stud_positions("right")),
         ):
             for index, position in enumerate(positions, start=1):
-                piece_height = fitted_stud_height(position) if wall_name == "Back" else stud_height
                 if wall_name == "Back":
-                    xyz, size = (position, fixed, stud_z), (sw, sd, piece_height)
+                    xyz, size = (position, fixed, stud_z), (sw, sd, stud_height)
                 else:
                     xyz, size = (fixed, position, stud_z), (sd, sw, stud_height)
-                self.add_box("Framing", f"{wall_name} stud {index:02d}", xyz, size, category="Stud", material="Structural softwood", color="framing", cut_length=piece_height, section=section, count_in_cutlist=True)
+                self.add_box("Framing", f"{wall_name} stud {index:02d}", xyz, size, category="Stud", material="Structural softwood", color="framing", cut_length=stud_height, section=section, count_in_cutlist=True)
 
         bench = self.p["benches"]
         slat_t = bench["slat_thickness"]
@@ -1137,12 +1107,7 @@ class ModelBuilder:
         x_right = width + inside_offset
         y_front = -inside_offset - sd
         y_back = depth + inside_offset
-        cavity_bottom = wall["floor_gap"] + sw
-        # Lower part of the envelope, up to the top of the joists; the part above follows below.
-        cavity_top = room["interior_height"] + ceiling_build_up(self.p)
-        joist_z = cavity_top - self.p["ceiling"]["joist_depth"]
-        trimmer_obstructions = {name: [(start, end, joist_z, cavity_top) for start, end in spans] for name, spans in self.joist_trimmers().items()}
-
+        cavity_bottom, cavity_top = wall["floor_gap"] + sw, top_plate_underside(self.p)
         nogging_obstructions = {name: [piece[1:5] for piece in pieces] for name, pieces in self.noggings().items()}
 
         opening_start = door["x"]
@@ -1151,7 +1116,7 @@ class ModelBuilder:
         front_obstructions = [
             (opening_start, opening_end, cavity_bottom, door["height"]),
             (opening_start - sw, opening_end + sw, door["height"], door["height"] + sw),
-        ] + trimmer_obstructions.get("Front", []) + nogging_obstructions["Front"]
+        ] + nogging_obstructions["Front"]
         self.add_wall_insulation_bays(
             "Front",
             y_front,
@@ -1169,7 +1134,7 @@ class ModelBuilder:
             "Back",
             y_back,
             standard_bays_x,
-            [(0, width, upper_ledger_z, upper_ledger_z + ledger_height)] + trimmer_obstructions.get("Back", []) + nogging_obstructions["Back"],
+            [(0, width, upper_ledger_z, upper_ledger_z + ledger_height)] + nogging_obstructions["Back"],
             cavity_bottom,
             cavity_top,
         )
@@ -1196,25 +1161,29 @@ class ModelBuilder:
         self.add_wall_insulation_bays("Right", x_right, side_bays["right"], right_obstructions, cavity_bottom, cavity_top)
 
         joist = self.p["ceiling"]
-        ceiling_z = cavity_top - joist["joist_depth"]
+        joist_top = room["interior_height"] + ceiling_build_up(self.p)
+        ceiling_z = joist_top - joist["joist_depth"]
+        outer = inside_offset + sd
         ceiling_bays = self.clear_bays(width, joist["joist_width"], self.joist_positions(), inside_offset)
         for index, (x_start, x_end) in enumerate(ceiling_bays, start=1):
             self.add_box(
                 "Insulation",
                 f"Ceiling insulation bay {index:02d}",
-                (x_start, -inside_offset, ceiling_z),
-                (x_end - x_start, depth + 2 * inside_offset, joist["joist_depth"]),
+                (x_start, -outer, ceiling_z),
+                (x_end - x_start, depth + 2 * outer, joist["joist_depth"]),
                 category="Insulation",
                 material="Mineral wool",
                 color="insulation",
                 notes="Nominal snug-fit cavity fill between ceiling joists",
             )
-            self.ceiling_insulation_area += (x_end - x_start) * (depth + 2 * inside_offset)
+            self.ceiling_insulation_area += (x_end - x_start) * (depth + 2 * outer)
+
+        for side, x in (("Left", x_left), ("Right", x_right + joist["joist_width"])):
+            self.add_box("Insulation", f"{side} rim insulation", (x, -outer, ceiling_z), (sd - joist["joist_width"], depth + 2 * outer, joist["joist_depth"]), category="Insulation", material="Mineral wool", color="insulation", notes="Strip between the rim joist and the outside boards")
 
         # Above the joists, insulation fills up to the concrete beside a channel for the
-        # pipes; the wall insulation continues up to the top plates.
+        # pipes. Its edge lies between the uprights behind the outside boards.
         concrete = room["basement_clear_height"]
-        plate_bottom = top_plate_underside(self.p)
         opening = self.pipe_opening()
         fill_start, fill_end = -inside_offset, width + inside_offset
         blocks = (("left of pipes", fill_start, opening[0]), ("right of pipes", opening[1], fill_end)) if opening else (("", fill_start, fill_end),)
@@ -1222,25 +1191,23 @@ class ModelBuilder:
             self.add_box(
                 "Insulation",
                 f"Ceiling upper insulation {suffix}".strip(),
-                (x_start, -inside_offset, cavity_top),
-                (x_end - x_start, depth + 2 * inside_offset, concrete - cavity_top),
+                (x_start, -inside_offset, joist_top),
+                (x_end - x_start, depth + 2 * inside_offset, concrete - joist_top),
                 category="Insulation",
                 material="Mineral wool",
                 color="insulation",
                 notes="Fills up to the concrete; cut to the measured height and line the pipe channel with breathable membrane",
             )
             self.ceiling_upper_insulation_area += (x_end - x_start) * (depth + 2 * inside_offset)
-        channel = [(opening[0], opening[1], cavity_top, plate_bottom)] if opening else []
-        back_positions = self.stud_positions(width, sw, spacing)
-        for wall_name, fixed, span, positions, obstructions in (
-            ("Front", y_front, width, self.with_corner_studs(front_positions), channel),
-            ("Back", y_back, width, self.with_corner_studs(back_positions), channel),
-            ("Left", x_left, depth, self.side_stud_positions("left"), []),
-            ("Right", x_right, depth, self.side_stud_positions("right"), []),
+        channel = [(opening[0], opening[1], joist_top, frame_top(self.p))] if opening else []
+        for wall_name, fixed, span, overhang, obstructions in (
+            ("Front", y_front, width, inside_offset, channel),
+            ("Back", y_back, width, inside_offset, channel),
+            ("Left", x_left, depth, outer, []),
+            ("Right", x_right, depth, outer, []),
         ):
-            # Studs cut short below the pipes do not reach this height.
-            full = [x for x in positions if not (channel and wall_name in ("Front", "Back") and x < opening[1] and x + sw > opening[0])]
-            self.add_wall_insulation_bays(f"{wall_name} upper", fixed, self.clear_bays(span, sw, full, inside_offset + sd if wall_name in ("Front", "Back") else 0), obstructions, cavity_top, plate_bottom)
+            bays = self.clear_bays(span, sw, self.cladding_uprights()[wall_name], overhang)
+            self.add_wall_insulation_bays(f"{wall_name} upper", fixed, bays, obstructions, joist_top, frame_top(self.p))
 
     def build_envelope(self):
         room, wall = self.p["room"], self.p["wall"]
@@ -1248,24 +1215,34 @@ class ModelBuilder:
         inside = wall["internal_cladding_thickness"]
         batten = wall["internal_batten_depth"]
         foil = wall["foil_thickness_display"]
-        plate_bottom = top_plate_underside(self.p)
 
         self.build_internal_cladding()
         self.build_internal_battens()
         self.add_layer("Foil", "Aluminium vapour barrier", inside + batten, foil, "Vapour barrier", "Sauna aluminium foil", "foil", layer_height=height + inside + batten + foil)
         self.build_bay_insulation()
-        self.build_external_cladding(plate_bottom)
+        self.build_external_cladding(frame_top(self.p))
         self.build_sauna_door()
 
         self.add_box("Foil", "Ceiling aluminium vapour barrier", (-inside - batten, -inside - batten, height + inside + batten), (width + 2 * (inside + batten), depth + 2 * (inside + batten), foil), category="Vapour barrier", material="Sauna aluminium foil", color="foil")
 
         joist = self.p["ceiling"]
         section = f"{int(joist['joist_width'])}x{int(joist['joist_depth'])}"
-        joist_y = -(inside + batten)
-        joist_length = depth + 2 * (inside + batten)
+        inner, outer = self.corner_reach()
+        joist_length = depth + 2 * outer
         joist_z = height + inside + batten
+        joist_size = (joist["joist_width"], joist_length, joist["joist_depth"])
         for index, x in enumerate(self.joist_positions(), start=1):
-            self.add_box("CeilingFraming", f"Ceiling joist {index:02d}", (x, joist_y, joist_z), (joist["joist_width"], joist_length, joist["joist_depth"]), category="Ceiling joist", material="Structural softwood", color="framing", cut_length=joist_length, section=section, notes="Hung from wall studs and joist trimmers below the pipes; connection not designed", count_in_cutlist=True)
+            self.add_box("CeilingFraming", f"Ceiling joist {index:02d}", (x, -outer, joist_z), joist_size, category="Ceiling joist", material="Structural softwood", color="framing", cut_length=joist_length, section=section, notes="Rests on the front and back top plates; fixing not designed", count_in_cutlist=True)
+        for side, x in (("Left", -inner - joist["joist_width"]), ("Right", width + inner)):
+            self.add_box("CeilingFraming", f"{side} rim joist", (x, -outer, joist_z), joist_size, category="Ceiling joist", material="Structural softwood", color="framing", cut_length=joist_length, section=section, notes="Screwed down onto the side top plate and sideways to the ceiling joist beside it", count_in_cutlist=True)
+        upright_z = joist_z + joist["joist_depth"]
+        upright_height = frame_top(self.p) - upright_z
+        sw, sd = wall["stud_width"], wall["stud_depth"]
+        for wall_name, starts in self.cladding_uprights().items():
+            for index, start in enumerate(starts, start=1):
+                fixed = -outer if wall_name in ("Front", "Left") else (depth if wall_name == "Back" else width) + inner
+                xyz, size = ((start, fixed, upright_z), (sw, sd, upright_height)) if wall_name in ("Front", "Back") else ((fixed, start, upright_z), (sd, sw, upright_height))
+                self.add_box("CeilingFraming", f"{wall_name} cladding upright {index:02d}", xyz, size, category="Cladding upright", material="Structural softwood", color="framing", cut_length=upright_height, section=section, notes="Stud offcut on a joist; holds the top outside boards and the edge of the wool", count_in_cutlist=True)
 
         foil_wall_area = 2 * (width + depth + 4 * (inside + batten)) * (height + inside + batten - wall["floor_gap"]) - self.p["door"]["width"] * (self.p["door"]["height"] - wall["floor_gap"]) + self.door_foil_area
         ceiling_area = (width + 2 * (inside + batten)) * (depth + 2 * (inside + batten))
@@ -1545,29 +1522,17 @@ class ModelBuilder:
         ceiling_top = room["interior_height"] + wall["internal_cladding_thickness"] + wall["internal_batten_depth"] + wall["insulation_depth"]
         remaining = room["basement_clear_height"] - ceiling_top
         self.quantities.append({"item": "Clear internal volume", "quantity": round(room["interior_width"] * room["interior_depth"] * room["interior_height"] / 1_000_000_000, 2), "unit": "m3", "basis": "Before benches and heater"})
-        self.quantities.append({"item": "Space between ceiling build-up and concrete", "quantity": round(remaining, 1), "unit": "mm", "basis": "Above the sauna ceiling build-up; contains top plates and water pipes"})
+        self.quantities.append({"item": "Space between ceiling build-up and concrete", "quantity": round(remaining, 1), "unit": "mm", "basis": "Above the sauna ceiling build-up; contains wool, cladding uprights and water pipes"})
 
-        plate_bottom = top_plate_underside(self.p)
         derived_outer_width = room["interior_width"] + 2 * wall_build_up(self.p)
         derived_outer_depth = room["interior_depth"] + 2 * wall_build_up(self.p)
-        opening, post = self.pipe_opening(), self.hinge_post_position()
-        clear_of_pipes = opening is None or post + wall["stud_width"] <= opening[0] or post >= opening[1]
-        self.checks.append(
-            {
-                "check": "Door hinge post runs full height",
-                "status": "PASS" if clear_of_pipes else "REVIEW",
-                "value": f"hinge post at {post:.0f} to {post + wall['stud_width']:.0f} mm" + (f"; pipe opening {opening[0]:.0f} to {opening[1]:.0f} mm" if opening else ""),
-                "requirement": "At least one door post on the hinge side must reach the top plate beside the pipes",
-                "notes": "Shift the door with door.offset_from_centre once the pipes are measured",
-            }
-        )
         self.checks.append(
             {
                 "check": "Freestanding frame",
                 "status": "PENDING",
-                "value": f"top plates {self.p['top_plate']['gap_to_concrete']:.0f} mm below the concrete; diagonal braces: {', '.join(self.braces).lower()}",
+                "value": f"frame ends {self.p['ceiling']['gap_to_concrete']:.0f} mm below the concrete; diagonal braces: {', '.join(self.braces).lower()}",
                 "requirement": "Stands without fixings to the room; the ceiling carries sideways forces from the front wall to the braced walls",
-                "notes": "Joints between walls, top plates and joists, and the trimmers bridging the plates at the pipes, are not designed",
+                "notes": "Joints between walls, top plates and joists are not designed",
             }
         )
         self.checks.append(
@@ -1581,11 +1546,11 @@ class ModelBuilder:
         )
         self.checks.append(
             {
-                "check": "Ceiling build-up to top-plate underside",
-                "status": "PASS" if ceiling_top <= plate_bottom else "FAIL",
-                "value": f"finish top {ceiling_top:.1f} mm; top-plate underside {plate_bottom:.1f} mm",
-                "requirement": "Ceiling build-up must not extend above the top-plate underside",
-                "notes": f"{plate_bottom - ceiling_top:.0f} mm between ceiling build-up and top-plate underside",
+                "check": "Ceiling joists clear of the concrete",
+                "status": "PASS" if ceiling_top <= frame_top(self.p) else "FAIL",
+                "value": f"joist top {ceiling_top:.1f} mm; concrete {room['basement_clear_height']:.1f} mm",
+                "requirement": f"At least {self.p['ceiling']['gap_to_concrete']:.0f} mm below the concrete",
+                "notes": f"{remaining:.0f} mm between ceiling joists and concrete",
             }
         )
         self.checks.append(

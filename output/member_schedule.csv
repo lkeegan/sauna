@@ -16,40 +16,34 @@ Left raised bottom rail 04,Framing,Raised bottom rail,Structural softwood,45x70,
 Right raised bottom rail 01,Framing,Raised bottom rail,Structural softwood,45x70,480.7,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Right raised bottom rail 02,Framing,Raised bottom rail,Structural softwood,45x70,480.7,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Right raised bottom rail 03,Framing,Raised bottom rail,Structural softwood,45x70,480.7,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Front top plate left part,TopPlates,Top plate,Structural softwood,45x70,1288.5,1,Screwed down onto every stud; not fixed to the concrete; interrupted for ceiling pipes
-Front top plate right part,TopPlates,Top plate,Structural softwood,45x70,714.5,1,Screwed down onto every stud; not fixed to the concrete; interrupted for ceiling pipes
-Back top plate left part,TopPlates,Top plate,Structural softwood,45x70,1288.5,1,Screwed down onto every stud; not fixed to the concrete; interrupted for ceiling pipes
-Back top plate right part,TopPlates,Top plate,Structural softwood,45x70,714.5,1,Screwed down onto every stud; not fixed to the concrete; interrupted for ceiling pipes
-Left top plate,TopPlates,Top plate,Structural softwood,45x70,1622,1,Screwed down onto every stud; not fixed to the concrete
-Right top plate,TopPlates,Top plate,Structural softwood,45x70,1622,1,Screwed down onto every stud; not fixed to the concrete
-Front joist trimmer 01,Framing,Joist trimmer,Structural softwood,45x70,610.0,1,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
-Front joist trimmer 02,Framing,Joist trimmer,Structural softwood,45x70,745.0,1,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
-Front joist trimmer 03,Framing,Joist trimmer,Structural softwood,45x70,505.0,1,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
-Back joist trimmer 01,Framing,Joist trimmer,Structural softwood,45x70,453.8,1,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
-Front stud 01,Framing,Stud,Structural softwood,45x70,2195,1,
-Front stud 02,Framing,Stud,Structural softwood,45x70,2195,1,
-Front stud 03,Framing,Stud,Structural softwood,45x70,2195,1,
-Front stud 04,Framing,Stud,Structural softwood,45x70,2195,1,
-Door left king stud,Framing,Stud,Structural softwood,45x70,2195,1,Door rough opening provisional
-Door right king stud,Framing,Stud,Structural softwood,45x70,2039,1,Door rough opening provisional
-Door hinge post,Framing,Stud,Structural softwood,45x70,2195,1,Screw to the king stud along its full height; both carry the hinge pin plates
+Front top plate,TopPlates,Top plate,Structural softwood,45x70,2258,1,Screwed down onto every stud; carries the ceiling joists
+Back top plate,TopPlates,Top plate,Structural softwood,45x70,2258,1,Screwed down onto every stud; carries the ceiling joists
+Left top plate,TopPlates,Top plate,Structural softwood,45x70,1622,1,Screwed down onto every stud; carries the ceiling joists
+Right top plate,TopPlates,Top plate,Structural softwood,45x70,1622,1,Screwed down onto every stud; carries the ceiling joists
+Front stud 01,Framing,Stud,Structural softwood,45x70,1994,1,
+Front stud 02,Framing,Stud,Structural softwood,45x70,1994,1,
+Front stud 03,Framing,Stud,Structural softwood,45x70,1994,1,
+Front stud 04,Framing,Stud,Structural softwood,45x70,1994,1,
+Door left king stud,Framing,Stud,Structural softwood,45x70,1994,1,Door rough opening provisional
+Door right king stud,Framing,Stud,Structural softwood,45x70,1994,1,Door rough opening provisional
+Door hinge post,Framing,Stud,Structural softwood,45x70,1994,1,Screw to the king stud along its full height; both carry the hinge pin plates
 Door header,Framing,Header,Structural softwood,45x70,700,1,"Between the king studs, screwed through them; size/detail provisional"
-Back stud 01,Framing,Stud,Structural softwood,45x70,2195,1,
-Back stud 02,Framing,Stud,Structural softwood,45x70,2195,1,
-Back stud 03,Framing,Stud,Structural softwood,45x70,2195,1,
-Back stud 04,Framing,Stud,Structural softwood,45x70,2195,1,
-Back stud 05,Framing,Stud,Structural softwood,45x70,2195,1,
-Back stud 06,Framing,Stud,Structural softwood,45x70,2195,1,
-Back stud 07,Framing,Stud,Structural softwood,45x70,2195,1,
-Left stud 01,Framing,Stud,Structural softwood,45x70,2195,1,
-Left stud 02,Framing,Stud,Structural softwood,45x70,2195,1,
-Left stud 03,Framing,Stud,Structural softwood,45x70,2195,1,
-Left stud 04,Framing,Stud,Structural softwood,45x70,2195,1,
-Left stud 05,Framing,Stud,Structural softwood,45x70,2195,1,
-Right stud 01,Framing,Stud,Structural softwood,45x70,2195,1,
-Right stud 02,Framing,Stud,Structural softwood,45x70,2195,1,
-Right stud 03,Framing,Stud,Structural softwood,45x70,2195,1,
-Right stud 04,Framing,Stud,Structural softwood,45x70,2195,1,
+Back stud 01,Framing,Stud,Structural softwood,45x70,1994,1,
+Back stud 02,Framing,Stud,Structural softwood,45x70,1994,1,
+Back stud 03,Framing,Stud,Structural softwood,45x70,1994,1,
+Back stud 04,Framing,Stud,Structural softwood,45x70,1994,1,
+Back stud 05,Framing,Stud,Structural softwood,45x70,1994,1,
+Back stud 06,Framing,Stud,Structural softwood,45x70,1994,1,
+Back stud 07,Framing,Stud,Structural softwood,45x70,1994,1,
+Left stud 01,Framing,Stud,Structural softwood,45x70,1994,1,
+Left stud 02,Framing,Stud,Structural softwood,45x70,1994,1,
+Left stud 03,Framing,Stud,Structural softwood,45x70,1994,1,
+Left stud 04,Framing,Stud,Structural softwood,45x70,1994,1,
+Left stud 05,Framing,Stud,Structural softwood,45x70,1994,1,
+Right stud 01,Framing,Stud,Structural softwood,45x70,1994,1,
+Right stud 02,Framing,Stud,Structural softwood,45x70,1994,1,
+Right stud 03,Framing,Stud,Structural softwood,45x70,1994,1,
+Right stud 04,Framing,Stud,Structural softwood,45x70,1994,1,
 Lower left bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,45x70,560.0,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
 Lower right bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,45x70,480.7,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
 Upper left bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,45x70,560.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
@@ -72,8 +66,8 @@ Left heater stud block upper,Blocking,Nogging,Structural softwood,45x70,71.0,1,T
 Left nogging 02,Blocking,Nogging,Structural softwood,45x70,560.0,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
 Right nogging 01,Blocking,Nogging,Structural softwood,45x70,480.7,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
 Back wall brace,Blocking,Diagonal brace,Structural softwood,19x74,2980.0,1,"One board let flush into the outer faces; two screws per crossing, four at each end; joints not designed"
-Left wall brace,Blocking,Diagonal brace,Structural softwood,19x74,2729.3,1,"One board let flush into the outer faces; two screws per crossing, four at each end; joints not designed"
-Right wall brace,Blocking,Diagonal brace,Structural softwood,19x74,2729.3,1,"One board let flush into the outer faces; two screws per crossing, four at each end; joints not designed"
+Left wall brace,Blocking,Diagonal brace,Structural softwood,19x74,2570.4,1,"One board let flush into the outer faces; two screws per crossing, four at each end; joints not designed"
+Right wall brace,Blocking,Diagonal brace,Structural softwood,19x74,2570.4,1,"One board let flush into the outer faces; two screws per crossing, four at each end; joints not designed"
 Ceiling brace,Blocking,Diagonal brace,Structural softwood,19x74,2667.7,1,"One board let flush into the undersides of the joists; two screws per crossing, four at each end; joints not designed"
 Back internal larch board 01,InternalCladding,Internal cladding board,Siberian larch,19x90,2020,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal walls; flat visible-cover geometry omits the tongue-and-groove profile; perimeter gap remains open behind trim"
 Left internal larch board 01,InternalCladding,Internal cladding board,Siberian larch,19x90,1524,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal walls; flat visible-cover geometry omits the tongue-and-groove profile; perimeter gap remains open behind trim"
@@ -250,8 +244,8 @@ Ceiling internal batten 02,Battens,Internal batten,Softwood,20x45,2078,1,Ends ke
 Ceiling internal batten 03,Battens,Internal batten,Softwood,20x45,2078,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Ceiling internal batten 04,Battens,Internal batten,Softwood,20x45,2078,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Left rear closure batten 01,Battens,Rear closure batten,Softwood,20x45,1134.0,1,Joins the side boards at the masonry; fixing not designed
-Left rear closure batten 03,Battens,Rear closure batten,Softwood,20x45,909.0,1,Joins the side boards at the masonry; fixing not designed
-Right rear closure batten 01,Battens,Rear closure batten,Softwood,20x45,2195,1,Joins the side boards at the masonry; fixing not designed
+Left rear closure batten 03,Battens,Rear closure batten,Softwood,20x45,954.0,1,Joins the side boards at the masonry; fixing not designed
+Right rear closure batten 01,Battens,Rear closure batten,Softwood,20x45,2240,1,Joins the side boards at the masonry; fixing not designed
 Back external larch board 01,ExternalCladding,External cladding board,Siberian larch,19x90,2258,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Left external larch board 01,ExternalCladding,External cladding board,Siberian larch,19x90,1976,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
 Right external larch board 01,ExternalCladding,External cladding board,Siberian larch,19x90,1976,1,"Siberian larch AB Softline tongue-and-groove, smooth planed; 90 mm overall / 80 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile"
@@ -473,11 +467,27 @@ Door latch strike,Door,Door latch strike,Beech,35x52,45,1,"Trial piece with a 25
 Door stop latch side,Door,Door stop,Siberian larch,30x45,1880,1,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove sideways into the inner corner; fix last, with slotted holes for adjustment towards the door"
 Door stop hinge side,Door,Door stop,Siberian larch,30x45,1880,1,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove sideways into the inner corner; fix last, with slotted holes for adjustment towards the door"
 Door stop top,Door,Door stop,Siberian larch,30x45,640,1,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove sideways into the inner corner; fix last, with slotted holes for adjustment towards the door"
-Ceiling joist 01,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Hung from wall studs and joist trimmers below the pipes; connection not designed
-Ceiling joist 02,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Hung from wall studs and joist trimmers below the pipes; connection not designed
-Ceiling joist 03,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Hung from wall studs and joist trimmers below the pipes; connection not designed
-Ceiling joist 04,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Hung from wall studs and joist trimmers below the pipes; connection not designed
-Ceiling joist 05,CeilingFraming,Ceiling joist,Structural softwood,45x70,1622,1,Hung from wall studs and joist trimmers below the pipes; connection not designed
+Ceiling joist 01,CeilingFraming,Ceiling joist,Structural softwood,45x70,1762,1,Rests on the front and back top plates; fixing not designed
+Ceiling joist 02,CeilingFraming,Ceiling joist,Structural softwood,45x70,1762,1,Rests on the front and back top plates; fixing not designed
+Ceiling joist 03,CeilingFraming,Ceiling joist,Structural softwood,45x70,1762,1,Rests on the front and back top plates; fixing not designed
+Ceiling joist 04,CeilingFraming,Ceiling joist,Structural softwood,45x70,1762,1,Rests on the front and back top plates; fixing not designed
+Ceiling joist 05,CeilingFraming,Ceiling joist,Structural softwood,45x70,1762,1,Rests on the front and back top plates; fixing not designed
+Left rim joist,CeilingFraming,Ceiling joist,Structural softwood,45x70,1762,1,Screwed down onto the side top plate and sideways to the ceiling joist beside it
+Right rim joist,CeilingFraming,Ceiling joist,Structural softwood,45x70,1762,1,Screwed down onto the side top plate and sideways to the ceiling joist beside it
+Front cladding upright 01,CeilingFraming,Cladding upright,Structural softwood,45x70,131,1,Stud offcut on a joist; holds the top outside boards and the edge of the wool
+Front cladding upright 02,CeilingFraming,Cladding upright,Structural softwood,45x70,131,1,Stud offcut on a joist; holds the top outside boards and the edge of the wool
+Front cladding upright 03,CeilingFraming,Cladding upright,Structural softwood,45x70,131,1,Stud offcut on a joist; holds the top outside boards and the edge of the wool
+Back cladding upright 01,CeilingFraming,Cladding upright,Structural softwood,45x70,131,1,Stud offcut on a joist; holds the top outside boards and the edge of the wool
+Back cladding upright 02,CeilingFraming,Cladding upright,Structural softwood,45x70,131,1,Stud offcut on a joist; holds the top outside boards and the edge of the wool
+Back cladding upright 03,CeilingFraming,Cladding upright,Structural softwood,45x70,131,1,Stud offcut on a joist; holds the top outside boards and the edge of the wool
+Left cladding upright 01,CeilingFraming,Cladding upright,Structural softwood,45x70,131,1,Stud offcut on a joist; holds the top outside boards and the edge of the wool
+Left cladding upright 02,CeilingFraming,Cladding upright,Structural softwood,45x70,131,1,Stud offcut on a joist; holds the top outside boards and the edge of the wool
+Left cladding upright 03,CeilingFraming,Cladding upright,Structural softwood,45x70,131,1,Stud offcut on a joist; holds the top outside boards and the edge of the wool
+Left cladding upright 04,CeilingFraming,Cladding upright,Structural softwood,45x70,131,1,Stud offcut on a joist; holds the top outside boards and the edge of the wool
+Right cladding upright 01,CeilingFraming,Cladding upright,Structural softwood,45x70,131,1,Stud offcut on a joist; holds the top outside boards and the edge of the wool
+Right cladding upright 02,CeilingFraming,Cladding upright,Structural softwood,45x70,131,1,Stud offcut on a joist; holds the top outside boards and the edge of the wool
+Right cladding upright 03,CeilingFraming,Cladding upright,Structural softwood,45x70,131,1,Stud offcut on a joist; holds the top outside boards and the edge of the wool
+Right cladding upright 04,CeilingFraming,Cladding upright,Structural softwood,45x70,131,1,Stud offcut on a joist; holds the top outside boards and the edge of the wool
 Upper bench top board 01,Benches,Upper bench top board,Aspen,28x90,2040,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Upper bench top board 02,Benches,Upper bench top board,Aspen,28x90,2040,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Upper bench top board 03,Benches,Upper bench top board,Aspen,28x90,2040,1,Aspen; cut from 2100 mm stock; 12 mm gaps
