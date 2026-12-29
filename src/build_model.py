@@ -582,15 +582,20 @@ class ModelBuilder:
         room, wall = self.p["room"], self.p["wall"]
         inner, outer = self.corner_reach()
         width, depth, thickness = room["interior_width"], room["interior_depth"], wall["brace_thickness"]
-        low, high = wall["floor_gap"], room["basement_clear_height"] - self.p["ceiling_attachment"]["rail_depth"]
+        low, top = wall["floor_gap"], room["basement_clear_height"] - self.p["ceiling_attachment"]["rail_depth"]
+        longest = wall["brace_stock_length"] - 20  # allowance for trimming the ends
         for name, along_x, face, start, end in (
             ("Back", True, depth + outer - thickness, -outer, width + outer),
             # On the side walls the lower end is at the back, so that the brace passes well above the heater bracket.
             ("Left", False, -outer, depth + inner, -inner),
             ("Right", False, width + outer - thickness, depth + inner, -inner),
         ):
-            run, rise = end - start, high - low
-            length = math.hypot(run, rise)
+            run = end - start
+            if abs(run) >= longest:
+                raise ValueError(f"{name} wall is too long for the bracing boards")
+            # A board that is too short for the full height ends lower on the far corner stud.
+            rise = min(top - low, math.sqrt(longest**2 - run**2))
+            high, length = low + rise, math.hypot(run, rise)
             half = wall["brace_width"] / 2
             across = math.copysign(half * length / rise, run)
             up = half * length / abs(run)
@@ -617,6 +622,7 @@ class ModelBuilder:
     def build_braces(self):
         wall = self.p["wall"]
         section = f"{wall['brace_thickness']:g}x{wall['brace_width']:g}"
+        self.quantities.append({"item": f"Bracing board, planed spruce {section} mm", "quantity": len(self.braces), "unit": f"{wall['brace_stock_length']:g} mm pieces", "basis": "One per braced wall; no spare"})
         for name, (_, _, length) in self.braces.items():
             box = self.brace_shape(name).BoundBox
             corner, size = (box.XMin, box.YMin, box.ZMin), (box.XLength, box.YLength, box.ZLength)

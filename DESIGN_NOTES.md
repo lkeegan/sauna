@@ -102,9 +102,11 @@ Status: **concept only — not construction-ready**
     behind the heater; it also backs the
     guard's top rail. Another nogging backs the heater power unit, and two short
     blocks tie the heater studs together. Noggings do not brace the frame
-    diagonally: one 18 x 70 mm board on each of the back, left and right walls
-    does, let 18 mm into the outer faces of the studs, rails and noggings it
-    crosses. The front wall has none, because of the door posts. The mineral wool
+    diagonally: one 19 x 74 mm board on each of the back, left and right walls
+    does, let 19 mm into the outer faces of the studs, rails and noggings it
+    crosses. They are cut from 3 m boards, so the one on the back wall ends about
+    270 mm below the top of the corner stud. The front wall has none, because of
+    the door posts. The mineral wool
     is squeezed behind the boards, not cut. Cut the mineral wool to each bay width. The
     exact 70 mm-thick product is not yet selected.
 12. Mineral wool is modelled as separate snug-fit pieces within each clear stud
