@@ -121,8 +121,8 @@ Status: **concept only — not construction-ready**
     rather than the detailed tongue-and-groove profile. Board attachment, corner
     trims, movement joints and the required substrate remain to be detailed.
     The modeled cutting estimate is 59 lengths inside and 61 outside if optimized
-    separately, or 117 lengths when all cuts are combined; the purchasing
-    allowance is 129 lengths.
+    separately, or 116 lengths when all cuts are combined; the purchasing
+    allowance is 128 lengths.
 14. The existing Wasch-/Trockenraum is modelled as 5440 mm north-south by
     3500 mm east-west with 300 mm walls, as dimensioned on the basement plan. In
     the model +x is south and +y is east. Door and window positions and widths

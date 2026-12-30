@@ -88,8 +88,8 @@ committed before a rebuild and reflected back into `parameters.json` or
   externally: 19 x 90 x 4000 mm, with 80 mm cover width. Wall boards run
   horizontally; ceiling boards run front-to-back.
 - The modeled cutting estimate is 59 four-metre boards for the interior and 61
-  for the exterior if ordered separately, or 117 when all cuts are optimized
-  together. The schedule recommends 129 boards including a 10% allowance.
+  for the exterior if ordered separately, or 116 when all cuts are optimized
+  together. The schedule recommends 128 boards including a 10% allowance.
 - Two tiered benches, the lower one notched around the heater, supported without floor legs on wall ledgers,
   with full-clear-bay blocking end-fixed between studs behind every ledger
 - Bench tops, upper fascia and backrest from fifteen 28 x 90 x 2100 mm aspen
