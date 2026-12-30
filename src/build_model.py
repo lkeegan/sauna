@@ -607,7 +607,7 @@ class ModelBuilder:
             box = self.brace_shape(name).BoundBox
             corner, size = (box.XMin, box.YMin, box.ZMin), (box.XLength, box.YLength, box.ZLength)
             label, face = ("Ceiling brace", "undersides of the joists") if name == "Ceiling" else (f"{name} wall brace", "outer faces")
-            self.add_box("Blocking", label, corner, size, category="Diagonal brace", material="Structural softwood", color="batten", cut_length=length, section=section, notes=f"One board let flush into the {face}; two screws per crossing, four at each end; joints not designed", count_in_cutlist=True, shape=self.brace_shape(name, corner))
+            self.add_box("Bracing", label, corner, size, category="Diagonal brace", material="Structural softwood", color="batten", cut_length=length, section=section, notes=f"One board let flush into the {face}; two screws per crossing, four at each end; joints not designed", count_in_cutlist=True, shape=self.brace_shape(name, corner))
 
     def build_noggings(self):
         wall, (inner, outer) = self.p["wall"], self.corner_reach()
@@ -2159,17 +2159,18 @@ class ModelBuilder:
         for name, label in (
             ("Framing", "01 Wall framing"),
             ("Blocking", "02 Blocking"),
-            ("CeilingFraming", "03 Ceiling framing"),
-            ("TopPlates", "04 Top plates"),
-            ("Insulation", "05 Mineral wool"),
-            ("Foil", "06 Aluminium vapour barrier"),
-            ("Battens", "07 Internal battens"),
-            ("InternalCladding", "08 Internal Siberian larch cladding"),
-            ("ExternalCladding", "09 External Siberian larch cladding"),
-            ("Benches", "10 Benches"),
-            ("Heater", "11 Heater, sensor and controls"),
-            ("HeaterGuard", "12 Heater guard"),
-            ("Door", "13 Sauna door"),
+            ("Bracing", "03 Diagonal bracing"),
+            ("CeilingFraming", "04 Ceiling framing"),
+            ("TopPlates", "05 Top plates"),
+            ("Insulation", "06 Mineral wool"),
+            ("Foil", "07 Aluminium vapour barrier"),
+            ("Battens", "08 Internal battens"),
+            ("InternalCladding", "09 Internal Siberian larch cladding"),
+            ("ExternalCladding", "10 External Siberian larch cladding"),
+            ("Benches", "11 Benches"),
+            ("Heater", "12 Heater, sensor and controls"),
+            ("HeaterGuard", "13 Heater guard"),
+            ("Door", "14 Sauna door"),
             ("Person", "70 Person for scale"),
             ("BasementRoom", "80 Existing basement room"),
             ("RoomServices", "81 Room fixtures and water pipes"),

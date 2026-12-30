@@ -33,9 +33,7 @@ Status: **concept only — not construction-ready**
    boards. All adjacent boards have 12 mm clear gaps. The backrest starts 150 mm
    above the upper bench and is fixed to vertical supports aligned with the rear
    wall framing.
-6. The door sits 30 mm right of centre in the front wall and opens outward. The
-   offset kept a door post clear of the ceiling pipes when the studs still ran up
-   beside them; it is no longer needed. It is built like the
+6. The door is centred in the front wall and opens outward. It is built like the
    walls but thinner: 19 mm larch, a 45 x 70 mm frame with 45 mm mineral wool,
    aluminium foil and 19 mm larch, 83 mm in total and about 42 kg. At the full
    128 mm wall thickness its inner edge would hit the latch-side stud. Timber
@@ -97,7 +95,7 @@ Status: **concept only — not construction-ready**
     penetration locations.
 11. Studs are spaced evenly between fixed points (corners, door posts and the two
     heater studs) at up to 600 mm centres plus 10 percent. The widest clear bays
-    are 610 mm in the front wall, 454 mm in the back, 560 mm in the left and
+    are 580 mm in the front wall, 454 mm in the back, 560 mm in the left and
     481 mm in the right wall. Battens, ceiling joists and bench supports follow
     the same rule. Noggings continue the row of upper bench
     blocking round the cabin and across the corners at 757-802 mm, except

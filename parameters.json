@@ -162,7 +162,7 @@
     "width": 700,
     "height": 1900,
     "position": "centered",
-    "offset_from_centre": 30,
+    "offset_from_centre": 0,
     "hinge": "right",
     "open_angle": 90,
     "edge_gap": 4,
