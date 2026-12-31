@@ -73,15 +73,15 @@ committed before a rebuild and reflected back into `parameters.json` or
 - No bottom plates: studs stand on solid rubber pads, and walls and door end 20 mm
   above the floor all round (`wall.floor_gap`), which also ventilates the cabin
 - Four stud walls on the existing tiled floor
-- 44 x 74 mm timber studs spaced evenly at up to 550 mm centres, with
+- 44 x 74 mm timber studs spaced evenly at up to 400 mm centres, with
   three studs at each corner and a diagonal board let into the back and side walls
 - 74 x 44 mm plates fixed to the concrete ceiling inside the stud line, with the
   studs screwed to them sideways, and ceiling joists fixed to the studs with angle brackets
 - 70 mm mineral wool modelled as individual wall and ceiling bay fills, cut
   around framing and blocking
 - Aluminium vapour barrier
-- Discrete 24 x 48 mm internal service/ventilation battens at up to 550 mm
-  centres, each wall batten in front of a stud, with open ends for cavity drainage and drying
+- Discrete 24 x 48 mm internal service/ventilation battens at up to 400 mm
+  centres on the walls, each in front of a stud, and 550 mm on the ceiling, with open ends for cavity drainage and drying
 - Individual spruce/fir tongue-and-groove boards inside and on the outside of the
   front and side walls: 14 x 121 mm with 111 mm cover width. Wall boards
   run horizontally; ceiling boards run front-to-back. The back wall has a

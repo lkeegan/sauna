@@ -18,9 +18,10 @@ Left raised bottom rail 02,Framing,Raised bottom rail,Structural softwood,44x74,
 Left raised bottom rail 03,Framing,Raised bottom rail,Structural softwood,44x74,347.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Left raised bottom rail 04,Framing,Raised bottom rail,Structural softwood,44x74,347.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Left raised bottom rail 05,Framing,Raised bottom rail,Structural softwood,44x74,386.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Right raised bottom rail 01,Framing,Raised bottom rail,Structural softwood,44x74,495.7,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Right raised bottom rail 02,Framing,Raised bottom rail,Structural softwood,44x74,456.7,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Right raised bottom rail 03,Framing,Raised bottom rail,Structural softwood,44x74,495.7,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Right raised bottom rail 01,Framing,Raised bottom rail,Structural softwood,44x74,370.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Right raised bottom rail 02,Framing,Raised bottom rail,Structural softwood,44x74,331.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Right raised bottom rail 03,Framing,Raised bottom rail,Structural softwood,44x74,331.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Right raised bottom rail 04,Framing,Raised bottom rail,Structural softwood,44x74,370.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Front ceiling plate left part,CeilingPlates,Ceiling plate,Structural softwood,44x74,1219.5,1,"Fixed flat to the concrete with short dowels, inside the studs, which are screwed to its edge; dowels not designed"
 Front ceiling plate right part,CeilingPlates,Ceiling plate,Structural softwood,44x74,645.5,1,"Fixed flat to the concrete with short dowels, inside the studs, which are screwed to its edge; dowels not designed"
 Back ceiling plate left part,CeilingPlates,Ceiling plate,Structural softwood,44x74,1219.5,1,"Fixed flat to the concrete with short dowels, inside the studs, which are screwed to its edge; dowels not designed"
@@ -58,14 +59,15 @@ Right stud 01,Framing,Stud,Structural softwood,44x74,2250,1,
 Right stud 02,Framing,Stud,Structural softwood,44x74,2250,1,
 Right stud 03,Framing,Stud,Structural softwood,44x74,2250,1,
 Right stud 04,Framing,Stud,Structural softwood,44x74,2250,1,
+Right stud 05,Framing,Stud,Structural softwood,44x74,2250,1,
 Lower left bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,347.5,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
 Lower left bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,347.5,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
-Lower right bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,495.7,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
-Lower right bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,456.7,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
+Lower right bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,331.5,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
+Lower right bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,331.5,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
 Upper left bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,347.5,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Upper left bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,386.5,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Upper right bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,456.7,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Upper right bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,495.7,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Upper right bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,331.5,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Upper right bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,370.5,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Upper rear bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,281.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Upper rear bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,281.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Upper rear bench ledger full-bay blocking 03,Blocking,Bench ledger blocking,Structural softwood,44x74,350.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
@@ -85,7 +87,8 @@ Left nogging 01,Blocking,Nogging,Structural softwood,44x74,206.5,1,Continues the
 Left heater stud block lower,Blocking,Nogging,Structural softwood,44x74,72.0,1,Ties the two heater studs together; screw them together before standing them up
 Left heater stud block upper,Blocking,Nogging,Structural softwood,44x74,72.0,1,Ties the two heater studs together; screw them together before standing them up
 Left nogging 02,Blocking,Nogging,Structural softwood,44x74,347.5,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
-Right nogging 01,Blocking,Nogging,Structural softwood,44x74,495.7,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Right nogging 01,Blocking,Nogging,Structural softwood,44x74,370.5,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Right nogging 02,Blocking,Nogging,Structural softwood,44x74,331.5,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
 Back wall brace,Bracing,Diagonal brace,Structural softwood,19x74,2980.0,1,"One board let into the outer faces; two screws per crossing, four at each end; joints not designed"
 Left wall brace,Bracing,Diagonal brace,Structural softwood,19x74,2774.9,1,"One board let into the outer faces; two screws per crossing, four at each end; joints not designed"
 Right wall brace,Bracing,Diagonal brace,Structural softwood,19x74,2774.9,1,"One board let into the outer faces; two screws per crossing, four at each end; joints not designed"
@@ -219,7 +222,8 @@ Left internal batten 04,Battens,Internal batten,Softwood,24x74,1978,1,Ends kept 
 Right internal batten 01,Battens,Internal batten,Softwood,24x74,1978,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Right internal batten 02,Battens,Internal batten,Softwood,24x48,1978,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Right internal batten 03,Battens,Internal batten,Softwood,24x48,1978,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
-Right internal batten 04,Battens,Internal batten,Softwood,24x74,1978,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Right internal batten 04,Battens,Internal batten,Softwood,24x48,1978,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
+Right internal batten 05,Battens,Internal batten,Softwood,24x74,1978,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Heater mounting batten 01,Battens,Internal batten,Softwood,24x48,1978,1,At the hole spacing of the heater bracket; fix through to the stud behind and seal the vapour barrier
 Heater mounting batten 02,Battens,Internal batten,Softwood,24x48,1978,1,At the hole spacing of the heater bracket; fix through to the stud behind and seal the vapour barrier
 Ceiling internal batten 01,Battens,Internal batten,Softwood,24x48,2080,1,Ends kept clear for cavity drainage and drying; align wall battens with framing

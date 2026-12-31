@@ -94,16 +94,17 @@ Status: **concept only — not construction-ready**
    centre line 100 mm below the ceiling. Panel and power unit are drawn outside,
    left of the door; the electrician decides their final position.
 10. The 24 x 48 mm internal wall battens are shown vertically at no more than
-    550 mm centres. Thermory's sauna panel guide recommends 400 mm and allows 600 mm.
+    400 mm centres, as Thermory's sauna panel guide recommends; it allows 600 mm.
     Each has a stud behind it; the short one over the door is backed by the door
     header. The ceiling battens cross the joists at up to 550 mm centres. Batten
     ends stop 20 mm short of junctions, and the cladding has a 10 mm perimeter gap, to keep the cavity open for drainage and drying. Final
     spacing and orientation must suit the selected cladding and all fixture and
     penetration locations.
 11. Studs are spaced evenly between fixed points (corners, door posts and the two
-    heater studs) so that the battens on them are at most 550 mm apart. The widest clear bays
+    heater studs) so that the battens on them are at most 400 mm apart, close to the usual 16 in
+    spacing. The widest clear bays
     are 281 mm in the front wall, 350 mm in the back, 386 mm in the left and
-    496 mm in the right wall. Battens and bench supports follow the
+    370 mm in the right wall. Bench supports follow the
     same rule. The back wall studs and the ceiling joists line up with front wall
     studs, so that each joist is fixed to a stud at both ends with an angle
     bracket; the one over the door sits on a trimmer between the door posts. The
@@ -129,8 +130,8 @@ Status: **concept only — not construction-ready**
     real board. It does not limit knots or state sauna suitability, so keep boards
     without resin pockets or loose knots for the inside. Let them dry in the heated
     basement before fitting. They are held by screw-on clips for a 4 mm groove
-    lip and 8.5 mm groove depth, one at every batten or stud: about 550 stainless
-    ones inside (Staba V2A C 4) and 550 ordinary ones (Staba C 4) outside. Check the fit on a
+    lip and 8.5 mm groove depth, one at every batten or stud: about 560 stainless
+    ones inside (Staba V2A C 4) and 570 ordinary ones (Staba C 4) outside. Check the fit on a
     real board first. Fit the boards groove down, from the top; the first and last
     boards need starter and end clips or screws behind trim. Wall boards run horizontally and
     ceiling boards run front-to-back. The back wall is out of sight and has a

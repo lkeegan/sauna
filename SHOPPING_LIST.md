@@ -10,17 +10,17 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
 | [Planed timber 44 x 74 mm, 2 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746870) | 8 | 11.50 | 92.00 | search result | The three lengths together cover the cutting list with the least waste; pick straight pieces |
-| [Planed timber 44 x 74 mm, 2.5 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20829072) | 23 | 14.23 | 327.29 | search result | 22 + 1 spare; some listings say EUR 13.63 |
-| [Planed timber 44 x 74 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746889) | 19 | 17.25 | 327.75 | search result | 18 + 1 spare; was once shown out of stock. Without it: 11 of 2 m and 42 of 2.5 m, plus spares |
+| [Planed timber 44 x 74 mm, 2.5 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20829072) | 22 | 14.23 | 313.06 | search result | 21 + 1 spare; some listings say EUR 13.63 |
+| [Planed timber 44 x 74 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746889) | 20 | 17.25 | 345.00 | search result | 19 + 1 spare; was once shown out of stock. Without it: 11 of 2 m and 43 of 2.5 m, plus spares |
 | [Bracing board 19 x 74 mm, 3 m (Bauhaus)](https://www.bauhaus.info/bretter-dielen/glattkantbrett/p/20746205) | 4 | 6.30 | 25.20 | search result | 3 braces; the fourth gives the hinge bars |
-| [Batten 24 x 48 mm, 2 m, rough-sawn (Bauhaus)](https://www.bauhaus.info/latten-rahmen/fita-latten-saeger24-x-48-mm-200-m/p/14416236) | 21 | 1.68 | 35.28 | search result | 19 wall battens + 2 spare |
+| [Batten 24 x 48 mm, 2 m, rough-sawn (Bauhaus)](https://www.bauhaus.info/latten-rahmen/fita-latten-saeger24-x-48-mm-200-m/p/14416236) | 22 | 1.68 | 36.96 | search result | 20 wall battens + 2 spare |
 | [Batten 24 x 48 mm, 2.5 m, rough-sawn (Bauhaus)](https://www.bauhaus.info/latten-rahmen/fita-latten-saeger24-x-48-mm-250-m/p/14416243) | 8 | 2.10 | 16.80 | search result | 7 + 1 spare: ceiling battens, backrest supports, short pieces, glazing beads |
 | [Batten 24 x 74 mm, 2 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz-latte/p/20746791) | 4 | 5.90 | 23.60 | search result | Wide battens in the corners |
 | [Timber 44 x 44 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746861) | 2 | 11.70 | 23.40 | search result | Rails around the door window and part of the bottom door rail |
 | [Timber 34 x 54 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746852) | 2 | 8.85 | 17.70 | search result | Door stops, cut down to 30 x 45 mm |
 | [Timber 34 x 34 mm, 2.5 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20832575) | 2 | 6.50 | 13.00 | search result | Heater guard |
-| [EPDM rubber cut to 44 x 74 x 10 mm (technischekunststoffe24)](https://technischekunststoffe24.de/elastomere/epdm-gummiplatten/) | 56 | 1.40 | 78.40 | **estimate** | 28 pads of two layers; earlier estimate EUR 50-70 |
-| **Subtotal** | | | **980.42** | | |
+| [EPDM rubber cut to 44 x 74 x 10 mm (technischekunststoffe24)](https://technischekunststoffe24.de/elastomere/epdm-gummiplatten/) | 58 | 1.40 | 81.20 | **estimate** | 29 pads of two layers; earlier estimate EUR 50-70 |
+| **Subtotal** | | | **987.92** | | |
 
 ## Boards inside and outside
 
@@ -72,8 +72,8 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | [Spax 6 x 120 mm, 100 pieces (Bauhaus)](https://bauhaus.info/holzschrauben-spanplattenschrauben/spax-tellerkopfschraube-hiforce-wirox/p/27589252) | 1 | 28.70 | 28.70 | search result | Studs to ceiling plates and corners |
 | [Spax 5 x 90 mm, 90 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/spax-universalschraube/p/10015514) | 3 | 15.95 | 47.85 | search result | Rails, noggings and bench frames; quantity estimated |
 | [Stainless 4.5 x 50 mm, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/20077048) | 1 | 34.15 | 34.15 | search result | Battens to studs |
-| [Stainless clips Staba V2A C 4, 100 pieces with screws (Bauhaus)](https://www.bauhaus.info/paneelzubehoer/staba-edelstahlkrallen-v2a-c-4/p/22182197) | 6 | 16.55 | 99.30 | search result | Inside and inner door face, about 545. For a 4 mm groove lip; test one pack on a real board first |
-| [Clips Staba C 4, 250 pieces (Bauhaus)](https://www.bauhaus.info/paneelzubehoer/staba-profilbrettkralle-c-4/p/14437703) | 3 | 7.50 | 22.50 | **estimate** | Outside and outer door face, about 545. Price unclear (one listing says EUR 2.50) and may be out of stock |
+| [Stainless clips Staba V2A C 4, 100 pieces with screws (Bauhaus)](https://www.bauhaus.info/paneelzubehoer/staba-edelstahlkrallen-v2a-c-4/p/22182197) | 6 | 16.55 | 99.30 | search result | Inside and inner door face, about 560. For a 4 mm groove lip; test one pack on a real board first |
+| [Clips Staba C 4, 250 pieces (Bauhaus)](https://www.bauhaus.info/paneelzubehoer/staba-profilbrettkralle-c-4/p/14437703) | 3 | 7.50 | 22.50 | **estimate** | Outside and outer door face, about 570. Price unclear (one listing says EUR 2.50) and may be out of stock |
 | Screws about 3 x 20 mm for the clips, 250 pieces (Bauhaus) | 3 | 7.50 | 22.50 | **estimate** | For the outside clips; no product chosen |
 | [Stainless screws 3.5 x 30 mm A2, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/10805281) | 1 | 15.85 | 15.85 | search result | First and last boards, hidden behind trim |
 | [Angle bracket 70 x 70 x 55 mm (Bauhaus)](https://www.bauhaus.info/schwerlastwinkel/stabilit-schwerlast-winkelverbinder/p/10676654) | 20 | 0.95 | 19.00 | search result | Two at each of 10 joist ends |
@@ -85,9 +85,9 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Shop | EUR | For |
 |---|---:|---|
-| Bauhaus | 2270.87 | Framing, Boards inside and outside, Insulation, foil and membrane, Screws and fixings |
+| Bauhaus | 2275.57 | Framing, Boards inside and outside, Insulation, foil and membrane, Screws and fixings |
 | Amilano | 1291.33 | Insulation, foil and membrane, Benches, Heater |
-| technischekunststoffe24 | 78.40 | Framing |
+| technischekunststoffe24 | 81.20 | Framing |
 | Spiegel21 | 60.00 | Door |
 | Edinger | 56.34 | Door |
 | Not chosen yet | 50.00 | Screws and fixings |
@@ -97,16 +97,16 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Group | EUR |
 |---|---:|
-| Framing | 980.42 |
+| Framing | 987.92 |
 | Boards inside and outside | 759.80 |
 | Insulation, foil and membrane | 358.74 |
 | Door | 141.33 |
 | Benches | 338.85 |
 | Heater | 908.99 |
 | Screws and fixings | 343.80 |
-| **Total** | **3831.93** |
+| **Total** | **3839.43** |
 
-EUR 233.40 of this is estimated.
+EUR 236.20 of this is estimated.
 
 ## Not included
 

@@ -136,7 +136,7 @@
   "wall": {
     "stud_width": 44,
     "stud_depth": 74,
-    "stud_spacing": 550,
+    "stud_spacing": 400,
     "insulation_depth": 70,
     "foil_thickness_display": 0.5,
     "internal_batten_depth": 24,
