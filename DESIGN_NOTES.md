@@ -31,9 +31,22 @@ Status: **concept only — not construction-ready**
    for every stud bay intersected by a ledger.
    Visible bench timber is 28 x 90 mm natural aspen, not heat-treated, cut from
    2100 mm stock: seven upper deck boards, one upper front fascia, five lower deck
-   boards and four backrest boards. All adjacent boards have 12 mm clear gaps. The backrest starts 150 mm
-   above the upper bench and is fixed to vertical supports aligned with the rear
-   wall framing.
+   boards and five backrest boards. All adjacent boards have 12 mm clear gaps.
+   The backrest is 498 mm high, starts 50 mm above the upper bench and stands
+   52 mm off the wall. Its boards are screwed from behind to seven vertical
+   24 x 48 mm battens in front of the back wall studs. Two 5 x 100 mm stainless
+   screws per batten go through the gaps between the boards, the lining and the wall
+   batten about 38 mm into the stud; put a patch of butyl or foil tape on the foil
+   behind each one. The outer right batten is shifted 15 mm for the light, so its
+   screws have to go in near its right edge.
+   A 24 V LED strip (12 x 5.5 mm, about 4.5 m in one piece, 45 W) loops round these
+   battens like a belt, facing down below them and up above them, on two aluminium
+   bars, about 13 mm behind the board edges. Both ends are on the heater side. The
+   light output of the Fenix control (230 V, 100 W at most) switches a transformer
+   outside; a dimmer that keeps its setting without power sits between transformer
+   and strip, on the 24 V side. The upper run is above 1 m, where DIN VDE 0100-703
+   asks for equipment rated for 125 C and cables for 170 C. The electrician has to
+   confirm the strip, the cable and all positions.
 6. The door sits 281 mm right of centre in the front wall, about 340 mm from the
    heater guard. The hinge post clears the ceiling pipes by about 260 mm. The door
    opens outward; folded right back it would reach about 280 mm past the corner of

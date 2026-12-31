@@ -1,7 +1,8 @@
 category,material,section_mm,cut_length_mm,quantity,total_length_mm,notes
+Light carrier,Aluminium,2x15,2000,2,4000,Flat bar screwed to the ends of the backrest supports; carries the strip between them
 Heater guard,Aspen,28x42,613.5,5,3067.5,102 mm gaps; screwed flat onto the outside of the uprights
 Heater guard,Aspen,28x42,439,5,2195,102 mm gaps; screwed flat onto the outside of the uprights
-Backrest board,Aspen,28x90,2044,4,8176,Aspen; cut from 2100 mm stock; 12 mm gaps
+Backrest board,Aspen,28x90,2044,5,10220,Aspen; cut from 2100 mm stock; 12 mm gaps
 Lower bench top board,Aspen,28x90,2044,5,10220,Aspen; cut from 2100 mm stock; 12 mm gaps
 Upper bench fascia board,Aspen,28x90,2044,1,2044,Aspen; cut from 2100 mm stock
 Upper bench top board,Aspen,28x90,2044,7,14308,Aspen; cut from 2100 mm stock; 12 mm gaps
@@ -47,7 +48,7 @@ Door stop,Spruce,30x45,1880,2,3760,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove
 Door stop,Spruce,30x45,640,1,640,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove sideways into the inner corner; fix last, with slotted holes for adjustment towards the door"
 Diagonal brace,Structural softwood,19x74,2980.0,1,2980.0,"One board let into the outer faces; two screws per crossing, four at each end; joints not designed"
 Diagonal brace,Structural softwood,19x74,2774.9,2,5549.8,"One board let into the outer faces; two screws per crossing, four at each end; joints not designed"
-Backrest support,Structural softwood,24x48,396,7,2772,Align with rear-wall framing; attachment and vapour-barrier sealing detail pending
+Backrest support,Structural softwood,24x48,458,7,3206,"In front of the back wall studs; two 5 x 100 mm screws each, through the gaps between the boards into the stud"
 Door frame member,Structural softwood,44x118,528.0,1,528.0,"Straight, dry timber; joints and bracing against sagging not designed"
 Door frame member,Structural softwood,44x44,528.0,3,1584.0,"Straight, dry timber; joints and bracing against sagging not designed"
 Door frame member,Structural softwood,44x44,526,2,1052,"Straight, dry timber; joints and bracing against sagging not designed"

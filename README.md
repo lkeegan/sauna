@@ -91,12 +91,13 @@ committed before a rebuild and reflected back into `parameters.json` or
 - `SHOPPING_LIST.md` lists products, prices and shops
 - Two tiered benches, supported without floor legs on wall ledgers,
   with full-clear-bay blocking end-fixed between studs behind every ledger
-- Bench tops, upper fascia and backrest from seventeen 28 x 90 x 2100 mm
+- Bench tops, upper fascia and backrest from eighteen 28 x 90 x 2100 mm
   natural aspen boards, trimmed to fit and spaced 12 mm apart
 - Outward-opening door for the 700 x 1900 mm opening: 44 mm insulated timber
   frame, spruce boards on both faces aligned with the walls, 72 mm thick, on two
   galvanised strap hinges with adjustable pins, with an outside
   roller latch, a push-in seal in the door stops and a 300 x 480 mm safety-glass window. `door.open_angle` sets how far open it is drawn.
+- Dimmable LED strip behind the backrest, shining up and down, switched by the heater control
 - Harvia Spirit SP60FC, 6 kW, on the front wall left of the door, with its safety
   distances, wall-hung timber guard, sensor, Fenix panel and power unit
 

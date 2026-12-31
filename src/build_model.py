@@ -1456,10 +1456,12 @@ class ModelBuilder:
         support_depth = wall["internal_batten_depth"]
         support_width = wall["internal_batten_width"]
         support_section = f"{int(support_depth)}x{int(support_width)}"
-        support_notes = "Align with rear-wall framing; attachment and vapour-barrier sealing detail pending"
+        support_notes = "In front of the back wall studs; two 5 x 100 mm screws each, through the gaps between the boards into the stud"
+        light = bench["backrest_light"]
+        support_z, support_length = bottom_z + light["recess"], backrest_height - 2 * light["recess"]
         for index, stud in enumerate(self.back_stud_positions(), start=1):
-            x = min(max(0, stud + (wall["stud_width"] - support_width) / 2), width - support_width)
-            self.add_box("Benches", f"Backrest support {index:02d}", (x, depth - support_depth, bottom_z), (support_width, support_depth, backrest_height), category="Backrest support", material="Structural softwood", color="bench", cut_length=backrest_height, section=support_section, notes=support_notes, count_in_cutlist=True)
+            x = min(max(0, stud + (wall["stud_width"] - support_width) / 2), width - support_width - light["turn_gap"])
+            self.add_box("Benches", f"Backrest support {index:02d}", (x, depth - support_depth, support_z), (support_width, support_depth, support_length), category="Backrest support", material="Structural softwood", color="bench", cut_length=support_length, section=support_section, notes=support_notes, count_in_cutlist=True)
 
         board_y = depth - support_depth - board_t
         board_section = f"{int(board_t)}x{int(board_w)}"
@@ -1467,6 +1469,49 @@ class ModelBuilder:
         for index in range(board_count):
             z = bottom_z + index * (board_w + gap)
             self.add_box("Benches", f"Backrest board {index + 1:02d}", (0, board_y, z), (width, board_t, board_w), category="Backrest board", material="Aspen", color="bench", cut_length=width, section=board_section, notes=board_notes, count_in_cutlist=True)
+
+    def build_backrest_light(self):
+        """LED strip looped round the backrest supports: facing down below them and up above them.
+
+        The strip only bends flat, like a belt. It turns upwards at the end away from the
+        heater, so both of its ends and the cable are on the heater side.
+        """
+        room, wall, bench = self.p["room"], self.p["wall"], self.p["benches"]
+        light, unit = bench["backrest_light"], self.p["heater"]["power_unit"]
+        width, thickness = light["strip_width"], light["strip_thickness"]
+        bar_width, bar = light["carrier_width"], light["carrier_thickness"]
+        count, batten = bench["backrest_board_count"], wall["internal_batten_depth"]
+        bottom = bench["upper_height"] + bench["backrest_clearance_above_upper"] + light["recess"]
+        top = bottom + count * bench["slat_width"] + (count - 1) * bench["slat_gap"] - 2 * light["recess"]
+        if bar + thickness >= light["recess"]:
+            raise ValueError("Backrest light is not hidden behind the edges of the backrest boards")
+        middle = room["interior_depth"] - batten / 2
+        start, end = 5, room["interior_width"] - light["turn_gap"]
+        strip_y, bar_y = middle - width / 2, middle - bar_width / 2
+
+        bar_length = min(light["carrier_length"], end - start)
+        for side, z in (("lower", bottom - bar), ("upper", top)):
+            self.add_box("Lighting", f"Backrest light {side} carrier", (end - bar_length, bar_y, z), (bar_length, bar_width, bar), category="Light carrier", material="Aluminium", color="hinge", cut_length=bar_length, section=f"{bar}x{bar_width}", notes="Flat bar screwed to the ends of the backrest supports; carries the strip between them", count_in_cutlist=True)
+        run = f"24 V LED strip {width} x {thickness} mm; one uncut loop"
+        low, high = bottom - bar - thickness, top + bar
+        for name, xyz, size in (
+            ("lower run", (start, strip_y, low), (end + thickness - start, width, thickness)),
+            ("turn", (end, strip_y, low + thickness), (thickness, width, high - low - thickness)),
+            ("upper run", (start, strip_y, high), (end + thickness - start, width, thickness)),
+        ):
+            self.add_box("Lighting", f"Backrest light {name}", xyz, size, category="LED strip", material="LED strip", color="light", notes=run)
+        length = 2 * (end - start) + high - low
+        if length > light["stock_length"]:
+            raise ValueError(f"Backrest light needs {length:.0f} mm of strip, more than one {light['stock_length']} mm roll")
+        self.quantities.append({"item": f"Backrest LED strip, 24 V, from a {light['stock_length'] / 1000:g} m roll", "quantity": round(length / 1000, 2), "unit": "m", "basis": f"Loop round the backrest supports; about {length / 1000 * light['power_per_metre']:.0f} W"})
+
+        outside, panel = -wall_build_up(self.p), self.p["heater"]["control_panel"]
+        size, knob = light["dimmer_size"], 30
+        notes = "Position provisional, electrician to confirm; wired after the transformer, on the 24 V side"
+        self.add_box("Lighting", "Light dimmer", (light["dimmer_centre_x"] - size / 2, outside - 10, panel["centre_height"] - size / 2), (size, 10, size), category="Light control", material="Control unit", color="sanitary", notes=notes)
+        self.add_cylinder("Lighting", "Light dimmer knob", (light["dimmer_centre_x"], outside - 10, panel["centre_height"]), (0, -1, 0), 15, knob, category="Light control", material="Control unit", color="seal", notes=notes)
+        length_x, height_z, depth_y = light["transformer"]
+        self.add_box("Lighting", "Light transformer", (unit["centre_x"] - length_x / 2, outside - depth_y, light["transformer_bottom_height"]), (length_x, depth_y, height_z), category="Light control", material="Control unit", color="seal", notes="230 V to 24 V, switched by the light output of the Fenix control; position provisional, electrician to confirm")
 
     def build_benches(self):
         room, bench = self.p["room"], self.p["benches"]
@@ -1484,6 +1529,7 @@ class ModelBuilder:
         self.add_box("Benches", "Upper bench front fascia", (0, upper_y - board_t, bench["upper_height"] - board_w), (room["interior_width"], board_t, board_w), category="Upper bench fascia board", material="Aspen", color="bench", cut_length=room["interior_width"], section=board_section, notes=board_notes, count_in_cutlist=True)
 
         self.build_backrest()
+        self.build_backrest_light()
         aspen_board_count = bench["upper_board_count"] + fascia_count + bench["lower_board_count"] + bench["backrest_board_count"]
         self.quantities.append(
             {
@@ -2302,6 +2348,7 @@ class ModelBuilder:
             ("Heater", "12 Heater, sensor and controls"),
             ("HeaterGuard", "13 Heater guard"),
             ("Door", "14 Sauna door"),
+            ("Lighting", "15 Backrest light and dimmer"),
             ("Person", "70 Person for scale"),
             ("BasementRoom", "80 Existing basement room"),
             ("RoomServices", "81 Room fixtures and water pipes"),

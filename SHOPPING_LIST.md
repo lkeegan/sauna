@@ -14,12 +14,12 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | [Planed timber 44 x 74 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746889) | 27 | 17.25 | 465.75 | search result | 26 + 1 spare; was once shown out of stock. Without it: 9 of 2 m and 45 of 2.5 m, plus spares |
 | [Bracing board 19 x 74 mm, 3 m (Bauhaus)](https://www.bauhaus.info/bretter-dielen/glattkantbrett/p/20746205) | 4 | 6.30 | 25.20 | search result | 3 braces; the fourth gives the hinge bars |
 | [Batten 24 x 48 mm, 2 m, rough-sawn (Bauhaus)](https://www.bauhaus.info/latten-rahmen/fita-latten-saeger24-x-48-mm-200-m/p/14416236) | 22 | 1.68 | 36.96 | search result | 20 wall battens + 2 spare |
-| [Batten 24 x 48 mm, 2.5 m, rough-sawn (Bauhaus)](https://www.bauhaus.info/latten-rahmen/fita-latten-saeger24-x-48-mm-250-m/p/14416243) | 9 | 2.10 | 18.90 | search result | 8 + 1 spare: ceiling battens, backrest supports, short pieces, glazing beads |
+| [Batten 24 x 48 mm, 2.5 m, rough-sawn (Bauhaus)](https://www.bauhaus.info/latten-rahmen/fita-latten-saeger24-x-48-mm-250-m/p/14416243) | 10 | 2.10 | 21.00 | search result | 9 + 1 spare: ceiling battens, backrest supports, short pieces, glazing beads |
 | [Batten 24 x 74 mm, 2 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz-latte/p/20746791) | 4 | 5.90 | 23.60 | search result | Wide battens in the corners |
 | [Timber 44 x 44 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746861) | 2 | 11.70 | 23.40 | search result | Rails around the door window, part of the bottom door rail, and the three uprights of the heater guard (pick pieces without knots for those) |
 | [Timber 34 x 54 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746852) | 2 | 8.85 | 17.70 | search result | Door stops, cut down to 30 x 45 mm |
 | [EPDM rubber cut to 44 x 74 x 10 mm (technischekunststoffe24)](https://technischekunststoffe24.de/elastomere/epdm-gummiplatten/) | 58 | 1.40 | 81.20 | **estimate** | 29 pads of two layers; earlier estimate EUR 50-70 |
-| **Subtotal** | | | **983.93** | | |
+| **Subtotal** | | | **986.03** | | |
 
 ## Boards inside and outside
 
@@ -53,9 +53,9 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
-| [Natural aspen bench board 28 x 90 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/espenholz-saunabanklatten-28x90-2100-mm) | 17 | 22.59 | 384.03 | shop page | Not the heat-treated version. No spare; 12 mm gaps |
+| [Natural aspen bench board 28 x 90 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/espenholz-saunabanklatten-28x90-2100-mm) | 18 | 22.59 | 406.62 | shop page | Not the heat-treated version. No spare; 12 mm gaps |
 | [Natural aspen batten 28 x 42 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/espenholz-saunabanklatten-28x42-2100-mm) | 3 | 13.25 | 39.75 | shop page | Rails of the heater guard |
-| **Subtotal** | | | **423.78** | | |
+| **Subtotal** | | | **446.37** | | |
 
 ## Heater
 
@@ -64,6 +64,16 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | [Harvia Spirit SP60FC, 6 kW, HSP604MFC (Amilano)](https://amilano.de/Saunaofen-Harvia-Spirit-SP60FC-WiFi-mit-Steuerung-Fenix-Wifi-Bedienteil-Core-60-kW) | 1 | 728.99 | 728.99 | shop page | Includes the Fenix control, so no separate FX110 |
 | [Harvia round stones 5-10 cm, 15 kg (Amilano)](https://amilano.de/saunasteine/saunaofensteine-harvia-gerundet-5-10-cm-15-kg) | 4 | 45.00 | 180.00 | shop page | 60 kg; not included with the heater |
 | **Subtotal** | | | **908.99** | | |
+
+## Backrest light
+
+| Item | Qty | Each | Total | Price from | Notes |
+|---|---:|---:|---:|---|---|
+| [Sauna LED strip 24 V, 3000 K, 5 m, advertised for 125 C (Lichtdekor)](https://www.lichtdekor.de/led-streifen/sauna-led-streifen/led-streifen-fuer-sauna-warmweiss-5m/) | 1 | 161.85 | 161.85 | shop page | Without transformer and remote dimmer. Ask for the data sheet and the rating of the cable; the electrician has to approve it |
+| [Transformer 24 V, 60 W, Mean Well LPV-60-24 (Longlife LED)](https://blog.longlife-led.de/sauna-led-beleuchtung/310/) | 1 | 17.95 | 17.95 | shop page | The strip needs about 45 W |
+| [Wall dimmer with knob, 24 V, keeps its setting (LED-Konzept)](https://www.led-konzept.de/LED-Wand-Dimmer-mir-Drehrad) | 1 | 39.90 | 39.90 | search result | Between transformer and strip, outside the sauna |
+| Aluminium flat bar 15 x 2 mm, 2 m (Bauhaus) | 2 | 6.00 | 12.00 | **estimate** | Carries the strip below and above the battens; no product chosen |
+| **Subtotal** | | | **231.70** | | |
 
 ## Screws and fixings
 
@@ -78,35 +88,41 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | [Stainless screws 3.5 x 30 mm A2, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/10805281) | 1 | 15.85 | 15.85 | search result | First and last boards, hidden behind trim |
 | [Angle bracket 70 x 70 x 55 mm (Bauhaus)](https://www.bauhaus.info/schwerlastwinkel/stabilit-schwerlast-winkelverbinder/p/10676654) | 20 | 0.95 | 19.00 | search result | Two at each of 10 joist ends |
 | [Staples 10 mm, 1080 pieces (Bauhaus)](https://www.bauhaus.info/tackerklammern/rapid-heftklammer-high-performance-5310/p/22893426) | 1 | 3.95 | 3.95 | search result | Type 53; check that they fit your stapler |
+| Stainless screws 5 x 100 mm, 25 pieces (Bauhaus) | 1 | 12.00 | 12.00 | **estimate** | Backrest battens into the studs, 14 needed; no product chosen |
+| [Stainless screws 4 x 40 mm A2, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/10805339) | 1 | 18.00 | 18.00 | **estimate** | Backrest boards from behind, about 70 |
 | Allowance: bench screws, hinge bolts, glazing tape | 1 | 50.00 | 50.00 | **estimate** | No products chosen yet |
-| **Subtotal** | | | **343.80** | | |
+| **Subtotal** | | | **373.80** | | |
 
 ## Orders by shop
 
 | Shop | EUR | For |
 |---|---:|---|
-| Bauhaus | 2271.58 | Framing, Boards inside and outside, Insulation, foil and membrane, Screws and fixings |
-| Amilano | 1376.26 | Insulation, foil and membrane, Benches, Heater |
+| Bauhaus | 2315.68 | Framing, Boards inside and outside, Insulation, foil and membrane, Backrest light, Screws and fixings |
+| Amilano | 1398.85 | Insulation, foil and membrane, Benches, Heater |
+| Lichtdekor | 161.85 | Backrest light |
 | technischekunststoffe24 | 81.20 | Framing |
 | Spiegel21 | 60.00 | Door |
 | Edinger | 56.34 | Door |
 | Not chosen yet | 50.00 | Screws and fixings |
+| LED-Konzept | 39.90 | Backrest light |
 | HAUS&DACH | 24.99 | Door |
+| Longlife LED | 17.95 | Backrest light |
 
 ## Total
 
 | Group | EUR |
 |---|---:|
-| Framing | 983.93 |
+| Framing | 986.03 |
 | Boards inside and outside | 759.80 |
 | Insulation, foil and membrane | 358.74 |
 | Door | 141.33 |
-| Benches | 423.78 |
+| Benches | 446.37 |
 | Heater | 908.99 |
-| Screws and fixings | 343.80 |
-| **Total** | **3920.37** |
+| Backrest light | 231.70 |
+| Screws and fixings | 373.80 |
+| **Total** | **4206.76** |
 
-EUR 236.20 of this is estimated.
+EUR 278.20 of this is estimated.
 
 ## Not included
 
@@ -115,7 +131,7 @@ EUR 236.20 of this is estimated.
 - Electrician, cable and the door switch, if the heater control needs one
 - New sink, moving the two ceiling lights, insulation for the cold pipe
 - Door handles and the latch strike: make them from hardwood offcuts
-- Tools, bucket, ladle, thermometer and sauna light
+- Tools, bucket, ladle and thermometer
 
 ## Check before buying
 
