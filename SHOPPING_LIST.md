@@ -9,16 +9,18 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
-| [Planed spruce 45 x 70 mm, 3 m (Holzhandel OWL)](https://www.holzhandel-owl.de/shop/konstruktionsholz-45-x-70-mm-nordische-fichte-tanne-sortierung-ab-388) | 46 | 10.35 | 476.10 | shop page | 44 from the cutting list + 2 spare; EUR 3.45/m; delivery not included. Not marked C24 |
+| [Planed timber 44 x 74 mm, 2 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746870) | 8 | 11.50 | 92.00 | search result | The three lengths together cover the cutting list with the least waste; pick straight pieces |
+| [Planed timber 44 x 74 mm, 2.5 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20829072) | 23 | 14.23 | 327.29 | search result | 22 + 1 spare; some listings say EUR 13.63 |
+| [Planed timber 44 x 74 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746889) | 19 | 17.25 | 327.75 | search result | 18 + 1 spare; was once shown out of stock. Without it: 11 of 2 m and 42 of 2.5 m, plus spares |
 | [Bracing board 19 x 74 mm, 3 m (Bauhaus)](https://www.bauhaus.info/bretter-dielen/glattkantbrett/p/20746205) | 4 | 6.30 | 25.20 | search result | 3 braces; the fourth gives the hinge bars |
 | [Batten 24 x 48 mm, 2 m, rough-sawn (Bauhaus)](https://www.bauhaus.info/latten-rahmen/fita-latten-saeger24-x-48-mm-200-m/p/14416236) | 21 | 1.68 | 35.28 | search result | 19 wall battens + 2 spare |
-| [Batten 24 x 48 mm, 2.5 m, rough-sawn (Bauhaus)](https://www.bauhaus.info/latten-rahmen/fita-latten-saeger24-x-48-mm-250-m/p/14416243) | 9 | 2.10 | 18.90 | search result | 8 + 1 spare: ceiling battens, backrest supports, short pieces, glazing beads |
+| [Batten 24 x 48 mm, 2.5 m, rough-sawn (Bauhaus)](https://www.bauhaus.info/latten-rahmen/fita-latten-saeger24-x-48-mm-250-m/p/14416243) | 8 | 2.10 | 16.80 | search result | 7 + 1 spare: ceiling battens, backrest supports, short pieces, glazing beads |
 | [Batten 24 x 74 mm, 2 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz-latte/p/20746791) | 4 | 5.90 | 23.60 | search result | Wide battens in the corners |
-| [Timber 44 x 44 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746861) | 1 | 11.70 | 11.70 | search result | Rails around the door window |
+| [Timber 44 x 44 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746861) | 2 | 11.70 | 23.40 | search result | Rails around the door window and part of the bottom door rail |
 | [Timber 34 x 54 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746852) | 2 | 8.85 | 17.70 | search result | Door stops, cut down to 30 x 45 mm |
 | [Timber 34 x 34 mm, 2.5 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20832575) | 2 | 6.50 | 13.00 | search result | Heater guard |
-| [EPDM rubber cut to 45 x 70 x 10 mm (technischekunststoffe24)](https://technischekunststoffe24.de/elastomere/epdm-gummiplatten/) | 56 | 1.40 | 78.40 | **estimate** | 28 pads of two layers; earlier estimate EUR 50-70 |
-| **Subtotal** | | | **699.88** | | |
+| [EPDM rubber cut to 44 x 74 x 10 mm (technischekunststoffe24)](https://technischekunststoffe24.de/elastomere/epdm-gummiplatten/) | 56 | 1.40 | 78.40 | **estimate** | 28 pads of two layers; earlier estimate EUR 50-70 |
+| **Subtotal** | | | **980.42** | | |
 
 ## Boards inside and outside
 
@@ -52,8 +54,8 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
-| [Aspen bench board 27 x 99 mm, A, 2.1 m (Holzhandel OWL)](https://www.holzhandel-owl.de/shop/espe-glattkantbretter-banklatten-27-x-99-mm-sortierung-a-658) | 15 | 18.45 | 276.75 | shop page | No spare. Saw one upper board down to 50 mm; 11 mm gaps |
-| **Subtotal** | | | **276.75** | | |
+| [Heat-treated aspen bench board 28 x 90 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/thermo-espe-saunabanklatten-28x90-laenge-1800-2100-2400) | 15 | 13.34 | 200.10 | **estimate** | Worked out from EUR 6.35/m on the shop page. No spare; 12 mm gaps |
+| **Subtotal** | | | **200.10** | | |
 
 ## Heater
 
@@ -70,23 +72,21 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | [Spax 6 x 120 mm, 100 pieces (Bauhaus)](https://bauhaus.info/holzschrauben-spanplattenschrauben/spax-tellerkopfschraube-hiforce-wirox/p/27589252) | 1 | 28.70 | 28.70 | search result | Studs to ceiling plates and corners |
 | [Spax 5 x 90 mm, 90 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/spax-universalschraube/p/10015514) | 3 | 15.95 | 47.85 | search result | Rails, noggings and bench frames; quantity estimated |
 | [Stainless 4.5 x 50 mm, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/20077048) | 1 | 34.15 | 34.15 | search result | Battens to studs |
-| [Stainless clips for 4 mm groove lip, PSKA2-8,5-4, 100 pieces (Früh)](https://shop.frueh-schnellbautechnik.de/article/Profilschraubkralle%20Nut-Feder%20PSKA2-8,5-4-100?artnr=4113-07-1) | 6 | 15.25 | 91.50 | **estimate** | Inside and inner door face, about 545. Price of the same type at holzforster-shop.de, screws included there; check both at Früh. Test one pack on a real board first |
-| [Clips for 4 mm groove lip, 250 pieces (Holzhandel OWL)](https://www.holzhandel-owl.de/shop/profilholzkrallen-packung-250-stuck-320) | 3 | 9.98 | 29.94 | shop page | Outside and outer door face, about 545; choose 4 mm. Not stainless |
-| [Screws 2.9 x 19 mm for the clips, 250 pieces (Holzhandel OWL)](https://www.holzhandel-owl.de/shop/0012-schrauben-29-x-19-mm-fur-profilholzkrallen-250-stuck-321) | 3 | 7.50 | 22.50 | shop page | For the outside clips |
-| [Stainless screws 3.5 x 35 mm A2, 200 pieces (Holzhandel OWL)](https://www.holzhandel-owl.de/shop/fischer-schrauben-power-fast-35-x-35-a2-vg-tx-200-stuck-350) | 1 | 12.95 | 12.95 | shop page | First and last boards, hidden behind trim |
+| [Stainless clips Staba V2A C 4, 100 pieces with screws (Bauhaus)](https://www.bauhaus.info/paneelzubehoer/staba-edelstahlkrallen-v2a-c-4/p/22182197) | 6 | 16.55 | 99.30 | search result | Inside and inner door face, about 545. For a 4 mm groove lip; test one pack on a real board first |
+| [Clips Staba C 4, 250 pieces (Bauhaus)](https://www.bauhaus.info/paneelzubehoer/staba-profilbrettkralle-c-4/p/14437703) | 3 | 7.50 | 22.50 | **estimate** | Outside and outer door face, about 545. Price unclear (one listing says EUR 2.50) and may be out of stock |
+| Screws about 3 x 20 mm for the clips, 250 pieces (Bauhaus) | 3 | 7.50 | 22.50 | **estimate** | For the outside clips; no product chosen |
+| [Stainless screws 3.5 x 30 mm A2, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/10805281) | 1 | 15.85 | 15.85 | search result | First and last boards, hidden behind trim |
 | [Angle bracket 70 x 70 x 55 mm (Bauhaus)](https://www.bauhaus.info/schwerlastwinkel/stabilit-schwerlast-winkelverbinder/p/10676654) | 20 | 0.95 | 19.00 | search result | Two at each of 10 joist ends |
 | [Staples 10 mm, 1080 pieces (Bauhaus)](https://www.bauhaus.info/tackerklammern/rapid-heftklammer-high-performance-5310/p/22893426) | 1 | 3.95 | 3.95 | search result | Type 53; check that they fit your stapler |
 | Allowance: bench screws, hinge bolts, glazing tape | 1 | 50.00 | 50.00 | **estimate** | No products chosen yet |
-| **Subtotal** | | | **340.54** | | |
+| **Subtotal** | | | **343.80** | | |
 
 ## Orders by shop
 
 | Shop | EUR | For |
 |---|---:|---|
-| Bauhaus | 1354.08 | Framing, Boards inside and outside, Insulation, foil and membrane, Screws and fixings |
-| Amilano | 952.48 | Insulation, foil and membrane, Heater |
-| Holzhandel OWL | 818.24 | Framing, Benches, Screws and fixings |
-| Früh | 91.50 | Screws and fixings |
+| Bauhaus | 2270.87 | Framing, Boards inside and outside, Insulation, foil and membrane, Screws and fixings |
+| Amilano | 1152.58 | Insulation, foil and membrane, Benches, Heater |
 | technischekunststoffe24 | 78.40 | Framing |
 | Spiegel21 | 60.00 | Door |
 | Edinger | 56.34 | Door |
@@ -97,20 +97,20 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Group | EUR |
 |---|---:|
-| Framing | 699.88 |
+| Framing | 980.42 |
 | Boards inside and outside | 759.80 |
 | Insulation, foil and membrane | 358.74 |
 | Door | 141.33 |
-| Benches | 276.75 |
+| Benches | 200.10 |
 | Heater | 908.99 |
-| Screws and fixings | 340.54 |
-| **Total** | **3486.03** |
+| Screws and fixings | 343.80 |
+| **Total** | **3693.18** |
 
-EUR 279.90 of this is estimated.
+EUR 433.50 of this is estimated.
 
 ## Not included
 
-- Delivery from Holzhandel OWL (one freight quote for timber, bench boards and screws, about 250 kg; collection in Bad Salzuflen is free), Bauhaus, HAUS&DACH and the rubber shop
+- Delivery from Bauhaus, Amilano (the bench boards go by freight; ask for one price together with the heater), HAUS&DACH and the rubber shop
 - Fixings for the ceiling plates: short dowels approved for the concrete still have to be chosen
 - Electrician, cable and the door switch, if the heater control needs one
 - New sink, moving the two ceiling lights, insulation for the cold pipe

@@ -4,12 +4,13 @@ Status: **concept only — not construction-ready**
 
 ## Assumptions used for the first model
 
-1. "70 cm wide studs" has been interpreted as **45 x 70 mm studs**, not 700 mm
-   timber and not 700 mm stud spacing.
+1. "70 cm wide studs" has been interpreted as studs about 70 mm
+   deep, not 700 mm timber or 700 mm spacing. They are now **44 x 74 mm**, the
+   nearest planed size at Bauhaus.
 2. The finished outside footprint is 2296 mm across the door wall by 1800 mm
-   deep. The 122 mm wall build-up on each side gives a derived clear interior of
-   2052 x 1556 mm. The back wall has no outside boards, so it really ends 14 mm
-   further from the masonry. The ceiling lining is below the pipes at 2022 mm
+   deep. The 126 mm wall build-up on each side gives a derived clear interior of
+   2044 x 1548 mm. The back wall has no outside boards, so it really ends 14 mm
+   further from the masonry. The ceiling lining is below the pipes at 2018 mm
    (see note 18).
 3. The basement clear height is taken as 2280 mm, estimated from photos. It must be measured at
    the lowest point over the complete cabin footprint.
@@ -18,7 +19,7 @@ Status: **concept only — not construction-ready**
    corners and the side walls stand between them. At each corner the end stud of
    the side wall is screwed to the corner stud along its height, so each corner has
    three studs. A 74 mm wide batten on the side wall overlaps its end stud by
-   21 mm and backs the ends of the lining boards. No existing masonry wall is used as part of the
+   20 mm and backs the ends of the lining boards. No existing masonry wall is used as part of the
    sauna envelope.
 5. Both benches are on the rear wall. The upper bench is 600 mm deep at 900 mm;
    the lower bench is 450 mm deep at 450 mm and sits in front of the upper tier.
@@ -29,21 +30,20 @@ Status: **concept only — not construction-ready**
    upper tier also has a rear-wall ledger. Each supporting block is a full-bay
    nogging fitted between and end-fixed to adjacent studs; blocks are included
    for every stud bay intersected by a ledger.
-   Visible bench timber is 27 x 99 mm aspen cut from 2100 mm stock: six upper
+   Visible bench timber is 28 x 90 mm heat-treated aspen cut from 2100 mm stock: six upper
    deck boards, one upper front fascia, four lower deck boards and four backrest
-   boards. All adjacent boards have 11 mm clear gaps; the
-   rearmost upper deck board is sawn down to 50 mm. The backrest starts 150 mm
+   boards. All adjacent boards have 12 mm clear gaps. The backrest starts 150 mm
    above the upper bench and is fixed to vertical supports aligned with the rear
    wall framing.
 6. The door sits 22 mm right of centre in the front wall, so that the hinge post
    clears the ceiling pipes, and opens outward. It is built like the
-   walls but thinner: 14 mm spruce, a 45 x 70 mm frame with 45 mm mineral wool,
-   aluminium foil and 14 mm spruce, 73 mm in total and about 30 kg. At the full
-   122 mm wall thickness its inner edge would hit the latch-side stud. Timber
+   walls but thinner: 14 mm spruce, a 44 x 74 mm frame with 44 mm mineral wool,
+   aluminium foil and 14 mm spruce, 72 mm in total and about 30 kg. At the full
+   126 mm wall thickness its inner edge would hit the latch-side stud. Timber
    stops at both sides and the top leave 640 mm clear, or about 610 mm when the
    door stands open at 90 degrees. There is no threshold: the door ends 20 mm
    above the floor like the walls, and the clear height is about 1870 mm. A
-   120 mm deep bottom rail carries the lower strap. The right-hand hinge side, as seen
+   118 mm deep bottom rail (a 74 and a 44 mm piece side by side) carries the lower strap. The right-hand hinge side, as seen
    from outside, is provisional and keeps the approach from the shower side open.
    A 300 x 480 mm window at 1140-1620 mm height suits standing
    adults and a 1.3 m tall child (eye height about 1.2 m). It uses one 340 x 520 x 8 mm tempered (ESG) pane with a 20 mm edge all round, held by
@@ -68,7 +68,7 @@ Status: **concept only — not construction-ready**
    measured from inside. The roller position is estimated from photos; shape the
    strike with the latch in hand. Bracing and glazing tape are not yet selected. The door must
    open by pushing, without a lock or latch that could trap someone.
-7. 70 x 45 mm plates are fixed flat to the concrete ceiling just inside the stud
+7. 74 x 44 mm plates are fixed flat to the concrete ceiling just inside the stud
    line. The studs run up past them to 10 mm below the concrete
    (`ceiling_plate.stud_gap_to_concrete`) and are screwed to the plate edges
    sideways, so their length need not be exact. The plates only hold the studs in
@@ -83,7 +83,7 @@ Status: **concept only — not construction-ready**
    route is described in note 16.
 9. The heater is a Harvia Spirit SP60FC (HSP604MFC), 6 kW, wall-mounted at the
    front left, 100 mm from the front wall and 150 mm above the floor. Harvia lists
-   it for 5-8 m3; the sauna has 6.5 m3, or 6.7 m3 with Harvia's allowance of
+   it for 5-8 m3; the sauna has 6.4 m3, or 6.6 m3 with Harvia's allowance of
    1.2 m3 per m2 of uninsulated surface for the door glass. Safety distances to
    timber are 60 mm at the sides and front, 900 mm above, 100-300 mm below. The
    timber guard stands outside them and must not be higher than the heater. The
@@ -102,13 +102,13 @@ Status: **concept only — not construction-ready**
     penetration locations.
 11. Studs are spaced evenly between fixed points (corners, door posts and the two
     heater studs) so that the battens on them are at most 550 mm apart. The widest clear bays
-    are 282 mm in the front wall, 350 mm in the back, 388 mm in the left and
-    497 mm in the right wall. Battens and bench supports follow the
+    are 281 mm in the front wall, 350 mm in the back, 386 mm in the left and
+    496 mm in the right wall. Battens and bench supports follow the
     same rule. The back wall studs and the ceiling joists line up with front wall
     studs, so that each joist is fixed to a stud at both ends with an angle
     bracket; the one over the door sits on a trimmer between the door posts. The
     outer two joists are screwed to the side wall studs instead. Noggings continue the row of upper bench
-    blocking round the cabin and across the corners at 757-802 mm, except
+    blocking round the cabin and across the corners at 754-798 mm, except
     behind the heater; it also backs the
     guard's top rail. Another nogging backs the heater power unit, and two short
     blocks tie the heater studs together. Noggings do not brace the frame
@@ -119,7 +119,7 @@ Status: **concept only — not construction-ready**
     the door posts. The
     ceiling needs none, because the plates are fixed to the concrete. The mineral wool
     is squeezed behind the boards, not cut. Cut the mineral wool to each bay width. The
-    exact 70 mm-thick product is not yet selected.
+    wool is 70 mm thick, so 4 mm of the 74 mm stud depth stays empty.
 12. Mineral wool is modelled as separate snug-fit pieces within each clear stud
     and ceiling-joist bay. Wall pieces are divided around the door header and
     modeled bench/heater blocking.
@@ -130,7 +130,7 @@ Status: **concept only — not construction-ready**
     without resin pockets or loose knots for the inside. Let them dry in the heated
     basement before fitting. They are held by screw-on clips for a 4 mm groove
     lip and 8.5 mm groove depth, one at every batten or stud: about 550 stainless
-    ones inside (Frueh PSKA2-8,5-4) and 550 ordinary ones outside. Check the fit on a
+    ones inside (Staba V2A C 4) and 550 ordinary ones (Staba C 4) outside. Check the fit on a
     real board first. Fit the boards groove down, from the top; the first and last
     boards need starter and end clips or screws behind trim. Wall boards run horizontally and
     ceiling boards run front-to-back. The back wall is out of sight and has a
@@ -171,9 +171,9 @@ Status: **concept only — not construction-ready**
     north wall.
 18. The photos suggest a 2280 mm ceiling and a lowest pipe point of 2150 mm. The
     sauna ceiling build-up stops about 20 mm below the pipes, which sets the
-    2022 mm interior height. Studs still run up beside the ceiling plates. In the
+    2018 mm interior height. Studs still run up beside the ceiling plates. In the
     front and back walls the plates and cladding are interrupted for a 255 mm wide
-    pipe opening, with a 45 x 70 mm trimmer below it. The right door king stud
+    pipe opening, with a 44 x 74 mm trimmer below it. The right door king stud
     stops under this trimmer; the hinge post beside it runs full height. Trimmers
     and brackets are not structurally designed.
 19. The vapour barrier stops at the sauna ceiling, but the insulation continues
@@ -199,7 +199,7 @@ Status: **concept only — not construction-ready**
     boards. Whether this is enough, and insulation of the cold pipe, remain to be
     decided.
 24. The walls have no bottom plates. Each stud and door post stands on a
-    45 x 70 x 20 mm pad of solid EPDM rubber (65-80 Shore A), and rails between the studs close the wall 20 mm above the
+    44 x 74 x 20 mm pad of solid EPDM rubber (65-80 Shore A), and rails between the studs close the wall 20 mm above the
     floor. This gap runs all round, also under the door and the back wall, and
     replaces separate air openings: about 1270 cm2 in total and 90 cm2 beside
     the heater, against 50 and 200 cm2 for the 80 mm inlet and 160 mm outlet that
@@ -231,9 +231,9 @@ Status: **concept only — not construction-ready**
 
 ## Construction and safety hold points
 
-- The interior height is 258 mm less than the room height, and 128 mm less
+- The interior height is 262 mm less than the room height, and 132 mm less
   than the lowest pipe point. Harvia lists a minimum room height of 2000 mm for
-  the heater, so only 22 mm is spare. Confirm both heights on site before
+  the heater, so only 18 mm is spare. Confirm both heights on site before
   buying the heater or cutting studs.
 - Check every heater distance, the bracket and the sensor position against the
   manual supplied with the heater before fixing the guard, heater studs or benches.

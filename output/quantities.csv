@@ -1,21 +1,21 @@
 item,quantity,unit,basis
 "Bracing board, planed spruce 19x74 mm",3,3000 mm pieces,One per braced wall; no spare
-Door mineral wool 45 mm,0.6,m2,Modeled door cavity; no waste
+Door mineral wool 44 mm,0.59,m2,Modeled door cavity; no waste
 "Door glass, tempered (ESG) 340x520x8 mm",1,pieces,Visible window 300 x 480 mm
 "Galvanised strap hinge set, 500 mm straps, 13 mm adjustable pins",1,set,Two straps and two pin plates; screws and bolts not included; load rating not published
 "Surface-mounted sauna roller latch, 130-150 N spring",1,pieces,Eliga 85005 or colour variant; strike made from hardwood; screws not included
 "Sauna door seal, push-in, 5 mm groove",4.4,m,Top and both sides; order 5 m
-Angle bracket or joist hanger for 45 x 70 mm joists,10,pieces,Both ends of the joists that are not screwed to a side wall; size not designed
+Angle bracket or joist hanger for 44 x 74 mm joists,10,pieces,Both ends of the joists that are not screwed to a side wall; size not designed
 "Spruce/fir profile boards 121 x 14 mm, 3000 mm",20,packs of 7,"121 boards from modeled cuts, plus 10% allowance, rounded up to full packs; 111 mm cover"
 "Profile boards, estimated cost",759.8,EUR,"Bauhaus prices, December 2026; delivery excluded"
-"Internal profile boards, installed length",156.51,lfm,"Modeled cuts, door boards included, before saw kerf"
+"Internal profile boards, installed length",155.78,lfm,"Modeled cuts, door boards included, before saw kerf"
 "External profile boards, installed length",132.42,lfm,"Modeled cuts, door boards included, before saw kerf"
 "Breathable membrane, 10 x 1 m roll",1,pieces,"Three overlapping strips on the back wall, about 7 m; the rest lines the pipe channel"
-Wall mineral wool 70 mm,12.64,m2,"Modeled cavity area excluding framing, door, header and blocking; no waste"
-Ceiling mineral wool 70 mm,2.96,m2,Modeled cavity area between joists; no waste
-"Ceiling mineral wool above joists, 150 mm",3.06,m2,Up to the concrete beside the pipe channel; no waste; thickness follows the estimated room height
-Aluminium vapour barrier,18.58,m2,Net area; overlaps and waste excluded
-Aspen boards 27x99x2100 mm,15,pieces,6 upper top + 1 upper fascia + 4 backrest + 4 lower top
-"Solid EPDM rubber stud pads, 45x70x20 mm",28,pieces,One under each stud and door post
-Clear internal volume,6.46,m3,Before benches and heater
-Space between ceiling build-up and concrete,150,mm,Above the sauna ceiling build-up; contains ceiling plates and water pipes
+Wall mineral wool 70 mm,12.65,m2,"Modeled cavity area excluding framing, door, header and blocking; no waste"
+Ceiling mineral wool 70 mm,2.94,m2,Modeled cavity area between joists; no waste
+"Ceiling mineral wool above joists, 150 mm",3.03,m2,Up to the concrete beside the pipe channel; no waste; thickness follows the estimated room height
+Aluminium vapour barrier,18.45,m2,Net area; overlaps and waste excluded
+Aspen boards 28x90x2100 mm,15,pieces,6 upper top + 1 upper fascia + 4 backrest + 4 lower top
+"Solid EPDM rubber stud pads, 44x74x20 mm",28,pieces,One under each stud and door post
+Clear internal volume,6.39,m3,Before benches and heater
+Space between ceiling build-up and concrete,154,mm,Above the sauna ceiling build-up; contains ceiling plates and water pipes

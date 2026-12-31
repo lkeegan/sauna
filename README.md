@@ -56,7 +56,7 @@ committed before a rebuild and reflected back into `parameters.json` or
 ## Current concept
 
 - Finished outside footprint: 2296 x 1800 mm
-- Derived clear internal cabin: 2052 x 1556 x 2022 mm
+- Derived clear internal cabin: 2044 x 1548 x 2018 mm
 - Reinforced-concrete ceiling height: 2280 mm, estimated from photos. The sauna's
   interior height is derived from it (`"interior_height": "auto"`) so that the
   sauna ceiling passes below the water pipes.
@@ -73,9 +73,9 @@ committed before a rebuild and reflected back into `parameters.json` or
 - No bottom plates: studs stand on solid rubber pads, and walls and door end 20 mm
   above the floor all round (`wall.floor_gap`), which also ventilates the cabin
 - Four stud walls on the existing tiled floor
-- 45 x 70 mm timber studs spaced evenly at up to 550 mm centres, with
+- 44 x 74 mm timber studs spaced evenly at up to 550 mm centres, with
   three studs at each corner and a diagonal board let into the back and side walls
-- 70 x 45 mm plates fixed to the concrete ceiling inside the stud line, with the
+- 74 x 44 mm plates fixed to the concrete ceiling inside the stud line, with the
   studs screwed to them sideways, and ceiling joists fixed to the studs with angle brackets
 - 70 mm mineral wool modelled as individual wall and ceiling bay fills, cut
   around framing and blocking
@@ -91,10 +91,10 @@ committed before a rebuild and reflected back into `parameters.json` or
 - `SHOPPING_LIST.md` lists products, prices and shops
 - Two tiered benches, the lower one notched around the heater, supported without floor legs on wall ledgers,
   with full-clear-bay blocking end-fixed between studs behind every ledger
-- Bench tops, upper fascia and backrest from fifteen 27 x 99 x 2100 mm aspen
-  boards, trimmed to fit and spaced 11 mm apart
-- Outward-opening door for the 700 x 1900 mm opening: 45 mm insulated timber
-  frame, spruce boards on both faces aligned with the walls, 73 mm thick, on two
+- Bench tops, upper fascia and backrest from fifteen 28 x 90 x 2100 mm
+  heat-treated aspen boards, trimmed to fit and spaced 12 mm apart
+- Outward-opening door for the 700 x 1900 mm opening: 44 mm insulated timber
+  frame, spruce boards on both faces aligned with the walls, 72 mm thick, on two
   galvanised strap hinges with adjustable pins, with an outside
   roller latch, a push-in seal in the door stops and a 300 x 480 mm safety-glass window. `door.open_angle` sets how far open it is drawn.
 - Harvia Spirit SP60FC, 6 kW, on the left wall near the door, with its safety

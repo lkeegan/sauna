@@ -1300,7 +1300,7 @@ class ModelBuilder:
         for index, x in enumerate(self.joist_positions(), start=1):
             self.add_box("CeilingFraming", f"Ceiling joist {index:02d}", (x, joist_y, joist_z), (joist["joist_width"], joist_length, joist["joist_depth"]), category="Ceiling joist", material="Structural softwood", color="framing", cut_length=joist_length, section=section, notes="Outer joists screwed to the side wall studs" if index in (1, len(self.joist_positions())) else "Angle bracket at each end, to a stud or joist trimmer", count_in_cutlist=True)
 
-        self.quantities.append({"item": "Angle bracket or joist hanger for 45 x 70 mm joists", "quantity": 2 * (len(self.joist_positions()) - 2), "unit": "pieces", "basis": "Both ends of the joists that are not screwed to a side wall; size not designed"})
+        self.quantities.append({"item": f"Angle bracket or joist hanger for {joist['joist_width']:g} x {joist['joist_depth']:g} mm joists", "quantity": 2 * (len(self.joist_positions()) - 2), "unit": "pieces", "basis": "Both ends of the joists that are not screwed to a side wall; size not designed"})
         foil_wall_area = 2 * (width + depth + 4 * (inside + batten)) * (height + inside + batten - wall["floor_gap"]) - self.p["door"]["width"] * (self.p["door"]["height"] - wall["floor_gap"]) + self.door_foil_area
         ceiling_area = (width + 2 * (inside + batten)) * (depth + 2 * (inside + batten))
         cuts = self.internal_cladding_cut_lengths + self.external_cladding_cut_lengths
