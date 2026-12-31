@@ -21,17 +21,16 @@ Status: **concept only — not construction-ready**
    three studs. A 74 mm wide batten on the side wall overlaps its end stud by
    20 mm and backs the ends of the lining boards. No existing masonry wall is used as part of the
    sauna envelope.
-5. Both benches are on the rear wall. The upper bench is 600 mm deep at 900 mm;
-   the lower bench is 450 mm deep at 450 mm and sits in front of the upper tier.
-   Next to the heater, the front board of the lower bench stops 450 mm from the
-   wall; the three behind it run full width. A middle rail carries this notch,
-   and the bench front cantilevers about 100 mm from it at that end.
+5. Both benches are on the rear wall. The upper bench is 702 mm deep at 900 mm.
+   The lower bench is 498 mm deep at 450 mm; its rear 102 mm reach under the upper
+   tier, so 396 mm are free to use. All boards run full width and start 20 mm
+   behind the heater guard, which leaves 450 mm of floor in front of the benches.
    Neither tier has floor legs. Both rest on ledgers fixed to the side walls; the
    upper tier also has a rear-wall ledger. Each supporting block is a full-bay
    nogging fitted between and end-fixed to adjacent studs; blocks are included
    for every stud bay intersected by a ledger.
    Visible bench timber is 28 x 90 mm natural aspen, not heat-treated, cut from
-   2100 mm stock: six upper deck boards, one upper front fascia, four lower deck
+   2100 mm stock: seven upper deck boards, one upper front fascia, five lower deck
    boards and four backrest boards. All adjacent boards have 12 mm clear gaps. The backrest starts 150 mm
    above the upper bench and is fixed to vertical supports aligned with the rear
    wall framing.
@@ -81,14 +80,16 @@ Status: **concept only — not construction-ready**
 8. Two 100 mm overall-diameter insulated water pipes run above the sauna
    ceiling, front-to-back. They are clash markers, not surveyed services; their
    route is described in note 16.
-9. The heater is a Harvia Spirit SP60FC (HSP604MFC), 6 kW, wall-mounted at the
-   front left, 100 mm from the front wall and 150 mm above the floor. Harvia lists
+9. The heater is a Harvia Spirit SP60FC (HSP604MFC), 6 kW, mounted on the
+   front wall left of the door, 96.5 mm from the left wall and 150 mm above the floor. Harvia lists
    it for 5-8 m3; the sauna has 6.4 m3, or 6.6 m3 with Harvia's allowance of
    1.2 m3 per m2 of uninsulated surface for the door glass. Safety distances to
    timber are 60 mm at the sides and front, 900 mm above, 100-300 mm below. The
    timber guard stands outside them and must not be higher than the heater. The
-   bracket screws need two uprights 116 mm apart: two extra floor-to-ceiling
-   studs in the left wall, each with a batten in front. Bracket and guard details come from a North American
+   bracket screws need two uprights 116 mm apart: one extra floor-to-ceiling
+   stud in the front wall and the regular one beside it, each with a batten in front.
+   The heater offset is chosen so that this regular stud stays in line with its joist.
+   The guard ends about 120 mm from the door opening. Bracket and guard details come from a North American
    Spirit manual, so check them against the manual supplied. The Fenix panel,
    power unit and temperature sensor are included; the sensor goes on the heater
    centre line 100 mm below the ceiling. Panel and power unit are drawn outside,
@@ -103,15 +104,15 @@ Status: **concept only — not construction-ready**
 11. Studs are spaced evenly between fixed points (corners, door posts and the two
     heater studs) so that the battens on them are at most 400 mm apart, close to the usual 16 in
     spacing. The widest clear bays
-    are 281 mm in the front wall, 350 mm in the back, 386 mm in the left and
-    370 mm in the right wall. Bench supports follow the
+    are 281 mm in the front wall, 350 mm in the back and
+    370 mm in the side walls. Bench supports follow the
     same rule. The back wall studs and the ceiling joists line up with front wall
     studs, so that each joist is fixed to a stud at both ends with an angle
     bracket; the one over the door sits on a trimmer between the door posts. The
     outer two joists are screwed to the side wall studs instead. Noggings continue the row of upper bench
     blocking round the cabin and across the corners at 754-798 mm, except
     behind the heater; it also backs the
-    guard's top rail. Another nogging backs the heater power unit, and two short
+    guard's top rail. The heater power unit hangs outside on the two heater studs, and two short
     blocks tie the heater studs together. Noggings do not brace the frame
     diagonally: one 19 x 74 mm board on each of the back, left and right walls
     does, let 19 mm into the outer faces of the studs, rails and noggings it
@@ -188,8 +189,9 @@ Status: **concept only — not construction-ready**
 20. Both ceiling lights are within the sauna footprint and have to be moved. Their
     positions, and the partly hidden radiator below the window, are estimated from photos. Heating
     pipes near the ceiling on the south, west and north walls are not modelled.
-21. The lower bench is notched around the heater, its safety distances and the
-    guard; the notch follows the heater parameters. A 1800 mm figure on the upper
+21. The lower bench lies behind the heater, its safety distances and the guard. If
+    it is made deeper, its front boards are shortened beside the heater
+    automatically. A 1800 mm figure on the upper
     bench is for scale only.
 22. The side cladding runs past the sauna to the masonry and closes the 200 mm gap
     behind it. The left boards are slotted for the two wall pipes. The gap is not
@@ -202,11 +204,11 @@ Status: **concept only — not construction-ready**
 24. The walls have no bottom plates. Each stud and door post stands on a
     44 x 74 x 20 mm pad of solid EPDM rubber (65-80 Shore A), and rails between the studs close the wall 20 mm above the
     floor. This gap runs all round, also under the door and the back wall, and
-    replaces separate air openings: about 1270 cm2 in total and 90 cm2 beside
+    replaces separate air openings: about 1180 cm2 in total and 90 cm2 beside
     the heater, against 50 and 200 cm2 for the 80 mm inlet and 160 mm outlet that
     would follow Harvia's manual. Harvia does not mention floor gaps, so confirm
     this with the dealer. If openings are needed, there is room for an 80 mm one
-    in the left wall (centre 430 mm from the inside of the front wall, 95 mm above
+    in the front wall (centre 430 mm from the inside of the left wall, 115 mm above
     the floor) and a 160 mm one in the right wall (1372 mm and 140 mm). Humid air
     can also reach the cold pipe behind the sauna, so insulate that pipe.
 

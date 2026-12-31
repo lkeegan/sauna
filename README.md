@@ -89,15 +89,15 @@ committed before a rebuild and reflected back into `parameters.json` or
 - The quantities list 20 packs of seven 3 m boards, including a 10%
   allowance, for about EUR 760
 - `SHOPPING_LIST.md` lists products, prices and shops
-- Two tiered benches, the lower one notched around the heater, supported without floor legs on wall ledgers,
+- Two tiered benches, supported without floor legs on wall ledgers,
   with full-clear-bay blocking end-fixed between studs behind every ledger
-- Bench tops, upper fascia and backrest from fifteen 28 x 90 x 2100 mm
+- Bench tops, upper fascia and backrest from seventeen 28 x 90 x 2100 mm
   natural aspen boards, trimmed to fit and spaced 12 mm apart
 - Outward-opening door for the 700 x 1900 mm opening: 44 mm insulated timber
   frame, spruce boards on both faces aligned with the walls, 72 mm thick, on two
   galvanised strap hinges with adjustable pins, with an outside
   roller latch, a push-in seal in the door stops and a 300 x 480 mm safety-glass window. `door.open_angle` sets how far open it is drawn.
-- Harvia Spirit SP60FC, 6 kW, on the left wall near the door, with its safety
+- Harvia Spirit SP60FC, 6 kW, on the front wall left of the door, with its safety
   distances, timber guard, sensor, Fenix panel and power unit
 
 See [DESIGN_NOTES.md](DESIGN_NOTES.md) before treating any part of the concept as

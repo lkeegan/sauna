@@ -10,8 +10,8 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
 | [Planed timber 44 x 74 mm, 2 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746870) | 8 | 11.50 | 92.00 | search result | The three lengths together cover the cutting list with the least waste; pick straight pieces |
-| [Planed timber 44 x 74 mm, 2.5 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20829072) | 22 | 14.23 | 313.06 | search result | 21 + 1 spare; some listings say EUR 13.63 |
-| [Planed timber 44 x 74 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746889) | 20 | 17.25 | 345.00 | search result | 19 + 1 spare; was once shown out of stock. Without it: 11 of 2 m and 43 of 2.5 m, plus spares |
+| [Planed timber 44 x 74 mm, 2.5 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20829072) | 20 | 14.23 | 284.60 | search result | 19 + 1 spare; some listings say EUR 13.63 |
+| [Planed timber 44 x 74 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746889) | 22 | 17.25 | 379.50 | search result | 21 + 1 spare; was once shown out of stock. Without it: 9 of 2 m and 44 of 2.5 m, plus spares |
 | [Bracing board 19 x 74 mm, 3 m (Bauhaus)](https://www.bauhaus.info/bretter-dielen/glattkantbrett/p/20746205) | 4 | 6.30 | 25.20 | search result | 3 braces; the fourth gives the hinge bars |
 | [Batten 24 x 48 mm, 2 m, rough-sawn (Bauhaus)](https://www.bauhaus.info/latten-rahmen/fita-latten-saeger24-x-48-mm-200-m/p/14416236) | 22 | 1.68 | 36.96 | search result | 20 wall battens + 2 spare |
 | [Batten 24 x 48 mm, 2.5 m, rough-sawn (Bauhaus)](https://www.bauhaus.info/latten-rahmen/fita-latten-saeger24-x-48-mm-250-m/p/14416243) | 8 | 2.10 | 16.80 | search result | 7 + 1 spare: ceiling battens, backrest supports, short pieces, glazing beads |
@@ -20,7 +20,7 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | [Timber 34 x 54 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746852) | 2 | 8.85 | 17.70 | search result | Door stops, cut down to 30 x 45 mm |
 | [Timber 34 x 34 mm, 2.5 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20832575) | 2 | 6.50 | 13.00 | search result | Heater guard |
 | [EPDM rubber cut to 44 x 74 x 10 mm (technischekunststoffe24)](https://technischekunststoffe24.de/elastomere/epdm-gummiplatten/) | 58 | 1.40 | 81.20 | **estimate** | 29 pads of two layers; earlier estimate EUR 50-70 |
-| **Subtotal** | | | **987.92** | | |
+| **Subtotal** | | | **993.96** | | |
 
 ## Boards inside and outside
 
@@ -54,8 +54,8 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
-| [Natural aspen bench board 28 x 90 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/espenholz-saunabanklatten-28x90-2100-mm) | 15 | 22.59 | 338.85 | shop page | Not the heat-treated version. No spare; 12 mm gaps |
-| **Subtotal** | | | **338.85** | | |
+| [Natural aspen bench board 28 x 90 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/espenholz-saunabanklatten-28x90-2100-mm) | 17 | 22.59 | 384.03 | shop page | Not the heat-treated version. No spare; 12 mm gaps |
+| **Subtotal** | | | **384.03** | | |
 
 ## Heater
 
@@ -85,8 +85,8 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Shop | EUR | For |
 |---|---:|---|
-| Bauhaus | 2275.57 | Framing, Boards inside and outside, Insulation, foil and membrane, Screws and fixings |
-| Amilano | 1291.33 | Insulation, foil and membrane, Benches, Heater |
+| Bauhaus | 2281.61 | Framing, Boards inside and outside, Insulation, foil and membrane, Screws and fixings |
+| Amilano | 1336.51 | Insulation, foil and membrane, Benches, Heater |
 | technischekunststoffe24 | 81.20 | Framing |
 | Spiegel21 | 60.00 | Door |
 | Edinger | 56.34 | Door |
@@ -97,14 +97,14 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Group | EUR |
 |---|---:|
-| Framing | 987.92 |
+| Framing | 993.96 |
 | Boards inside and outside | 759.80 |
 | Insulation, foil and membrane | 358.74 |
 | Door | 141.33 |
-| Benches | 338.85 |
+| Benches | 384.03 |
 | Heater | 908.99 |
 | Screws and fixings | 343.80 |
-| **Total** | **3839.43** |
+| **Total** | **3890.65** |
 
 EUR 236.20 of this is estimated.
 
