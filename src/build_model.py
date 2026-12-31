@@ -684,6 +684,18 @@ class ModelBuilder:
         centre, reach = heater["offset_from_corner"] + heater["width"] / 2, heater["bracket"]["upright_spacing"] / 2
         return [centre - reach - sw / 2, centre + reach - sw / 2]
 
+    def guard_wall_upright(self) -> float:
+        """Centre line, along the heater wall, of the guard upright that is fixed to that wall."""
+        heater = self.p["heater"]
+        return heater["offset_from_corner"] + heater["width"] + heater["side_clearance"] + heater["guard"]["upright"] / 2
+
+    def guard_nogging_bay(self) -> tuple[float, float] | None:
+        """Front wall bay behind the guard's wall upright, or None if a stud already backs it."""
+        x, sw = self.guard_wall_upright(), self.p["wall"]["stud_width"]
+        if any(stud < x < stud + sw for stud in self.front_stud_positions()):
+            return None
+        return next(bay for bay in self.clear_bays(self.p["room"]["interior_width"], sw, self.front_stud_positions()) if bay[0] <= x <= bay[1])
+
     def noggings(self) -> dict[str, list[tuple[str, float, float, float, float, str]]]:
         """Blocks between studs, besides the bench blocking, as (label, start, end, z start, z end, notes)."""
         room, wall, door, bench, heater = self.p["room"], self.p["wall"], self.p["door"], self.p["benches"], self.p["heater"]
@@ -702,6 +714,9 @@ class ModelBuilder:
         blocks = {"Front": []}
         if heater["wall"] == "front":
             blocks["Front"].extend(heater_blocks(mounts[0] + sw, mounts[1]))
+            guard_bay, guard_z = self.guard_nogging_bay(), heater["guard"]["lower_nogging_height"]
+            if guard_bay:
+                blocks["Front"].append(("heater guard nogging", *guard_bay, guard_z - sw / 2, guard_z + sw / 2, "Backs the lower end of the wall upright of the heater guard"))
             front_bays = [bay for bay in front_bays if not math.isclose(bay[0], mounts[0] + sw)]
         blocks["Front"].extend((f"nogging {index:02d}", *bay, row_z, row_z + sw, row_notes) for index, bay in enumerate(front_bays, start=1))
         reach = self.corner_reach()[1] - sw
@@ -814,6 +829,12 @@ class ModelBuilder:
                 corner = (left_x if self.p["heater"]["wall"] == "left" else right_x, position + on_stud, batten_z)
                 size = (batten_depth, batten_width, full_batten_height)
             self.add_box("Battens", f"Heater mounting batten {index:02d}", corner, size, category="Internal batten", material="Softwood", color="batten", cut_length=full_batten_height, section=section, notes="At the hole spacing of the heater bracket; fix through to the stud behind and seal the vapour barrier", count_in_cutlist=True)
+
+        if front_mounts and self.guard_nogging_bay():
+            # Fills the space between the boards and the two noggings that carry the guard.
+            guard = self.p["heater"]["guard"]
+            low = guard["lower_nogging_height"] - wall["stud_width"] / 2
+            self.add_box("Battens", "Heater guard batten", (self.guard_wall_upright() - batten_width / 2, front_y, low), (batten_width, batten_depth, guard["height"] - low), category="Internal batten", material="Softwood", color="batten", cut_length=guard["height"] - low, section=section, notes="Screwed to the two noggings behind the heater guard", count_in_cutlist=True)
 
         ceiling_z = height + inside
         ceiling_span = depth - 2 * end_clearance
@@ -1365,8 +1386,8 @@ class ModelBuilder:
         room, bench, heater = self.p["room"], self.p["benches"], self.p["heater"]
         pitch = bench["slat_width"] + bench["slat_gap"]
         bench_y = self.lower_bench_front()
-        along_wall = heater["offset_from_corner"] + heater["width"] + heater["side_clearance"] + heater["guard"]["section"]
-        off_wall = heater["depth"] + heater["front_clearance"] + heater["guard"]["section"]
+        along_wall = heater["offset_from_corner"] + heater["width"] + heater["side_clearance"] + heater["guard"]["upright"] + heater["guard"]["rail_thickness"]
+        off_wall = heater["depth"] + heater["front_clearance"] + heater["guard"]["upright"] + heater["guard"]["rail_thickness"]
         zone_end, zone_length = (off_wall, along_wall) if heater["wall"] == "front" else (along_wall, off_wall)
         short_boards = math.ceil(max(0, zone_end - bench_y) / pitch)
         if short_boards == 0:
@@ -1510,28 +1531,36 @@ class ModelBuilder:
         self.add_box("Heater", "Heater power unit", (unit["centre_x"] - unit["width"] / 2, outside - unit["depth"], unit["bottom_height"]), (unit["width"], unit["depth"], unit["height"]), category="Heater control", material="Control unit", color="seal", notes="Position provisional, electrician to confirm; cable glands must point down")
         self.add_box("Heater", "Heater control panel", (panel["centre_x"] - panel["width"] / 2, outside - panel["depth"], panel["centre_height"] - panel["height"] / 2), (panel["width"], panel["depth"], panel["height"]), category="Heater control", material="Control unit", color="seal", notes="Fenix panel, included with the heater")
 
-        # The guard is timber, so it stands completely outside the safety distances.
+        # The guard is timber, so it hangs completely outside the safety distances. It is
+        # carried by the two walls of the corner and does not touch the floor.
         guard = heater["guard"]
-        post, guard_height = guard["section"], guard["height"]
-        if guard_height > z + height:
+        post, thickness, rail_width = guard["upright"], guard["rail_thickness"], guard["rail_width"]
+        bottom, top, count = guard["bottom_height"], guard["height"], guard["rail_count"]
+        if top > z + height:
             raise ValueError("Heater guard must not be higher than the heater")
-        guard_start, guard_end = offset - side - post, offset + width + side + post
-        if guard_start < 0:
-            raise ValueError("No room for the heater guard between the heater and the corner")
+        if offset < side:
+            raise ValueError("Heater is too close to the corner for its side clearance")
+        outer = offset + width + side + post  # outer faces of the uprights, which carry the rails
+        guard_end = outer + thickness
         if on_front and guard_end > self.p["door"]["x"]:
             raise ValueError("Heater guard reaches into the door opening")
-        far_side = "door" if on_front else "bench"
-        section, notes = f"{post}x{post}", "Outside the heater safety distances; not higher than the heater"
+        pitch = (top - bottom - rail_width) / (count - 1)
+        far_side, zone_front = "door" if on_front else "bench", depth + front
 
-        def add_guard(name, xyz, size, length):
-            self.add_box("HeaterGuard", f"Heater guard {name}", xyz, size, category="Heater guard", material="Sauna timber", color="guard", cut_length=length, section=section, notes=notes, count_in_cutlist=True)
+        def add_guard(name, corner_and_size, length, section, material, notes):
+            self.add_box("HeaterGuard", f"Heater guard {name}", *corner_and_size, category="Heater guard", material=material, color="guard", cut_length=length, section=section, notes=notes, count_in_cutlist=True)
 
-        for index, along in enumerate((guard_start, guard_end - post), start=1):
-            add_guard(f"post {index}", *place(along, depth + front, 0, post, post, guard_height), guard_height)
-        for level, rail_z in (("lower", guard["lower_rail_height"] - post), ("top", guard_height - post)):
-            front_length = guard_end - guard_start - 2 * post
-            add_guard(f"{level} rail", *place(guard_start + post, depth + front, rail_z, front_length, post, post), front_length)
-            add_guard(f"{level} {far_side}-side rail", *place(guard_end - post, 0, rail_z, post, depth + front, post), depth + front)
+        for name, along, off, notes in (
+            ("corner wall upright", 0, zone_front, "Screwed through the lining into the wall behind"),
+            ("outer upright", outer - post, zone_front, "Hangs from the rails; does not touch the floor"),
+            (f"{far_side}-side wall upright", outer - post, 0, "Screwed through lining and batten into two noggings"),
+        ):
+            add_guard(name, place(along, off, bottom, post, post, top - bottom), top - bottom, f"{post}x{post}", "Planed spruce", notes + "; choose a piece without knots or resin")
+        for index in range(count):
+            rail_z = bottom + index * pitch
+            rail = (f"{thickness}x{rail_width}", "Aspen", f"{pitch - rail_width:.0f} mm gaps; screwed flat onto the outside of the uprights")
+            add_guard(f"front rail {index + 1}", place(0, zone_front + post, rail_z, guard_end, thickness, rail_width), guard_end, *rail)
+            add_guard(f"{far_side}-side rail {index + 1}", place(outer, 0, rail_z, thickness, zone_front + post, rail_width), zone_front + post, *rail)
 
         clear_above = room["interior_height"] - z - height
         floor_low, floor_high = heater["floor_clearance_range"]

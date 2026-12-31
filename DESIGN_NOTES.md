@@ -22,9 +22,9 @@ Status: **concept only — not construction-ready**
    20 mm and backs the ends of the lining boards. No existing masonry wall is used as part of the
    sauna envelope.
 5. Both benches are on the rear wall. The upper bench is 702 mm deep at 900 mm.
-   The lower bench is 498 mm deep at 450 mm; its rear 102 mm reach under the upper
-   tier, so 396 mm are free to use. All boards run full width and start 20 mm
-   behind the heater guard, which leaves 450 mm of floor in front of the benches.
+   The lower bench is 498 mm deep at 450 mm; its rear 130 mm reach under the upper
+   tier, so 368 mm are free to use. All boards run full width and start 11 mm
+   behind the heater guard, which leaves 478 mm of floor in front of the benches.
    Neither tier has floor legs. Both rest on ledgers fixed to the side walls; the
    upper tier also has a rear-wall ledger. Each supporting block is a full-bay
    nogging fitted between and end-fixed to adjacent studs; blocks are included
@@ -34,8 +34,10 @@ Status: **concept only — not construction-ready**
    boards and four backrest boards. All adjacent boards have 12 mm clear gaps. The backrest starts 150 mm
    above the upper bench and is fixed to vertical supports aligned with the rear
    wall framing.
-6. The door sits 22 mm right of centre in the front wall, so that the hinge post
-   clears the ceiling pipes, and opens outward. It is built like the
+6. The door sits 281 mm right of centre in the front wall, about 340 mm from the
+   heater guard. The hinge post clears the ceiling pipes by about 260 mm. The door
+   opens outward; folded right back it would reach about 280 mm past the corner of
+   the sauna. It is built like the
    walls but thinner: 14 mm spruce, a 44 x 74 mm frame with 44 mm mineral wool,
    aluminium foil and 14 mm spruce, 72 mm in total and about 30 kg. At the full
    126 mm wall thickness its inner edge would hit the latch-side stud. Timber
@@ -89,7 +91,13 @@ Status: **concept only — not construction-ready**
    bracket screws need two uprights 116 mm apart: one extra floor-to-ceiling
    stud in the front wall and the regular one beside it, each with a batten in front.
    The heater offset is chosen so that this regular stud stays in line with its joist.
-   The guard ends about 120 mm from the door opening. Bracket and guard details come from a North American
+   The guard hangs on the
+   left and front walls, clear of the floor: three planed 44 x 44 mm spruce uprights
+   with five 28 x 42 mm aspen rails on each side screwed flat onto their outer faces,
+   from 180 to 800 mm height with about 100 mm gaps. One upright is screwed to the left wall stud behind it, about
+   12 mm from the edge of the upright, so pre-drill; one is screwed through a batten
+   to two noggings in the front wall; the outer one hangs from the rails. It ends
+   about 340 mm from the door opening and is not a seat; its joints are not designed. Bracket and guard details come from a North American
    Spirit manual, so check them against the manual supplied. The Fenix panel,
    power unit and temperature sensor are included; the sensor goes on the heater
    centre line 100 mm below the ceiling. Panel and power unit are drawn outside,
@@ -104,15 +112,15 @@ Status: **concept only — not construction-ready**
 11. Studs are spaced evenly between fixed points (corners, door posts and the two
     heater studs) so that the battens on them are at most 400 mm apart, close to the usual 16 in
     spacing. The widest clear bays
-    are 281 mm in the front wall, 350 mm in the back and
+    are 259 mm in the front wall, 350 mm in the back and
     370 mm in the side walls. Bench supports follow the
     same rule. The back wall studs and the ceiling joists line up with front wall
     studs, so that each joist is fixed to a stud at both ends with an angle
     bracket; the one over the door sits on a trimmer between the door posts. The
     outer two joists are screwed to the side wall studs instead. Noggings continue the row of upper bench
     blocking round the cabin and across the corners at 754-798 mm, except
-    behind the heater; it also backs the
-    guard's top rail. The heater power unit hangs outside on the two heater studs, and two short
+    behind the heater. It also backs the heater guard, together with one more
+    nogging at 300 mm height. The heater power unit hangs outside on the two heater studs, and two short
     blocks tie the heater studs together. Noggings do not brace the frame
     diagonally: one 19 x 74 mm board on each of the back, left and right walls
     does, let 19 mm into the outer faces of the studs, rails and noggings it
@@ -175,8 +183,8 @@ Status: **concept only — not construction-ready**
     sauna ceiling build-up stops about 20 mm below the pipes, which sets the
     2018 mm interior height. Studs still run up beside the ceiling plates. In the
     front and back walls the plates and cladding are interrupted for a 255 mm wide
-    pipe opening, with a 44 x 74 mm trimmer below it. The right door king stud
-    stops under this trimmer; the hinge post beside it runs full height. Trimmers
+    pipe opening, with a 44 x 74 mm trimmer below it. All door posts
+    run full height. Trimmers
     and brackets are not structurally designed.
 19. The vapour barrier stops at the sauna ceiling, but the insulation continues
     above it: the wall insulation up to the stud tops, and a 150 mm layer
