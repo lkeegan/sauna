@@ -56,7 +56,7 @@ committed before a rebuild and reflected back into `parameters.json` or
 ## Current concept
 
 - Finished outside footprint: 2296 x 1800 mm
-- Derived clear internal cabin: 2040 x 1544 x 2020 mm
+- Derived clear internal cabin: 2052 x 1556 x 2022 mm
 - Reinforced-concrete ceiling height: 2280 mm, estimated from photos. The sauna's
   interior height is derived from it (`"interior_height": "auto"`) so that the
   sauna ceiling passes below the water pipes.
@@ -72,30 +72,29 @@ committed before a rebuild and reflected back into `parameters.json` or
 - Side cladding extended to the masonry, closing the 200 mm gap behind the sauna
 - No bottom plates: studs stand on solid rubber pads, and walls and door end 20 mm
   above the floor all round (`wall.floor_gap`), which also ventilates the cabin
-- Four freestanding walls on the existing tiled floor
-- 45 x 70 mm timber studs spaced evenly at up to about 600 mm centres, with
-  three studs at each corner and a diagonal board let into the back and side
-  walls and the ceiling
-- Uninterrupted 70 x 45 mm top plates on all four walls, below the pipes, with
-  the ceiling joists resting on them; the sauna stands free, 20 mm below the
-  concrete, and is not fixed to it
+- Four stud walls on the existing tiled floor
+- 45 x 70 mm timber studs spaced evenly at up to 550 mm centres, with
+  three studs at each corner and a diagonal board let into the back and side walls
+- 70 x 45 mm plates fixed to the concrete ceiling inside the stud line, with the
+  studs screwed to them sideways, and ceiling joists fixed to the studs with angle brackets
 - 70 mm mineral wool modelled as individual wall and ceiling bay fills, cut
   around framing and blocking
 - Aluminium vapour barrier
-- Discrete 20 x 45 mm internal service/ventilation battens at nominal 600 mm
-  spacing, with open ends for cavity drainage and drying
-- Individual Siberian-larch AB Softline tongue-and-groove boards internally and
-  externally: 19 x 90 x 4000 mm, with 80 mm cover width. Wall boards run
-  horizontally; ceiling boards run front-to-back.
-- The modeled cutting estimate is 59 four-metre boards for the interior and 61
-  for the exterior if ordered separately, or 116 when all cuts are optimized
-  together. The schedule recommends 128 boards including a 10% allowance.
+- Discrete 24 x 48 mm internal service/ventilation battens at up to 550 mm
+  centres, each wall batten in front of a stud, with open ends for cavity drainage and drying
+- Individual spruce/fir tongue-and-groove boards inside and on the outside of the
+  front and side walls: 14 x 121 mm with 111 mm cover width. Wall boards
+  run horizontally; ceiling boards run front-to-back. The back wall has a
+  breathable membrane outside instead.
+- The quantities list 20 packs of seven 3 m boards, including a 10%
+  allowance, for about EUR 760
+- `SHOPPING_LIST.md` lists products, prices and shops
 - Two tiered benches, the lower one notched around the heater, supported without floor legs on wall ledgers,
   with full-clear-bay blocking end-fixed between studs behind every ledger
-- Bench tops, upper fascia and backrest from fifteen 28 x 90 x 2100 mm aspen
-  boards, trimmed to fit and spaced 12 mm apart
+- Bench tops, upper fascia and backrest from fifteen 27 x 99 x 2100 mm aspen
+  boards, trimmed to fit and spaced 11 mm apart
 - Outward-opening door for the 700 x 1900 mm opening: 45 mm insulated timber
-  frame, larch boards on both faces aligned with the walls, 83 mm thick, on two
+  frame, spruce boards on both faces aligned with the walls, 73 mm thick, on two
   galvanised strap hinges with adjustable pins, with an outside
   roller latch, a push-in seal in the door stops and a 300 x 480 mm safety-glass window. `door.open_angle` sets how far open it is drawn.
 - Harvia Spirit SP60FC, 6 kW, on the left wall near the door, with its safety

@@ -23,9 +23,10 @@ COLORS = {
     "blocking": (0.63, 0.42, 0.22),
     "insulation": (0.48, 0.63, 0.32),
     "foil": (0.75, 0.78, 0.82),
+    "membrane": (0.45, 0.50, 0.55),
     "batten": (0.68, 0.50, 0.29),
-    "cladding_inside": (0.91, 0.72, 0.45),
-    "cladding_outside": (0.80, 0.61, 0.38),
+    "cladding_inside": (0.95, 0.84, 0.64),
+    "cladding_outside": (0.91, 0.78, 0.56),
     "bench": (0.93, 0.75, 0.49),
     "heater": (0.20, 0.22, 0.24),
     "guard": (0.86, 0.68, 0.42),
@@ -49,6 +50,7 @@ TRANSPARENCY = {
     "blocking": 45,
     "insulation": 75,
     "foil": 82,
+    "membrane": 60,
     "batten": 35,
     "cladding_inside": 50,
     "cladding_outside": 65,
@@ -91,16 +93,13 @@ def ceiling_pipe_soffit(parameters: dict) -> float:
     return parameters["room"]["basement_clear_height"] - pipes["ceiling_clearance"] - pipes["ceiling_insulated_diameter"]
 
 
-def top_plate_underside(parameters: dict) -> float:
-    """Height of the stud tops; the top plates lie directly below the ceiling joists."""
-    wall = parameters["wall"]
-    joist_underside = parameters["room"]["interior_height"] + wall["internal_cladding_thickness"] + wall["internal_batten_depth"]
-    return joist_underside - parameters["top_plate"]["depth"]
+def ceiling_plate_underside(parameters: dict) -> float:
+    return parameters["room"]["basement_clear_height"] - parameters["ceiling_plate"]["depth"]
 
 
-def frame_top(parameters: dict) -> float:
-    """Height of the outside boards and their uprights; everything stands free below the concrete."""
-    return parameters["room"]["basement_clear_height"] - parameters["ceiling"]["gap_to_concrete"]
+def stud_top(parameters: dict) -> float:
+    """Studs run up past the ceiling plates, which lie against their inner faces."""
+    return parameters["room"]["basement_clear_height"] - parameters["ceiling_plate"]["stud_gap_to_concrete"]
 
 
 def load_parameters() -> dict:
@@ -113,17 +112,15 @@ def load_parameters() -> dict:
     if min(room["interior_width"], room["interior_depth"]) <= 0:
         raise ValueError("Finished outer dimensions are too small for the wall build-up")
     if room["interior_height"] == "auto":
-        # Highest ceiling, to the 10 mm below, whose build-up clears the pipes and the concrete.
+        # Highest ceiling, in whole millimetres, whose build-up clears the pipes and ceiling plates.
         limit = min(
             ceiling_pipe_soffit(parameters) - parameters["ceiling"]["pipe_clearance"],
-            frame_top(parameters),
+            ceiling_plate_underside(parameters),
         )
-        room["interior_height"] = math.floor((limit - ceiling_build_up(parameters)) / 10) * 10
+        room["interior_height"] = math.floor(limit - ceiling_build_up(parameters))
     door = parameters["door"]
     if room["interior_height"] <= door["height"] + parameters["wall"]["internal_batten_end_clearance"]:
         raise ValueError(f"Interior height {room['interior_height']:.0f} mm leaves no room above the {door['height']:.0f} mm door")
-    if top_plate_underside(parameters) < door["height"] + parameters["wall"]["stud_width"]:
-        raise ValueError("The door header does not fit below the top plate")
     if door.get("position") == "centered":
         door["x"] = (room["interior_width"] - door["width"]) / 2 + door.get("offset_from_centre", 0)
     elif "x" not in door:
@@ -148,6 +145,7 @@ class ModelBuilder:
         self.solids: list[object] = []
         self.cut_parts: list[dict] = []
         self.braces: dict[str, tuple] = {}
+        self.ceiling_plates: list[tuple] = []
         self.quantities: list[dict] = []
         self.checks: list[dict] = []
         self.wall_insulation_area = 0.0
@@ -183,7 +181,7 @@ class ModelBuilder:
         """Add a box, or a fixed shape in global coordinates when one is given."""
         if min(size) <= 0:
             raise ValueError(f"Non-positive size for {name}: {size}")
-        if shape is None and group_name in ("Framing", "Blocking", "CeilingFraming", "Insulation"):
+        if shape is None and group_name in ("Framing", "Blocking", "Insulation"):
             shape = self.notched_for_braces(xyz, size)
         obj = self.doc.addObject("Part::Feature" if shape else "Part::Box", safe_name(name))
         obj.Label = name
@@ -297,7 +295,7 @@ class ModelBuilder:
             ("Floor gap under walls and door", self.p["wall"]["floor_gap"], "mm", "FloorGap"),
             ("Cladding board width", self.p["wall"]["cladding_board_width"], "mm", "CladdingBoardWidth"),
             ("Cladding cover width", self.p["wall"]["cladding_cover_width"], "mm", "CladdingBoardCover"),
-            ("Cladding stock length", self.p["wall"]["cladding_stock_length"], "mm", "CladdingBoardStockLength"),
+            ("Cladding longest stock length", max(pack["length"] for pack in self.p["wall"]["cladding_stock"]), "mm", "CladdingBoardStockLength"),
             ("Door width", self.p["door"]["width"], "mm", "DoorWidth"),
             ("Door height", self.p["door"]["height"], "mm", "DoorHeight"),
             ("Upper bench height", self.p["benches"]["upper_height"], "mm", "UpperBenchHeight"),
@@ -308,9 +306,9 @@ class ModelBuilder:
             ("Bench support", self.p["benches"]["support"].replace("_", " "), "", "BenchSupport"),
             ("Heater model", self.p["heater"]["model"], "", "HeaterModel"),
             ("Heater power", self.p["heater"]["power_kw"], "kW", "HeaterPower"),
-            ("Top plate width", self.p["top_plate"]["width"], "mm", "TopPlateWidth"),
-            ("Top plate depth", self.p["top_plate"]["depth"], "mm", "TopPlateDepth"),
-            ("Gap between sauna and concrete", self.p["ceiling"]["gap_to_concrete"], "mm", "ConcreteGap"),
+            ("Ceiling plate width", self.p["ceiling_plate"]["width"], "mm", "CeilingPlateWidth"),
+            ("Ceiling plate depth", self.p["ceiling_plate"]["depth"], "mm", "CeilingPlateDepth"),
+            ("Gap between studs and concrete", self.p["ceiling_plate"]["stud_gap_to_concrete"], "mm", "StudGap"),
         ]
         sheet.set("A1", "Parameter")
         sheet.set("B1", "Value")
@@ -330,8 +328,8 @@ class ModelBuilder:
 
     @staticmethod
     def evenly_spaced(first: float, last: float, spacing: float) -> list[float]:
-        """Members at both ends and evenly between them, at most 10 percent wider than the spacing."""
-        bays = max(1, math.ceil((last - first) / (1.1 * spacing) - 1e-9))
+        """Members at both ends and evenly between them, never farther apart than the spacing."""
+        bays = max(1, math.ceil((last - first) / spacing - 1e-9))
         return [first + index * (last - first) / bays for index in range(bays + 1)]
 
     @classmethod
@@ -369,12 +367,12 @@ class ModelBuilder:
         return masonry - pipes["wall_clearance"] - bare - clearance, slots
 
     def front_stud_positions(self) -> list[float]:
-        """Door posts, with the wall on each side of them divided evenly."""
+        """Door posts, with the wall on each side of the opening divided evenly, as the battens need."""
         door, wall = self.p["door"], self.p["wall"]
         sw, spacing = wall["stud_width"], wall["stud_spacing"]
-        posts = sorted([door["x"] - sw, door["x"] + door["width"], self.hinge_post_position()])
+        left, right, hinge = door["x"] - sw, door["x"] + door["width"], self.hinge_post_position()
         last = self.p["room"]["interior_width"] - sw
-        return sorted({*self.evenly_spaced(0.0, posts[0], spacing), *posts, *self.evenly_spaced(posts[-1], last, spacing)})
+        return sorted({*self.evenly_spaced(0.0, left, spacing), hinge, *self.evenly_spaced(right, last, spacing)})
 
     def corner_reach(self) -> tuple[float, float]:
         """Distances from the clear interior to the inner and outer faces of the wall studs."""
@@ -413,20 +411,50 @@ class ModelBuilder:
         )
 
     def joist_positions(self) -> list[float]:
-        """Joists in line with the back wall studs; the outer two hold the ends of the ceiling battens."""
-        width, joist, inner = self.p["room"]["interior_width"], self.p["ceiling"], self.corner_reach()[0]
-        middle = self.stud_positions(width, joist["joist_width"], joist["joist_spacing"])[1:-1]
-        return [-inner, *middle, width + inner - joist["joist_width"]]
+        """Joists in line with front wall studs; the outer two lie against the side wall studs.
 
-    def cladding_uprights(self) -> dict[str, list[float]]:
-        """Starts of the short uprights on the ceiling joists that hold the outside boards and wool above them.
-
-        The side rows run to the outer corners, where they serve the front and back walls as well.
+        Wide gaps, such as the one over the door, get joists in between. Of the two
+        posts on the hinge side of the door, only the hinge post has a joist.
         """
-        outer, sw, opening = self.corner_reach()[1], self.p["wall"]["stud_width"], self.pipe_opening()
-        side = self.evenly_spaced(-outer, self.p["room"]["interior_depth"] + outer - sw, self.p["wall"]["stud_spacing"])
-        middle = [x for x in self.joist_positions()[1:-1] if not opening or x + sw <= opening[0] or x >= opening[1]]
-        return {"Front": middle, "Back": middle, "Left": side, "Right": side}
+        door, width, joist, inner = self.p["door"], self.p["room"]["interior_width"], self.p["ceiling"], self.corner_reach()[0]
+        king = door["x"] - self.p["wall"]["stud_width"] if door["hinge"] == "left" else door["x"] + door["width"]
+        studs = [x for x in self.front_stud_positions()[1:-1] if not math.isclose(x, king)]
+        middle = {x for pair in zip(studs, studs[1:]) for x in self.evenly_spaced(*pair, joist["joist_spacing"])}
+        return [-inner, *sorted(middle | set(studs)), width + inner - joist["joist_width"]]
+
+    def back_stud_positions(self) -> list[float]:
+        """Back wall studs, one behind each ceiling joist."""
+        return [0.0, *self.joist_positions()[1:-1], self.p["room"]["interior_width"] - self.p["wall"]["stud_width"]]
+
+    def joist_trimmers(self) -> dict[str, list[tuple[float, float]]]:
+        """Return spans of trimmers between full studs, wherever joists or cut studs need support."""
+        sw, door, opening = self.p["wall"]["stud_width"], self.p["door"], self.pipe_opening()
+        width, joist = self.p["room"]["interior_width"], self.p["ceiling"]
+        joists = self.joist_positions()[1:-1]  # the outer two are screwed to the side walls
+        walls = {
+            "Front": (self.front_stud_positions(), [(door["x"], door["x"] + door["width"])]),
+            "Back": (self.back_stud_positions(), []),
+        }
+        trimmers = {}
+        for wall_name, (full, needed) in walls.items():
+            if opening:
+                needed.append(opening[:2])
+                full = [x for x in full if x + sw <= opening[0] or x >= opening[1]]
+            for x in joists:
+                # A joist needs at least 20 mm of a full stud behind its end.
+                if not any(min(x + joist["joist_width"], stud + sw) - max(x, stud) >= 20 for stud in full):
+                    needed.append((x + joist["joist_width"] / 2,) * 2)
+            if any(start < min(full) + sw or end > max(full) for start, end in needed):
+                raise ValueError(f"{wall_name} wall has no full-height stud on both sides of the pipe opening or a joist; the pipes are too close to a corner")
+            spans = {(max(x + sw for x in full if x + sw <= start), min(x for x in full if x >= end)) for start, end in needed}
+            merged: list[tuple[float, float]] = []
+            for start, end in sorted(spans):
+                if merged and start < merged[-1][1]:
+                    merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
+                else:
+                    merged.append((start, end))
+            trimmers[wall_name] = merged
+        return trimmers
 
     def build_framing(self):
         room = self.p["room"]
@@ -439,16 +467,16 @@ class ModelBuilder:
         x_right = width + inside_offset
         y_front = -inside_offset - sd
         y_back = depth + inside_offset
-        plate = self.p["top_plate"]
-        plate_bottom = top_plate_underside(self.p)
+        plate = self.p["ceiling_plate"]
+        plate_bottom = ceiling_plate_underside(self.p)
         stud_z = wall["floor_gap"]
-        stud_height = plate_bottom - stud_z
+        stud_height = stud_top(self.p) - stud_z
         section = f"{int(sw)}x{int(sd)}"
 
         # Only the studs reach the floor, on rubber pads. Rails between them close the wall above the floor gap.
         reach = inside_offset + sd
         front_studs = self.with_corner_studs(self.front_stud_positions())
-        back_studs = self.with_corner_studs(self.stud_positions(width, sw, spacing))
+        back_studs = self.with_corner_studs(self.back_stud_positions())
         self.stud_pad_count = 0
         for wall_name, fixed, span, positions in (
             ("Front", y_front, width, front_studs),
@@ -466,23 +494,45 @@ class ModelBuilder:
                 xyz, size = ((start, fixed, stud_z), (end - start, sd, sw)) if along_x else ((fixed, start, stud_z), (sd, end - start, sw))
                 self.add_box("Framing", f"{wall_name} raised bottom rail {index:02d}", xyz, size, category="Raised bottom rail", material="Structural softwood", color="framing", cut_length=end - start, section=section, notes="Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed", count_in_cutlist=True)
 
-        outer_frame_width = width + 2 * (inside_offset + sd)
         plate_section = f"{int(plate['depth'])}x{int(plate['width'])}"
-        plate_notes = "Screwed down onto every stud; carries the ceiling joists"
-        for wall_name, y in (("Front", y_front), ("Back", y_back)):
-            self.add_box("TopPlates", f"{wall_name} top plate", (x_left, y, plate_bottom), (outer_frame_width, plate["width"], plate["depth"]), category="Top plate", material="Structural softwood", color="framing", cut_length=outer_frame_width, section=plate_section, notes=plate_notes, count_in_cutlist=True)
-        for wall_name, x in (("Left", x_left), ("Right", x_right)):
-            self.add_box("TopPlates", f"{wall_name} top plate", (x, -inside_offset, plate_bottom), (plate["width"], depth + 2 * inside_offset, plate["depth"]), category="Top plate", material="Structural softwood", color="framing", cut_length=depth + 2 * inside_offset, section=plate_section, notes=plate_notes, count_in_cutlist=True)
+        opening = self.pipe_opening()
+        plate_notes = "Fixed flat to the concrete with short dowels, inside the studs, which are screwed to its edge; dowels not designed"
+        plate_width, side_length = plate["width"], depth + 2 * (inside_offset - plate["width"])
+        spans = ((" left part", -inside_offset, opening[0]), (" right part", opening[1], x_right)) if opening else (("", -inside_offset, x_right),)
+        layout = [
+            (f"{wall_name} ceiling plate{suffix}", (start, y, plate_bottom), (end - start, plate_width, plate["depth"]))
+            for wall_name, y in (("Front", -inside_offset), ("Back", y_back - plate_width))
+            for suffix, start, end in spans
+        ] + [
+            (f"{wall_name} ceiling plate", (x, plate_width - inside_offset, plate_bottom), (plate_width, side_length, plate["depth"]))
+            for wall_name, x in (("Left", -inside_offset), ("Right", x_right - plate_width))
+        ]
+        for name, corner, size in layout:
+            self.ceiling_plates.append((corner, size))
+            self.add_box("CeilingPlates", name, corner, size, category="Ceiling plate", material="Structural softwood", color="framing", cut_length=max(size), section=plate_section, notes=plate_notes, count_in_cutlist=True)
+
+        joist_depth = self.p["ceiling"]["joist_depth"]
+        joist_z = height + inside_offset
+        for wall_name, spans in self.joist_trimmers().items():
+            y = -inside_offset - sw if wall_name == "Front" else y_back
+            for index, (start, end) in enumerate(spans, start=1):
+                self.add_box("Framing", f"{wall_name} joist trimmer {index:02d}", (start, y, joist_z), (end - start, sw, joist_depth), category="Joist trimmer", material="Structural softwood", color="framing", cut_length=end - start, section=section, notes="On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed", count_in_cutlist=True)
+
+        def fitted_stud_height(x: float) -> float:
+            """Studs that would hit the pipes stop below the joist trimmer."""
+            if opening and x < opening[1] and x + sw > opening[0]:
+                return joist_z - stud_z
+            return stud_height
 
         opening_start = door["x"]
         opening_end = opening_start + door["width"]
         hinge_post = self.hinge_post_position()
         front_positions = [x for x in front_studs if x not in (opening_start - sw, opening_end, hinge_post)]
         for index, x in enumerate(front_positions, start=1):
-            self.add_box("Framing", f"Front stud {index:02d}", (x, y_front, stud_z), (sw, sd, stud_height), category="Stud", material="Structural softwood", color="framing", cut_length=stud_height, section=section, count_in_cutlist=True)
+            self.add_box("Framing", f"Front stud {index:02d}", (x, y_front, stud_z), (sw, sd, fitted_stud_height(x)), category="Stud", material="Structural softwood", color="framing", cut_length=fitted_stud_height(x), section=section, count_in_cutlist=True)
         for side, x in (("left", opening_start - sw), ("right", opening_end)):
-            self.add_box("Framing", f"Door {side} king stud", (x, y_front, stud_z), (sw, sd, stud_height), category="Stud", material="Structural softwood", color="framing", cut_length=stud_height, section=section, notes="Door rough opening provisional", count_in_cutlist=True)
-        self.add_box("Framing", "Door hinge post", (hinge_post, y_front, stud_z), (sw, sd, stud_height), category="Stud", material="Structural softwood", color="framing", cut_length=stud_height, section=section, notes="Screw to the king stud along its full height; both carry the hinge pin plates", count_in_cutlist=True)
+            self.add_box("Framing", f"Door {side} king stud", (x, y_front, stud_z), (sw, sd, fitted_stud_height(x)), category="Stud", material="Structural softwood", color="framing", cut_length=fitted_stud_height(x), section=section, notes="Door rough opening provisional", count_in_cutlist=True)
+        self.add_box("Framing", "Door hinge post", (hinge_post, y_front, stud_z), (sw, sd, fitted_stud_height(hinge_post)), category="Stud", material="Structural softwood", color="framing", cut_length=fitted_stud_height(hinge_post), section=section, notes="Screw to the king stud along its full height; both carry the hinge pin plates", count_in_cutlist=True)
         header_z = door["height"]
         self.add_box("Framing", "Door header", (opening_start, y_front, header_z), (door["width"], sd, sw), category="Header", material="Structural softwood", color="framing", cut_length=door["width"], section=section, notes="Between the king studs, screwed through them; size/detail provisional", count_in_cutlist=True)
 
@@ -492,11 +542,12 @@ class ModelBuilder:
             ("Right", x_right, self.side_stud_positions("right")),
         ):
             for index, position in enumerate(positions, start=1):
+                piece_height = fitted_stud_height(position) if wall_name == "Back" else stud_height
                 if wall_name == "Back":
-                    xyz, size = (position, fixed, stud_z), (sw, sd, stud_height)
+                    xyz, size = (position, fixed, stud_z), (sw, sd, piece_height)
                 else:
                     xyz, size = (fixed, position, stud_z), (sd, sw, stud_height)
-                self.add_box("Framing", f"{wall_name} stud {index:02d}", xyz, size, category="Stud", material="Structural softwood", color="framing", cut_length=stud_height, section=section, count_in_cutlist=True)
+                self.add_box("Framing", f"{wall_name} stud {index:02d}", xyz, size, category="Stud", material="Structural softwood", color="framing", cut_length=piece_height, section=section, count_in_cutlist=True)
 
         bench = self.p["benches"]
         slat_t = bench["slat_thickness"]
@@ -504,7 +555,7 @@ class ModelBuilder:
         ledger_height = bench["frame_width"]
         upper_y = depth - bench["upper_depth"]
         lower_y = upper_y - bench["lower_depth"]
-        back_bays = self.clear_bays(width, sw, self.stud_positions(width, sw, spacing))
+        back_bays = self.clear_bays(width, sw, self.back_stud_positions())
         for tier, height, bench_depth, y_start in (
             ("Lower", bench["lower_height"], bench["lower_depth"], lower_y),
             ("Upper", bench["upper_height"], bench["upper_depth"], upper_y),
@@ -555,26 +606,21 @@ class ModelBuilder:
                     )
 
     def plan_braces(self):
-        """Lay out one diagonal board per wall without a door and one under the ceiling joists, all let in flush."""
+        """Lay out one diagonal board per wall without a door, let into the outer faces of the studs."""
         room, wall = self.p["room"], self.p["wall"]
         inner, outer = self.corner_reach()
         width, depth, thickness = room["interior_width"], room["interior_depth"], wall["brace_thickness"]
-        low, top = wall["floor_gap"], top_plate_underside(self.p)
+        low, top = wall["floor_gap"], stud_top(self.p)
         longest = wall["brace_stock_length"] - 20  # allowance for trimming the ends
-        ceiling_z = room["interior_height"] + inner
-        layouts = (
-            # Name, point and thickness direction of a position (along, up) on the board, then its start, end, low and high limits.
-            ("Back", lambda a, u: App.Vector(a, depth + outer - thickness, u), App.Vector(0, thickness, 0), -outer, width + outer, low, top),
+        for name, along_x, face, start, end in (
+            ("Back", True, depth + outer - thickness, -outer, width + outer),
             # On the side walls the lower end is at the back, so that the brace passes well above the heater bracket.
-            ("Left", lambda a, u: App.Vector(-outer, a, u), App.Vector(thickness, 0, 0), depth + inner, -inner, low, top),
-            ("Right", lambda a, u: App.Vector(width + outer - thickness, a, u), App.Vector(thickness, 0, 0), depth + inner, -inner, low, top),
-            # The front wall has no brace, so the ceiling has to be stiff enough to hold it.
-            ("Ceiling", lambda a, u: App.Vector(a, u, ceiling_z), App.Vector(0, 0, thickness), -inner, width + inner, -inner, depth + inner),
-        )
-        for name, place, normal, start, end, low, top in layouts:
+            ("Left", False, -outer, depth + inner, -inner),
+            ("Right", False, width + outer - thickness, depth + inner, -inner),
+        ):
             run = end - start
             if abs(run) >= longest:
-                raise ValueError(f"{name} is too long for the bracing boards")
+                raise ValueError(f"{name} wall is too long for the bracing boards")
             # A board that is too short for the full height ends lower on the far corner stud.
             rise = min(top - low, math.sqrt(longest**2 - run**2))
             high, length = low + rise, math.hypot(run, rise)
@@ -582,7 +628,9 @@ class ModelBuilder:
             across = math.copysign(half * length / rise, run)
             up = half * length / abs(run)
             outline = [(start, low), (start + across, low), (end, high - up), (end, high), (end - across, high), (start, low + up)]
-            self.braces[name] = ([place(*point) for point in outline], normal, length)
+            points = [App.Vector(a, face, z) if along_x else App.Vector(face, a, z) for a, z in outline]
+            normal = App.Vector(0, thickness, 0) if along_x else App.Vector(thickness, 0, 0)
+            self.braces[name] = (points, normal, length)
 
     def brace_shape(self, name: str, origin: tuple[float, float, float] = (0, 0, 0)):
         """Return a brace relative to the origin given, because add_box places shapes at their corner."""
@@ -602,12 +650,11 @@ class ModelBuilder:
     def build_braces(self):
         wall = self.p["wall"]
         section = f"{wall['brace_thickness']:g}x{wall['brace_width']:g}"
-        self.quantities.append({"item": f"Bracing board, planed spruce {section} mm", "quantity": len(self.braces), "unit": f"{wall['brace_stock_length']:g} mm pieces", "basis": "Back, left and right walls and ceiling; no spare"})
+        self.quantities.append({"item": f"Bracing board, planed spruce {section} mm", "quantity": len(self.braces), "unit": f"{wall['brace_stock_length']:g} mm pieces", "basis": "One per braced wall; no spare"})
         for name, (_, _, length) in self.braces.items():
             box = self.brace_shape(name).BoundBox
             corner, size = (box.XMin, box.YMin, box.ZMin), (box.XLength, box.YLength, box.ZLength)
-            label, face = ("Ceiling brace", "undersides of the joists") if name == "Ceiling" else (f"{name} wall brace", "outer faces")
-            self.add_box("Bracing", label, corner, size, category="Diagonal brace", material="Structural softwood", color="batten", cut_length=length, section=section, notes=f"One board let flush into the {face}; two screws per crossing, four at each end; joints not designed", count_in_cutlist=True, shape=self.brace_shape(name, corner))
+            self.add_box("Bracing", f"{name} wall brace", corner, size, category="Diagonal brace", material="Structural softwood", color="batten", cut_length=length, section=section, notes="One board let into the outer faces; two screws per crossing, four at each end; joints not designed", count_in_cutlist=True, shape=self.brace_shape(name, corner))
 
     def build_noggings(self):
         wall, (inner, outer) = self.p["wall"], self.corner_reach()
@@ -654,23 +701,29 @@ class ModelBuilder:
                     # Just above the bracket screws, so that the fixings do not meet.
                     for level in ("lower", "upper"):
                         z = heater["bottom_height"] + heater["bracket"][f"{level}_screw"] + 30
-                        pieces.append((f"heater stud block {level}", start, end, z, z + sw, "Ties the two heater studs together; assemble them before raising the wall"))
+                        pieces.append((f"heater stud block {level}", start, end, z, z + sw, "Ties the two heater studs together; screw them together before standing them up"))
                 elif end <= depth - bench["upper_depth"]:
                     number += 1
                     pieces.append((f"nogging {number:02d}", start, end, row_z, row_z + sw, row_notes))
         return blocks
 
     def side_stud_positions(self, side: str) -> list[float]:
-        """Stud starts along a side wall; the end studs meet the corner studs of the front and back walls."""
+        """Stud starts along a side wall; the end studs meet the corner studs of the front and back walls.
+
+        The studs between them are spaced so that the battens in front are even: the
+        wide corner battens sit further in than the end studs.
+        """
         wall, inner = self.p["wall"], self.corner_reach()[0]
         sw, spacing = wall["stud_width"], wall["stud_spacing"]
         first, last = -inner, self.p["room"]["interior_depth"] + inner - sw
+        shift = wall["internal_batten_depth"] + (wall["corner_batten_width"] - sw) / 2  # end stud to its batten's centre line
         if side != self.p["heater"]["wall"]:
-            return self.evenly_spaced(first, last, spacing)
+            return [first, *self.evenly_spaced(first + shift, last - shift, spacing)[1:-1], last]
         mounts = self.heater_stud_positions()
         if mounts[0] < first + sw or mounts[1] > last - sw:
             raise ValueError("Heater studs overlap the end studs of the side wall; move the heater")
-        return sorted({*self.evenly_spaced(first, mounts[0], spacing), *self.evenly_spaced(mounts[1], last, spacing)})
+        before = self.evenly_spaced(first + shift, mounts[0], spacing)[1:]
+        return [first, *before, *self.evenly_spaced(mounts[1], last - shift, spacing)[:-1], last]
 
     def wall_segments(self, depth_from_inner: float, thickness: float, layer_height: float | None = None):
         room, wall, door = self.p["room"], self.p["wall"], self.p["door"]
@@ -711,7 +764,10 @@ class ModelBuilder:
         front_y = -(inside + batten_depth)
         opening_start = door["x"]
         opening_end = opening_start + door["width"]
-        front_positions = [x for x in self.front_stud_positions() if x != self.hinge_post_position()]
+        on_stud = (wall["stud_width"] - batten_width) / 2  # centres a batten on its stud
+        # Beside the door the battens end flush with the opening instead.
+        beside_door = {opening_start - wall["stud_width"]: opening_start - batten_width, opening_end: opening_end}
+        front_positions = [beside_door.get(x, x + on_stud) for x in self.front_stud_positions() if x != self.hinge_post_position()]
         front_positions.append((opening_start + opening_end - batten_width) / 2)
         for index, x in enumerate(sorted(set(front_positions)), start=1):
             overlaps_opening = x < opening_end and x + batten_width > opening_start
@@ -720,8 +776,8 @@ class ModelBuilder:
             self.add_box("Battens", f"Front internal batten {index:02d}", (x, front_y, z), (batten_width, batten_depth, batten_height), category="Internal batten", material="Softwood", color="batten", cut_length=batten_height, section=section, notes=notes, count_in_cutlist=True)
 
         back_y = depth + inside
-        for index, x in enumerate(self.stud_positions(width, batten_width, spacing), start=1):
-            self.add_box("Battens", f"Back internal batten {index:02d}", (x, back_y, batten_z), (batten_width, batten_depth, full_batten_height), category="Internal batten", material="Softwood", color="batten", cut_length=full_batten_height, section=section, notes=notes, count_in_cutlist=True)
+        for index, x in enumerate(self.back_stud_positions(), start=1):
+            self.add_box("Battens", f"Back internal batten {index:02d}", (x + on_stud, back_y, batten_z), (batten_width, batten_depth, full_batten_height), category="Internal batten", material="Softwood", color="batten", cut_length=full_batten_height, section=section, notes=notes, count_in_cutlist=True)
 
         left_x = -(inside + batten_depth)
         right_x = width + inside
@@ -729,13 +785,13 @@ class ModelBuilder:
             # Wider corner battens reach from the end stud to behind the ends of the lining boards.
             wide = wall["corner_batten_width"]
             mounts = self.heater_stud_positions() if side.lower() == self.p["heater"]["wall"] else []
-            middle = [(y, batten_width) for y in self.side_stud_positions(side.lower())[1:-1] if y not in mounts]
+            middle = [(y + on_stud, batten_width) for y in self.side_stud_positions(side.lower())[1:-1] if y not in mounts]
             for index, (y, batten) in enumerate([(-inside, wide), *middle, (depth + inside - wide, wide)], start=1):
                 self.add_box("Battens", f"{side} internal batten {index:02d}", (x, y, batten_z), (batten_depth, batten, full_batten_height), category="Internal batten", material="Softwood", color="batten", cut_length=full_batten_height, section=f"{int(batten_depth)}x{int(batten)}", notes=notes, count_in_cutlist=True)
 
         heater_x = left_x if self.p["heater"]["wall"] == "left" else right_x
         for index, y in enumerate(self.heater_stud_positions(), start=1):
-            self.add_box("Battens", f"Heater mounting batten {index:02d}", (heater_x, y, batten_z), (batten_depth, batten_width, full_batten_height), category="Internal batten", material="Softwood", color="batten", cut_length=full_batten_height, section=section, notes="At the hole spacing of the heater bracket; fix through to the stud behind and seal the vapour barrier", count_in_cutlist=True)
+            self.add_box("Battens", f"Heater mounting batten {index:02d}", (heater_x, y + on_stud, batten_z), (batten_depth, batten_width, full_batten_height), category="Internal batten", material="Softwood", color="batten", cut_length=full_batten_height, section=section, notes="At the hole spacing of the heater bracket; fix through to the stud behind and seal the vapour barrier", count_in_cutlist=True)
 
         ceiling_z = height + inside
         ceiling_span = depth - 2 * end_clearance
@@ -766,7 +822,7 @@ class ModelBuilder:
         wall_width = width - 2 * gap
         wall_depth = depth - 2 * gap
         notes = (
-            "Siberian larch AB Softline tongue-and-groove, smooth planed; "
+            "Spruce/fir tongue-and-groove; "
             f"{int(board_width)} mm overall / {int(cover)} mm cover; horizontal walls; "
             "flat visible-cover geometry omits the tongue-and-groove profile; "
             "perimeter gap remains open behind trim"
@@ -780,21 +836,21 @@ class ModelBuilder:
             visible_height = z_end - z_start
             number = course + 1
             self.add_internal_cladding_board(
-                f"Back internal larch board {number:02d}",
+                f"Back internal board {number:02d}",
                 (gap, depth, z_start),
                 (wall_width, thickness, visible_height),
                 wall_width,
                 notes,
             )
             self.add_internal_cladding_board(
-                f"Left internal larch board {number:02d}",
+                f"Left internal board {number:02d}",
                 (-thickness, gap, z_start),
                 (thickness, wall_depth, visible_height),
                 wall_depth,
                 notes,
             )
             self.add_internal_cladding_board(
-                f"Right internal larch board {number:02d}",
+                f"Right internal board {number:02d}",
                 (width, gap, z_start),
                 (thickness, wall_depth, visible_height),
                 wall_depth,
@@ -804,14 +860,14 @@ class ModelBuilder:
             lower_height = max(0.0, min(z_end, door["height"]) - z_start)
             if lower_height > 0:
                 self.add_internal_cladding_board(
-                    f"Front left internal larch board {number:02d}",
+                    f"Front left internal board {number:02d}",
                     (gap, -thickness, z_start),
                     (front_left_length, thickness, lower_height),
                     front_left_length,
                     notes,
                 )
                 self.add_internal_cladding_board(
-                    f"Front right internal larch board {number:02d}",
+                    f"Front right internal board {number:02d}",
                     (opening_end, -thickness, z_start),
                     (front_right_length, thickness, lower_height),
                     front_right_length,
@@ -820,7 +876,7 @@ class ModelBuilder:
             upper_start = max(z_start, door["height"])
             if z_end > upper_start:
                 self.add_internal_cladding_board(
-                    f"Front header internal larch board {number:02d}",
+                    f"Front header internal board {number:02d}",
                     (gap, -thickness, upper_start),
                     (wall_width, thickness, z_end - upper_start),
                     wall_width,
@@ -833,7 +889,7 @@ class ModelBuilder:
             x_start = gap + course * cover
             visible_width = min(cover, width - gap - x_start)
             self.add_internal_cladding_board(
-                f"Ceiling internal larch board {course + 1:02d}",
+                f"Ceiling internal board {course + 1:02d}",
                 (x_start, gap, height),
                 (visible_width, wall_depth, thickness),
                 wall_depth,
@@ -849,14 +905,14 @@ class ModelBuilder:
         notes: str,
     ):
         wall = self.p["wall"]
-        section = f"{int(wall['internal_cladding_thickness'])}x{int(wall['cladding_board_width'])}"
+        section = f"{wall['internal_cladding_thickness']:g}x{wall['cladding_board_width']:g}"
         self.add_box(
             "InternalCladding",
             name,
             xyz,
             size,
             category="Internal cladding board",
-            material="Siberian larch",
+            material="Spruce",
             color="cladding_inside",
             cut_length=cut_length,
             section=section,
@@ -874,14 +930,14 @@ class ModelBuilder:
         notes: str,
     ):
         wall = self.p["wall"]
-        section = f"{int(wall['external_cladding_thickness'])}x{int(wall['cladding_board_width'])}"
+        section = f"{wall['external_cladding_thickness']:g}x{wall['cladding_board_width']:g}"
         self.add_box(
             "ExternalCladding",
             name,
             xyz,
             size,
             category="External cladding board",
-            material="Siberian larch",
+            material="Spruce",
             color="cladding_outside",
             cut_length=cut_length,
             section=section,
@@ -922,7 +978,7 @@ class ModelBuilder:
         opening_start = door["x"]
         opening_end = opening_start + door["width"]
         notes = (
-            "Siberian larch AB Softline tongue-and-groove, smooth planed; "
+            "Spruce/fir tongue-and-groove; "
             f"{int(board_width)} mm overall / {int(cover)} mm cover; horizontal; "
             "flat visible-cover geometry omits the tongue-and-groove profile"
         )
@@ -930,7 +986,7 @@ class ModelBuilder:
         opening = self.pipe_opening()
 
         def add_course(name: str, x: float, y: float, length: float, start: float, end: float):
-            """Add a front or back course, notched or split around the ceiling pipes."""
+            """Add a front course, notched or split around the ceiling pipes."""
             if not opening or end <= opening[2]:
                 self.add_external_cladding_board(name, (x, y, start), (length, thickness, end - start), length, notes)
                 return
@@ -942,7 +998,7 @@ class ModelBuilder:
             # One notched board: count it once, by the full-length strip below the notch.
             self.add_external_cladding_board(name, (x, y, start), (length, thickness, opening[2] - start), length, notes + "; notch top edge around ceiling pipes")
             for suffix, side_start, side_end in sides:
-                self.add_box("ExternalCladding", f"{name} notch {suffix}", (side_start, y, opening[2]), (side_end - side_start, thickness, end - opening[2]), category="External cladding board", material="Siberian larch", color="cladding_outside", notes="Upper part of the notched board below")
+                self.add_box("ExternalCladding", f"{name} notch {suffix}", (side_start, y, opening[2]), (side_end - side_start, thickness, end - opening[2]), category="External cladding board", material="Spruce", color="cladding_outside", notes="Upper part of the notched board below")
 
         floor_gap = wall["floor_gap"]
         slot_start, slots = self.wall_pipe_slots()
@@ -951,12 +1007,12 @@ class ModelBuilder:
             """Add a side course, slotted at the masonry end where wall pipes pass through."""
             cuts = [(max(start, low), min(end, high)) for low, high in slots[side] if low < end and high > start]
             board_end = slot_start if cuts else side_end
-            self.add_box("ExternalCladding", name, (x, side_start, start), (thickness, board_end - side_start, end - start), category="External cladding board", material="Siberian larch", color="cladding_outside", cut_length=side_length, section=f"{int(thickness)}x{int(board_width)}", notes=notes + ("; slot the masonry end for the water pipe" if cuts else ""), count_in_cutlist=True)
+            self.add_box("ExternalCladding", name, (x, side_start, start), (thickness, board_end - side_start, end - start), category="External cladding board", material="Spruce", color="cladding_outside", cut_length=side_length, section=f"{thickness:g}x{board_width:g}", notes=notes + ("; slot the masonry end for the water pipe" if cuts else ""), count_in_cutlist=True)
             self.external_cladding_cut_lengths.append(side_length)
             z = start
             for index, (low, high) in enumerate(cuts + [(end, end)] if cuts else [], start=1):
                 if low > z:
-                    self.add_box("ExternalCladding", f"{name} beside slot {index}", (x, slot_start, z), (thickness, side_end - slot_start, low - z), category="External cladding board", material="Siberian larch", color="cladding_outside", notes="Part of the slotted board")
+                    self.add_box("ExternalCladding", f"{name} beside slot {index}", (x, slot_start, z), (thickness, side_end - slot_start, low - z), category="External cladding board", material="Spruce", color="cladding_outside", notes="Part of the slotted board")
                 z = high
 
         strap = door["strap_hinge"]
@@ -978,7 +1034,7 @@ class ModelBuilder:
             z = start
             for index, (low, high) in enumerate(cuts + [(end, end)], start=1):
                 if low > z:
-                    self.add_box("ExternalCladding", f"{name} beside hinge plate {index}", (notch_start, front_y, z), (plate_reach, thickness, low - z), category="External cladding board", material="Siberian larch", color="cladding_outside", notes="Part of the notched board")
+                    self.add_box("ExternalCladding", f"{name} beside hinge plate {index}", (notch_start, front_y, z), (plate_reach, thickness, low - z), category="External cladding board", material="Spruce", color="cladding_outside", notes="Part of the notched board")
                 z = high
 
         # A batten joins the board ends at the masonry, interrupted at the pipe slots.
@@ -990,6 +1046,14 @@ class ModelBuilder:
                     self.add_box("Battens", f"{side} rear closure batten {index:02d}", (x, side_end - batten_width, z), (batten_depth, batten_width, low - z), category="Rear closure batten", material="Softwood", color="batten", cut_length=low - z, section=f"{int(batten_depth)}x{int(batten_width)}", notes="Joins the side boards at the masonry; fixing not designed", count_in_cutlist=True)
                 z = high
 
+        # The back is out of sight, so a breathable membrane on the studs replaces the boards.
+        corner = (outer_left + thickness, back_y, floor_gap)
+        size = (outer_width - 2 * thickness, wall["back_membrane_thickness_display"], layer_height - floor_gap)
+        membrane = Part.makeBox(*size)
+        if opening:
+            membrane = membrane.cut(Part.makeBox(opening[1] - opening[0], size[1], layer_height - opening[2], App.Vector(opening[0] - corner[0], 0, opening[2] - floor_gap)))
+        self.add_box("ExternalCladding", "Back breathable membrane", corner, size, category="Breathable membrane", material="Polypropylene membrane", color="membrane", notes="Stapled to the studs over the brace before the wall is stood up; overlaps taped; sd value well below 0.3 m; cool side only", shape=membrane)
+
         course_count = math.ceil((layer_height - floor_gap) / cover)
         for course in range(course_count):
             z_start = floor_gap + course * cover
@@ -997,32 +1061,38 @@ class ModelBuilder:
             visible_height = z_end - z_start
             number = course + 1
 
-            add_course(f"Back external larch board {number:02d}", outer_left + thickness, back_y, outer_width - 2 * thickness, z_start, z_end)
             for side, x in (("Left", left_x), ("Right", right_x)):
-                add_side_course(f"{side} external larch board {number:02d}", side, x, z_start, z_end)
+                add_side_course(f"{side} external board {number:02d}", side, x, z_start, z_end)
 
             lower_height = max(0.0, min(z_end, door["height"]) - z_start)
             if lower_height > 0:
-                add_door_side_course(f"Front left external larch board {number:02d}", "left", outer_left, opening_start, z_start, z_start + lower_height)
-                add_door_side_course(f"Front right external larch board {number:02d}", "right", opening_end, outer_left + outer_width, z_start, z_start + lower_height)
+                add_door_side_course(f"Front left external board {number:02d}", "left", outer_left, opening_start, z_start, z_start + lower_height)
+                add_door_side_course(f"Front right external board {number:02d}", "right", opening_end, outer_left + outer_width, z_start, z_start + lower_height)
             upper_start = max(z_start, door["height"])
             if z_end > upper_start:
-                add_course(f"Front header external larch board {number:02d}", outer_left, front_y, outer_width, upper_start, z_end)
+                add_course(f"Front header external board {number:02d}", outer_left, front_y, outer_width, upper_start, z_end)
 
     @staticmethod
-    def stock_piece_count(cut_lengths: list[float], stock_length: float) -> int:
-        """Estimate stock with deterministic first-fit-decreasing cutting."""
-        remaining: list[float] = []
-        for cut_length in sorted(cut_lengths, reverse=True):
-            for index, capacity in enumerate(remaining):
-                if capacity + 1e-6 >= cut_length:
-                    remaining[index] -= cut_length
-                    break
-            else:
-                if cut_length > stock_length + 1e-6:
-                    raise ValueError(f"Cladding cut {cut_length} mm exceeds {stock_length} mm stock")
-                remaining.append(stock_length - cut_length)
-        return len(remaining)
+    def stock_pieces(cut_lengths: list[float], stock_lengths: list[float]) -> dict[float, int]:
+        """Estimate the boards needed of each stock length, always cutting the best-used board next."""
+        remaining = sorted(cut_lengths, reverse=True)
+        if remaining and remaining[0] > max(stock_lengths):
+            raise ValueError(f"Cladding cut {remaining[0]} mm exceeds the longest stock length")
+        counts = {length: 0 for length in stock_lengths}
+        while remaining:
+            options = []
+            for length in stock_lengths:
+                if remaining[0] > length:
+                    continue
+                free, cuts = length - remaining[0], [0]
+                for index, cut in enumerate(remaining[1:], start=1):
+                    if cut <= free:
+                        free, cuts = free - cut, cuts + [index]
+                options.append((free / length, length, cuts))
+            _, length, cuts = min(options)
+            counts[length] += 1
+            remaining = [cut for index, cut in enumerate(remaining) if index not in cuts]
+        return counts
 
     @staticmethod
     def clear_bays(span: float, member_width: float, member_positions: list[float], overhang: float = 0.0) -> list[tuple[float, float]]:
@@ -1107,7 +1177,12 @@ class ModelBuilder:
         x_right = width + inside_offset
         y_front = -inside_offset - sd
         y_back = depth + inside_offset
-        cavity_bottom, cavity_top = wall["floor_gap"] + sw, top_plate_underside(self.p)
+        cavity_bottom = wall["floor_gap"] + sw
+        # Lower part of the envelope, up to the top of the joists; the part above follows below.
+        cavity_top = room["interior_height"] + ceiling_build_up(self.p)
+        joist_z = cavity_top - self.p["ceiling"]["joist_depth"]
+        trimmer_obstructions = {name: [(start, end, joist_z, cavity_top) for start, end in spans] for name, spans in self.joist_trimmers().items()}
+
         nogging_obstructions = {name: [piece[1:5] for piece in pieces] for name, pieces in self.noggings().items()}
 
         opening_start = door["x"]
@@ -1116,7 +1191,7 @@ class ModelBuilder:
         front_obstructions = [
             (opening_start, opening_end, cavity_bottom, door["height"]),
             (opening_start - sw, opening_end + sw, door["height"], door["height"] + sw),
-        ] + nogging_obstructions["Front"]
+        ] + trimmer_obstructions.get("Front", []) + nogging_obstructions["Front"]
         self.add_wall_insulation_bays(
             "Front",
             y_front,
@@ -1126,7 +1201,7 @@ class ModelBuilder:
             cavity_top,
         )
 
-        standard_bays_x = self.clear_bays(width, sw, self.with_corner_studs(self.stud_positions(width, sw, spacing)), inside_offset + sd)
+        standard_bays_x = self.clear_bays(width, sw, self.with_corner_studs(self.back_stud_positions()), inside_offset + sd)
         ledger_height = bench["frame_width"]
         upper_frame_z = bench["upper_height"] - bench["slat_thickness"] - bench["frame_depth"]
         upper_ledger_z = upper_frame_z - ledger_height
@@ -1134,7 +1209,7 @@ class ModelBuilder:
             "Back",
             y_back,
             standard_bays_x,
-            [(0, width, upper_ledger_z, upper_ledger_z + ledger_height)] + nogging_obstructions["Back"],
+            [(0, width, upper_ledger_z, upper_ledger_z + ledger_height)] + trimmer_obstructions.get("Back", []) + nogging_obstructions["Back"],
             cavity_bottom,
             cavity_top,
         )
@@ -1161,53 +1236,45 @@ class ModelBuilder:
         self.add_wall_insulation_bays("Right", x_right, side_bays["right"], right_obstructions, cavity_bottom, cavity_top)
 
         joist = self.p["ceiling"]
-        joist_top = room["interior_height"] + ceiling_build_up(self.p)
-        ceiling_z = joist_top - joist["joist_depth"]
-        outer = inside_offset + sd
+        ceiling_z = cavity_top - joist["joist_depth"]
         ceiling_bays = self.clear_bays(width, joist["joist_width"], self.joist_positions(), inside_offset)
         for index, (x_start, x_end) in enumerate(ceiling_bays, start=1):
             self.add_box(
                 "Insulation",
                 f"Ceiling insulation bay {index:02d}",
-                (x_start, -outer, ceiling_z),
-                (x_end - x_start, depth + 2 * outer, joist["joist_depth"]),
+                (x_start, -inside_offset, ceiling_z),
+                (x_end - x_start, depth + 2 * inside_offset, joist["joist_depth"]),
                 category="Insulation",
                 material="Mineral wool",
                 color="insulation",
                 notes="Nominal snug-fit cavity fill between ceiling joists",
             )
-            self.ceiling_insulation_area += (x_end - x_start) * (depth + 2 * outer)
-
-        for side, x in (("Left", x_left), ("Right", x_right + joist["joist_width"])):
-            self.add_box("Insulation", f"{side} rim insulation", (x, -outer, ceiling_z), (sd - joist["joist_width"], depth + 2 * outer, joist["joist_depth"]), category="Insulation", material="Mineral wool", color="insulation", notes="Strip between the rim joist and the outside boards")
+            self.ceiling_insulation_area += (x_end - x_start) * (depth + 2 * inside_offset)
 
         # Above the joists, insulation fills up to the concrete beside a channel for the
-        # pipes. Its edge lies between the uprights behind the outside boards.
+        # pipes; the wall insulation continues up to the stud tops.
         concrete = room["basement_clear_height"]
         opening = self.pipe_opening()
         fill_start, fill_end = -inside_offset, width + inside_offset
         blocks = (("left of pipes", fill_start, opening[0]), ("right of pipes", opening[1], fill_end)) if opening else (("", fill_start, fill_end),)
         for suffix, x_start, x_end in blocks:
-            self.add_box(
-                "Insulation",
-                f"Ceiling upper insulation {suffix}".strip(),
-                (x_start, -inside_offset, joist_top),
-                (x_end - x_start, depth + 2 * inside_offset, concrete - joist_top),
-                category="Insulation",
-                material="Mineral wool",
-                color="insulation",
-                notes="Fills up to the concrete; cut to the measured height and line the pipe channel with breathable membrane",
-            )
+            corner, size = (x_start, -inside_offset, cavity_top), (x_end - x_start, depth + 2 * inside_offset, concrete - cavity_top)
+            fill = Part.makeBox(*size)
+            for plate_corner, plate_size in self.ceiling_plates:
+                fill = fill.cut(Part.makeBox(*plate_size, App.Vector(*plate_corner) - App.Vector(*corner)))
+            self.add_box("Insulation", f"Ceiling upper insulation {suffix}".strip(), corner, size, category="Insulation", material="Mineral wool", color="insulation", notes="Fills up to the concrete around the ceiling plates; cut to the measured height and line the pipe channel with breathable membrane", shape=fill)
             self.ceiling_upper_insulation_area += (x_end - x_start) * (depth + 2 * inside_offset)
-        channel = [(opening[0], opening[1], joist_top, frame_top(self.p))] if opening else []
-        for wall_name, fixed, span, overhang, obstructions in (
-            ("Front", y_front, width, inside_offset, channel),
-            ("Back", y_back, width, inside_offset, channel),
-            ("Left", x_left, depth, outer, []),
-            ("Right", x_right, depth, outer, []),
+        channel = [(opening[0], opening[1], cavity_top, stud_top(self.p))] if opening else []
+        back_positions = self.back_stud_positions()
+        for wall_name, fixed, span, positions, obstructions in (
+            ("Front", y_front, width, self.with_corner_studs(front_positions), channel),
+            ("Back", y_back, width, self.with_corner_studs(back_positions), channel),
+            ("Left", x_left, depth, self.side_stud_positions("left"), []),
+            ("Right", x_right, depth, self.side_stud_positions("right"), []),
         ):
-            bays = self.clear_bays(span, sw, self.cladding_uprights()[wall_name], overhang)
-            self.add_wall_insulation_bays(f"{wall_name} upper", fixed, bays, obstructions, joist_top, frame_top(self.p))
+            # Studs cut short below the pipes do not reach this height.
+            full = [x for x in positions if not (channel and wall_name in ("Front", "Back") and x < opening[1] and x + sw > opening[0])]
+            self.add_wall_insulation_bays(f"{wall_name} upper", fixed, self.clear_bays(span, sw, full, inside_offset + sd if wall_name in ("Front", "Back") else 0), obstructions, cavity_top, stud_top(self.p))
 
     def build_envelope(self):
         room, wall = self.p["room"], self.p["wall"]
@@ -1220,54 +1287,37 @@ class ModelBuilder:
         self.build_internal_battens()
         self.add_layer("Foil", "Aluminium vapour barrier", inside + batten, foil, "Vapour barrier", "Sauna aluminium foil", "foil", layer_height=height + inside + batten + foil)
         self.build_bay_insulation()
-        self.build_external_cladding(frame_top(self.p))
+        self.build_external_cladding(room["basement_clear_height"] - self.p["ceiling_plate"]["board_gap_to_concrete"])
         self.build_sauna_door()
 
         self.add_box("Foil", "Ceiling aluminium vapour barrier", (-inside - batten, -inside - batten, height + inside + batten), (width + 2 * (inside + batten), depth + 2 * (inside + batten), foil), category="Vapour barrier", material="Sauna aluminium foil", color="foil")
 
         joist = self.p["ceiling"]
         section = f"{int(joist['joist_width'])}x{int(joist['joist_depth'])}"
-        inner, outer = self.corner_reach()
-        joist_length = depth + 2 * outer
+        joist_y = -(inside + batten)
+        joist_length = depth + 2 * (inside + batten)
         joist_z = height + inside + batten
-        joist_size = (joist["joist_width"], joist_length, joist["joist_depth"])
         for index, x in enumerate(self.joist_positions(), start=1):
-            self.add_box("CeilingFraming", f"Ceiling joist {index:02d}", (x, -outer, joist_z), joist_size, category="Ceiling joist", material="Structural softwood", color="framing", cut_length=joist_length, section=section, notes="Rests on the front and back top plates; fixing not designed", count_in_cutlist=True)
-        for side, x in (("Left", -inner - joist["joist_width"]), ("Right", width + inner)):
-            self.add_box("CeilingFraming", f"{side} rim joist", (x, -outer, joist_z), joist_size, category="Ceiling joist", material="Structural softwood", color="framing", cut_length=joist_length, section=section, notes="Screwed down onto the side top plate and sideways to the ceiling joist beside it", count_in_cutlist=True)
-        upright_z = joist_z + joist["joist_depth"]
-        upright_height = frame_top(self.p) - upright_z
-        sw, sd = wall["stud_width"], wall["stud_depth"]
-        for wall_name, starts in self.cladding_uprights().items():
-            for index, start in enumerate(starts, start=1):
-                fixed = -outer if wall_name in ("Front", "Left") else (depth if wall_name == "Back" else width) + inner
-                xyz, size = ((start, fixed, upright_z), (sw, sd, upright_height)) if wall_name in ("Front", "Back") else ((fixed, start, upright_z), (sd, sw, upright_height))
-                self.add_box("CeilingFraming", f"{wall_name} cladding upright {index:02d}", xyz, size, category="Cladding upright", material="Structural softwood", color="framing", cut_length=upright_height, section=section, notes="Stud offcut on a joist; holds the top outside boards and the edge of the wool", count_in_cutlist=True)
+            self.add_box("CeilingFraming", f"Ceiling joist {index:02d}", (x, joist_y, joist_z), (joist["joist_width"], joist_length, joist["joist_depth"]), category="Ceiling joist", material="Structural softwood", color="framing", cut_length=joist_length, section=section, notes="Outer joists screwed to the side wall studs" if index in (1, len(self.joist_positions())) else "Angle bracket at each end, to a stud or joist trimmer", count_in_cutlist=True)
 
+        self.quantities.append({"item": "Angle bracket or joist hanger for 45 x 70 mm joists", "quantity": 2 * (len(self.joist_positions()) - 2), "unit": "pieces", "basis": "Both ends of the joists that are not screwed to a side wall; size not designed"})
         foil_wall_area = 2 * (width + depth + 4 * (inside + batten)) * (height + inside + batten - wall["floor_gap"]) - self.p["door"]["width"] * (self.p["door"]["height"] - wall["floor_gap"]) + self.door_foil_area
         ceiling_area = (width + 2 * (inside + batten)) * (depth + 2 * (inside + batten))
-        stock_length = wall["cladding_stock_length"]
-        internal_stock_count = self.stock_piece_count(self.internal_cladding_cut_lengths, stock_length)
-        external_stock_count = self.stock_piece_count(self.external_cladding_cut_lengths, stock_length)
-        combined_stock_count = self.stock_piece_count(
-            self.internal_cladding_cut_lengths + self.external_cladding_cut_lengths,
-            stock_length,
-        )
-        allowance_stock_count = (combined_stock_count * 110 + 99) // 100
-        internal_installed_length = sum(self.internal_cladding_cut_lengths) / 1000
-        external_installed_length = sum(self.external_cladding_cut_lengths) / 1000
-        combined_price = combined_stock_count * wall["cladding_price_per_piece_eur"]
-        allowance_price = allowance_stock_count * wall["cladding_price_per_piece_eur"]
+        cuts = self.internal_cladding_cut_lengths + self.external_cladding_cut_lengths
+        packs = {pack["length"]: pack for pack in wall["cladding_stock"]}
+        cost = 0.0
+        board = f"{wall['cladding_board_width']:g} x {wall['internal_cladding_thickness']:g} mm"
+        for length, count in self.stock_pieces(cuts, sorted(packs)).items():
+            pack = packs[length]
+            order = math.ceil(count * 1.1 / pack["pack_size"] - 1e-9)
+            cost += order * pack["pack_price_eur"]
+            self.quantities.append({"item": f"Spruce/fir profile boards {board}, {length:g} mm", "quantity": order, "unit": f"packs of {pack['pack_size']}", "basis": f"{count} boards from modeled cuts, plus 10% allowance, rounded up to full packs; {wall['cladding_cover_width']:g} mm cover"})
+        self.quantities.append({"item": "Profile boards, estimated cost", "quantity": round(cost, 2), "unit": "EUR", "basis": "Bauhaus prices, December 2026; delivery excluded"})
+        for side, lengths in (("Internal", self.internal_cladding_cut_lengths), ("External", self.external_cladding_cut_lengths)):
+            self.quantities.append({"item": f"{side} profile boards, installed length", "quantity": round(sum(lengths) / 1000, 2), "unit": "lfm", "basis": "Modeled cuts, door boards included, before saw kerf"})
+        self.quantities.append({"item": "Breathable membrane, 10 x 1 m roll", "quantity": 1, "unit": "pieces", "basis": "Three overlapping strips on the back wall, about 7 m; the rest lines the pipe channel"})
         self.quantities.extend(
             [
-                {"item": "Internal Siberian larch Softline 19x90 mm", "quantity": internal_stock_count, "unit": "4000 mm pieces", "basis": "Walls and ceiling; first-fit-decreasing estimate from modeled cuts; 80 mm cover"},
-                {"item": "Internal Siberian larch installed length", "quantity": round(internal_installed_length, 2), "unit": "lfm", "basis": "Modeled wall and ceiling board cuts before saw kerf"},
-                {"item": "External Siberian larch Softline 19x90 mm", "quantity": external_stock_count, "unit": "4000 mm pieces", "basis": "Walls, extended to the masonry behind the sauna; first-fit-decreasing estimate from modeled horizontal cuts; 80 mm cover"},
-                {"item": "External Siberian larch installed length", "quantity": round(external_installed_length, 2), "unit": "lfm", "basis": "Modeled board cuts before saw kerf"},
-                {"item": "Combined Siberian larch optimized purchase", "quantity": combined_stock_count, "unit": "4000 mm pieces", "basis": "Interior and exterior cuts optimized together; no saw kerf or defect allowance"},
-                {"item": "Combined Siberian larch practical order", "quantity": allowance_stock_count, "unit": "4000 mm pieces", "basis": "Combined cutting estimate plus 10% allowance, rounded up"},
-                {"item": "Combined Siberian larch material estimate", "quantity": round(combined_price, 2), "unit": "EUR", "basis": f"{combined_stock_count} pieces at EUR {wall['cladding_price_per_piece_eur']:.2f}; shipping excluded"},
-                {"item": "Combined Siberian larch estimate with allowance", "quantity": round(allowance_price, 2), "unit": "EUR", "basis": f"{allowance_stock_count} pieces at EUR {wall['cladding_price_per_piece_eur']:.2f}; shipping excluded"},
                 {"item": "Wall mineral wool 70 mm", "quantity": round(self.wall_insulation_area / 1_000_000, 2), "unit": "m2", "basis": "Modeled cavity area excluding framing, door, header and blocking; no waste"},
                 {"item": "Ceiling mineral wool 70 mm", "quantity": round(self.ceiling_insulation_area / 1_000_000, 2), "unit": "m2", "basis": "Modeled cavity area between joists; no waste"},
                 {"item": f"Ceiling mineral wool above joists, {self.p['room']['basement_clear_height'] - self.p['room']['interior_height'] - ceiling_build_up(self.p):.0f} mm", "quantity": round(self.ceiling_upper_insulation_area / 1_000_000, 2), "unit": "m2", "basis": "Up to the concrete beside the pipe channel; no waste; thickness follows the estimated room height"},
@@ -1299,15 +1349,17 @@ class ModelBuilder:
         notch_length, notch_y = notch or (0, y_start)
         short_x, short_width = (notch_length if heater_left else 0), width - notch_length
         slat_t, slat_w, gap = bench["slat_thickness"], bench["slat_width"], bench["slat_gap"]
-        boarded_depth = board_count * slat_w + max(0, board_count - 1) * gap
-        if boarded_depth > depth:
-            raise ValueError(f"{tier} bench boards need {boarded_depth} mm but bench depth is only {depth} mm")
-        section = f"{int(slat_t)}x{int(slat_w)}"
+        # The rearmost board is sawn narrower where full boards would be deeper than the bench.
+        last_width = min(slat_w, depth - (board_count - 1) * (slat_w + gap))
+        if last_width < 40:
+            raise ValueError(f"{tier} bench leaves only {last_width} mm for its rearmost board; use fewer boards")
         board_notes = f"Aspen; cut from {bench['board_stock_length']} mm stock; {int(gap)} mm gaps"
         for index in range(board_count):
             y = y_start + index * (slat_w + gap)
             board_x, board_length = (short_x, short_width) if y < notch_y else (0, width)
-            self.add_box("Benches", f"{tier} bench top board {index + 1:02d}", (board_x, y, height - slat_t), (board_length, slat_w, slat_t), category=f"{tier} bench top board", material="Aspen", color="bench", cut_length=board_length, section=section, notes=board_notes, count_in_cutlist=True)
+            board_w = last_width if index == board_count - 1 else slat_w
+            section = f"{slat_t:g}x{board_w:g}"
+            self.add_box("Benches", f"{tier} bench top board {index + 1:02d}", (board_x, y, height - slat_t), (board_length, board_w, slat_t), category=f"{tier} bench top board", material="Aspen", color="bench", cut_length=board_length, section=section, notes=board_notes, count_in_cutlist=True)
 
         fw, fd = bench["frame_width"], bench["frame_depth"]
         frame_z = height - slat_t - fd
@@ -1346,7 +1398,8 @@ class ModelBuilder:
         support_width = wall["internal_batten_width"]
         support_section = f"{int(support_depth)}x{int(support_width)}"
         support_notes = "Align with rear-wall framing; attachment and vapour-barrier sealing detail pending"
-        for index, x in enumerate(self.stud_positions(width, support_width, wall["stud_spacing"]), start=1):
+        for index, stud in enumerate(self.back_stud_positions(), start=1):
+            x = min(max(0, stud + (wall["stud_width"] - support_width) / 2), width - support_width)
             self.add_box("Benches", f"Backrest support {index:02d}", (x, depth - support_depth, bottom_z), (support_width, support_depth, backrest_height), category="Backrest support", material="Structural softwood", color="bench", cut_length=backrest_height, section=support_section, notes=support_notes, count_in_cutlist=True)
 
         board_y = depth - support_depth - board_t
@@ -1522,17 +1575,20 @@ class ModelBuilder:
         ceiling_top = room["interior_height"] + wall["internal_cladding_thickness"] + wall["internal_batten_depth"] + wall["insulation_depth"]
         remaining = room["basement_clear_height"] - ceiling_top
         self.quantities.append({"item": "Clear internal volume", "quantity": round(room["interior_width"] * room["interior_depth"] * room["interior_height"] / 1_000_000_000, 2), "unit": "m3", "basis": "Before benches and heater"})
-        self.quantities.append({"item": "Space between ceiling build-up and concrete", "quantity": round(remaining, 1), "unit": "mm", "basis": "Above the sauna ceiling build-up; contains wool, cladding uprights and water pipes"})
+        self.quantities.append({"item": "Space between ceiling build-up and concrete", "quantity": round(remaining, 1), "unit": "mm", "basis": "Above the sauna ceiling build-up; contains ceiling plates and water pipes"})
 
+        plate_bottom = ceiling_plate_underside(self.p)
         derived_outer_width = room["interior_width"] + 2 * wall_build_up(self.p)
         derived_outer_depth = room["interior_depth"] + 2 * wall_build_up(self.p)
+        opening, post = self.pipe_opening(), self.hinge_post_position()
+        clear_of_pipes = opening is None or post + wall["stud_width"] <= opening[0] or post >= opening[1]
         self.checks.append(
             {
-                "check": "Freestanding frame",
-                "status": "PENDING",
-                "value": f"frame ends {self.p['ceiling']['gap_to_concrete']:.0f} mm below the concrete; diagonal braces: {', '.join(self.braces).lower()}",
-                "requirement": "Stands without fixings to the room; the ceiling carries sideways forces from the front wall to the braced walls",
-                "notes": "Joints between walls, top plates and joists are not designed",
+                "check": "Door hinge post runs full height",
+                "status": "PASS" if clear_of_pipes else "REVIEW",
+                "value": f"hinge post at {post:.0f} to {post + wall['stud_width']:.0f} mm" + (f"; pipe opening {opening[0]:.0f} to {opening[1]:.0f} mm" if opening else ""),
+                "requirement": "At least one door post on the hinge side must reach the ceiling plate beside the pipes",
+                "notes": "Shift the door with door.offset_from_centre once the pipes are measured",
             }
         )
         self.checks.append(
@@ -1546,11 +1602,11 @@ class ModelBuilder:
         )
         self.checks.append(
             {
-                "check": "Ceiling joists clear of the concrete",
-                "status": "PASS" if ceiling_top <= frame_top(self.p) else "FAIL",
-                "value": f"joist top {ceiling_top:.1f} mm; concrete {room['basement_clear_height']:.1f} mm",
-                "requirement": f"At least {self.p['ceiling']['gap_to_concrete']:.0f} mm below the concrete",
-                "notes": f"{remaining:.0f} mm between ceiling joists and concrete",
+                "check": "Ceiling build-up to ceiling-plate underside",
+                "status": "PASS" if ceiling_top <= plate_bottom else "FAIL",
+                "value": f"finish top {ceiling_top:.1f} mm; plate underside {plate_bottom:.1f} mm",
+                "requirement": "Ceiling build-up must not extend above the ceiling-plate underside",
+                "notes": f"{plate_bottom - ceiling_top:.0f} mm between ceiling build-up and ceiling-plate underside",
             }
         )
         self.checks.append(
@@ -1567,7 +1623,7 @@ class ModelBuilder:
         spacing = self.p["wall"]["stud_spacing"]
         widest = {
             "front": max(end - start for start, end in self.clear_bays(width, sw, self.front_stud_positions()) if not math.isclose(start, door["x"])),
-            "back": max(end - start for start, end in self.clear_bays(width, sw, self.stud_positions(width, sw, spacing))),
+            "back": max(end - start for start, end in self.clear_bays(width, sw, self.back_stud_positions())),
             **{side: max(end - start for start, end in self.clear_bays(depth, sw, self.side_stud_positions(side))) for side in ("left", "right")},
         }
         self.checks.append(
@@ -1615,7 +1671,7 @@ class ModelBuilder:
         pivot = App.Vector(opening_start + opening_end - axis_x if hinge_left else axis_x, axis_y, 0)
         turn = App.Placement(App.Vector(), App.Rotation(App.Vector(0, 0, 1), door["open_angle"] * (-1 if hinge_left else 1)), pivot)
         mass = 0.0
-        densities = {"Tempered safety glass": 2500, "Siberian larch": 600, "Structural softwood": 450, "Mineral wool": 40}
+        densities = {"Tempered safety glass": 2500, "Spruce": 450, "Structural softwood": 450, "Mineral wool": 40}
 
         def add(name, x, y, z, *, moves=True, **properties):
             nonlocal mass
@@ -1645,7 +1701,7 @@ class ModelBuilder:
 
         strip = door["edge_strip_width"]
         field_x, field_z = (core_x[0] + strip, core_x[1] - strip), (core_z[0] + strip, core_z[1] - strip)
-        strips = {"category": "Door edge strip", "material": "Siberian larch", "color": "cladding_inside", "section": f"{int(inner)}x{int(strip)}", "notes": "Flat face for the door seal, flush with the inner boards", "count_in_cutlist": True}
+        strips = {"category": "Door edge strip", "material": "Spruce", "color": "cladding_inside", "section": f"{inner:g}x{strip:g}", "notes": "Flat face for the door seal, flush with the inner boards", "count_in_cutlist": True}
         inner_faces = (inner_y, inner_y + inner)
         for name, x in (("latch side", (core_x[0], field_x[0])), ("hinge side", (field_x[1], core_x[1]))):
             add(f"Door edge strip {name}", x, inner_faces, core_z, cut_length=core_z[1] - core_z[0], **strips)
@@ -1663,8 +1719,8 @@ class ModelBuilder:
             while first + course * cover < z_range[1]:
                 z = (max(z_range[0], first + course * cover), min(z_range[1], first + (course + 1) * cover))
                 number, course = number + 1, course + 1
-                label = f"Door {side} larch board {number:02d}"
-                style = {"category": "Door cladding board", "material": "Siberian larch", "color": color, "section": f"{int(y[1] - y[0])}x{int(wall['cladding_board_width'])}"}
+                label = f"Door {side} board {number:02d}"
+                style = {"category": "Door cladding board", "material": "Spruce", "color": color, "section": f"{y[1] - y[0]:g}x{wall['cladding_board_width']:g}"}
                 beside = (("left of window", (x[0], hole[0])), ("right of window", (hole[1], x[1])))
                 if hole[2] <= z[0] and z[1] <= hole[3]:
                     for suffix, part in beside:
@@ -1729,7 +1785,7 @@ class ModelBuilder:
         add("Door window glass", pane[:2], glass_y, pane[2:], category="Door glass", material="Tempered safety glass", color="room_window", notes="ESG; order to size, it cannot be cut later; bed in heat-resistant silicone tape")
         bead_y = (glass_y[1] + window["glass_seal"], inner_y + inner)
         bead = visible[0] - rebate[0]
-        beads = {"category": "Glazing bead", "material": "Siberian larch", "color": "cladding_inside", "section": f"{bead:.0f}x{bead_y[1] - bead_y[0]:.0f}", "notes": "Screwed from inside so that the glass can be replaced", "count_in_cutlist": True}
+        beads = {"category": "Glazing bead", "material": "Spruce", "color": "cladding_inside", "section": f"{bead:.0f}x{bead_y[1] - bead_y[0]:.0f}", "notes": "Screwed from inside so that the glass can be replaced", "count_in_cutlist": True}
         for name, x in (("latch side", (rebate[0], visible[0])), ("hinge side", (visible[1], rebate[1]))):
             add(f"Door glazing bead {name}", x, bead_y, rebate[2:], cut_length=rebate[3] - rebate[2], **beads)
         for name, z in (("bottom", (rebate[2], visible[2])), ("top", (visible[3], rebate[3]))):
@@ -1746,7 +1802,7 @@ class ModelBuilder:
             rail = (core_z[0], cavity_z[0]) if index == 1 else (cavity_z[1], core_z[1])
             if z - half_width < rail[0] or z + half_width > rail[1]:
                 raise ValueError("Sauna door straps must lie over the top and bottom rails")
-            add(f"Door hinge bar {index}", face_x, (front_y - bar, front_y), (z - half_bar, z + half_bar), category="Door hinge bar", material="Siberian larch", color="cladding_outside", cut_length=face_x[1] - face_x[0], section=f"{bar:g}x{strap['bar_height']:g}", notes="Packs the strap out to the pin; plane to thickness with the hinges in hand", count_in_cutlist=True)
+            add(f"Door hinge bar {index}", face_x, (front_y - bar, front_y), (z - half_bar, z + half_bar), category="Door hinge bar", material="Spruce", color="cladding_outside", cut_length=face_x[1] - face_x[0], section=f"{bar:g}x{strap['bar_height']:g}", notes="Packs the strap out to the pin; plane to thickness with the hinges in hand", count_in_cutlist=True)
             add(f"Door hinge {index} strap", (axis_x + eye / 2 - strap["length"], axis_x), (front_y - bar - strap["thickness"], front_y - bar), (z - half_width, z + half_width), notes="Bolt or screw through the bar and boards into the rail", **steel)
             add_round(f"Door hinge {index} eye", axis_x, axis_y, z - half_width, (0, 0, 1), strap["width"], eye, notes="Lifts off the pin", **steel)
             plate_z = z - strap["plate_below_strap_centre"]
@@ -1804,7 +1860,7 @@ class ModelBuilder:
         if not overlap_start < step + seal["contact_offset"] or step + seal["face_height"] > stop:
             raise ValueError("Sauna door seal does not lie between the door edge and the edge of the stop")
         back_y = nose_y + door["stop_depth"]
-        stops = {"moves": False, "category": "Door stop", "material": "Siberian larch", "color": "cladding_inside"}
+        stops = {"moves": False, "category": "Door stop", "material": "Spruce", "color": "cladding_inside"}
         rubber = {"moves": False, "category": "Door seal", "material": "TPE sauna door seal", "color": "seal", "notes": "Pressed into the groove without glue; profile simplified and drawn compressed"}
         side_z = (wall["floor_gap"], door["height"])
         seal_length = 0.0
@@ -2161,12 +2217,12 @@ class ModelBuilder:
             ("Blocking", "02 Blocking"),
             ("Bracing", "03 Diagonal bracing"),
             ("CeilingFraming", "04 Ceiling framing"),
-            ("TopPlates", "05 Top plates"),
+            ("CeilingPlates", "05 Ceiling plates"),
             ("Insulation", "06 Mineral wool"),
             ("Foil", "07 Aluminium vapour barrier"),
             ("Battens", "08 Internal battens"),
-            ("InternalCladding", "09 Internal Siberian larch cladding"),
-            ("ExternalCladding", "10 External Siberian larch cladding"),
+            ("InternalCladding", "09 Internal cladding"),
+            ("ExternalCladding", "10 External cladding and back membrane"),
             ("Benches", "11 Benches"),
             ("Heater", "12 Heater, sensor and controls"),
             ("HeaterGuard", "13 Heater guard"),
