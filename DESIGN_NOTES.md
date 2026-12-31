@@ -30,9 +30,9 @@ Status: **concept only — not construction-ready**
    upper tier also has a rear-wall ledger. Each supporting block is a full-bay
    nogging fitted between and end-fixed to adjacent studs; blocks are included
    for every stud bay intersected by a ledger.
-   Visible bench timber is 28 x 90 mm heat-treated aspen cut from 2100 mm stock: six upper
-   deck boards, one upper front fascia, four lower deck boards and four backrest
-   boards. All adjacent boards have 12 mm clear gaps. The backrest starts 150 mm
+   Visible bench timber is 28 x 90 mm natural aspen, not heat-treated, cut from
+   2100 mm stock: six upper deck boards, one upper front fascia, four lower deck
+   boards and four backrest boards. All adjacent boards have 12 mm clear gaps. The backrest starts 150 mm
    above the upper bench and is fixed to vertical supports aligned with the rear
    wall framing.
 6. The door sits 22 mm right of centre in the front wall, so that the hinge post

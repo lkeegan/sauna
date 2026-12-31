@@ -92,7 +92,7 @@ committed before a rebuild and reflected back into `parameters.json` or
 - Two tiered benches, the lower one notched around the heater, supported without floor legs on wall ledgers,
   with full-clear-bay blocking end-fixed between studs behind every ledger
 - Bench tops, upper fascia and backrest from fifteen 28 x 90 x 2100 mm
-  heat-treated aspen boards, trimmed to fit and spaced 12 mm apart
+  natural aspen boards, trimmed to fit and spaced 12 mm apart
 - Outward-opening door for the 700 x 1900 mm opening: 44 mm insulated timber
   frame, spruce boards on both faces aligned with the walls, 72 mm thick, on two
   galvanised strap hinges with adjustable pins, with an outside

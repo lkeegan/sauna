@@ -54,8 +54,8 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
-| [Heat-treated aspen bench board 28 x 90 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/thermo-espe-saunabanklatten-28x90-laenge-1800-2100-2400) | 15 | 13.34 | 200.10 | **estimate** | Worked out from EUR 6.35/m on the shop page. No spare; 12 mm gaps |
-| **Subtotal** | | | **200.10** | | |
+| [Natural aspen bench board 28 x 90 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/espenholz-saunabanklatten-28x90-2100-mm) | 15 | 22.59 | 338.85 | shop page | Not the heat-treated version. No spare; 12 mm gaps |
+| **Subtotal** | | | **338.85** | | |
 
 ## Heater
 
@@ -86,7 +86,7 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | Shop | EUR | For |
 |---|---:|---|
 | Bauhaus | 2270.87 | Framing, Boards inside and outside, Insulation, foil and membrane, Screws and fixings |
-| Amilano | 1152.58 | Insulation, foil and membrane, Benches, Heater |
+| Amilano | 1291.33 | Insulation, foil and membrane, Benches, Heater |
 | technischekunststoffe24 | 78.40 | Framing |
 | Spiegel21 | 60.00 | Door |
 | Edinger | 56.34 | Door |
@@ -101,12 +101,12 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | Boards inside and outside | 759.80 |
 | Insulation, foil and membrane | 358.74 |
 | Door | 141.33 |
-| Benches | 200.10 |
+| Benches | 338.85 |
 | Heater | 908.99 |
 | Screws and fixings | 343.80 |
-| **Total** | **3693.18** |
+| **Total** | **3831.93** |
 
-EUR 433.50 of this is estimated.
+EUR 233.40 of this is estimated.
 
 ## Not included
 
