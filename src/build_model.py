@@ -503,6 +503,8 @@ class ModelBuilder:
                 self.add_box("Framing", f"{wall_name} stud pad {index:02d}", xyz, size, category="Stud pad", material="Solid EPDM rubber", color="seal", section=f"{sw:g}x{sd:g}", notes="Solid rubber, 65-80 Shore A, not granulate; screwed to the sealed stud end, heads sunk 5 mm")
                 self.stud_pad_count += 1
             bays = [bay for bay in self.clear_bays(span, sw, positions, reach if along_x else 0) if wall_name != "Front" or not math.isclose(bay[0], door["x"])]
+            if wall_name.lower() == self.p["heater"]["wall"]:  # the air inlet takes the place of this rail
+                bays = [bay for bay in bays if not math.isclose(bay[0], self.heater_stud_positions()[0] + sw)]
             for index, (start, end) in enumerate(bays, start=1):
                 xyz, size = ((start, fixed, stud_z), (end - start, sd, sw)) if along_x else ((fixed, start, stud_z), (sd, end - start, sw))
                 self.add_box("Framing", f"{wall_name} raised bottom rail {index:02d}", xyz, size, category="Raised bottom rail", material="Structural softwood", color="framing", cut_length=end - start, section=section, notes="Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed", count_in_cutlist=True)
@@ -663,8 +665,9 @@ class ModelBuilder:
     def air_openings(self) -> dict[str, tuple[str, float, float, float, float]]:
         """Air openings straight through the walls as (wall, start, end, z start, z end).
 
-        Both stand on the raised bottom rail. The inlet is between the two heater studs, the
-        outlet beside the first stud of the last bay, in the corner opposite the heater.
+        The inlet is between the two heater studs, where the bottom rail is left out so that
+        it fits under the heater. The outlet stands on the bottom rail beside the first stud
+        of the last bay, in the corner opposite the heater.
         """
         wall, vent = self.p["wall"], self.p["ventilation"]
         sw, batten, low = wall["stud_width"], wall["internal_batten_width"], wall["floor_gap"] + wall["stud_width"]
@@ -673,7 +676,7 @@ class ModelBuilder:
         side = "right" if self.heater_corner() == "left" else "left"
         start = self.side_stud_positions(side)[-2] + sw + lap
         return {
-            "inlet": (self.p["heater"]["wall"].capitalize(), mounts[0] + sw + lap, mounts[1] - lap, low, low + vent["inlet_height"]),
+            "inlet": (self.p["heater"]["wall"].capitalize(), mounts[0] + sw + lap, mounts[1] - lap, wall["floor_gap"], wall["floor_gap"] + vent["inlet_height"]),
             "outlet": (side.capitalize(), start, start + vent["outlet_width"], low, low + vent["outlet_height"]),
         }
 
@@ -702,6 +705,7 @@ class ModelBuilder:
         inside, (inner, outer) = wall["internal_cladding_thickness"], self.corner_reach()
         for name, (wall_name, start, end, low, high) in self.air_openings().items():
             pieces = [("upper batten", start, end, high, high + batten), ("lower batten", start, end, wall["floor_gap"], low)]
+            pieces = [piece for piece in pieces if piece[4] > piece[3]]
             if name == "outlet":
                 corner, size = self.wall_box(wall_name, end, end + sw, low, high, inner, outer)
                 self.add_box("Blocking", f"{wall_name} air outlet post", corner, size, category="Nogging", material="Structural softwood", color="blocking", cut_length=high - low, section=f"{int(sw)}x{int(sd)}", notes="Side of the air outlet; stands on the bottom rail", count_in_cutlist=True)
@@ -772,6 +776,9 @@ class ModelBuilder:
             guard_bay, guard_z = self.guard_nogging_bay(), heater["guard"]["lower_nogging_height"]
             if guard_bay:
                 blocks["Front"].append(("heater guard nogging", *guard_bay, guard_z - sw / 2, guard_z + sw / 2, "Backs the lower end of the wall upright of the heater guard"))
+                guard_top = heater["guard"]["height"]
+                if not (row_z < guard_top - sw / 2 and row_z + sw / 2 > heater["guard"]["lower_nogging_height"]):
+                    blocks["Front"].append(("heater guard nogging upper", *guard_bay, guard_top - 2 - sw, guard_top - 2, "Backs the upper end of the wall upright of the heater guard"))
             front_bays = [bay for bay in front_bays if not math.isclose(bay[0], mounts[0] + sw)]
         blocks["Front"].extend((f"nogging {index:02d}", *bay, row_z, row_z + sw, row_notes) for index, bay in enumerate(front_bays, start=1))
         reach = self.corner_reach()[1] - sw

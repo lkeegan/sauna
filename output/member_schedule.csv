@@ -1,11 +1,10 @@
 mark,assembly,category,material,section_mm,cut_length_mm,quantity,notes
 Front raised bottom rail 01,Framing,Raised bottom rail,Structural softwood,44x74,68.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Front raised bottom rail 02,Framing,Raised bottom rail,Structural softwood,44x74,172.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Front raised bottom rail 03,Framing,Raised bottom rail,Structural softwood,44x74,72.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Front raised bottom rail 03,Framing,Raised bottom rail,Structural softwood,44x74,244.2,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Front raised bottom rail 04,Framing,Raised bottom rail,Structural softwood,44x74,244.2,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Front raised bottom rail 05,Framing,Raised bottom rail,Structural softwood,44x74,244.2,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Front raised bottom rail 06,Framing,Raised bottom rail,Structural softwood,44x74,259.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Front raised bottom rail 07,Framing,Raised bottom rail,Structural softwood,44x74,68.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Front raised bottom rail 05,Framing,Raised bottom rail,Structural softwood,44x74,259.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Front raised bottom rail 06,Framing,Raised bottom rail,Structural softwood,44x74,68.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Back raised bottom rail 01,Framing,Raised bottom rail,Structural softwood,44x74,68.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Back raised bottom rail 02,Framing,Raised bottom rail,Structural softwood,44x74,288.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Back raised bottom rail 03,Framing,Raised bottom rail,Structural softwood,44x74,244.2,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
@@ -77,6 +76,7 @@ Upper rear bench ledger full-bay blocking 06,Blocking,Bench ledger blocking,Stru
 Front heater stud block lower,Blocking,Nogging,Structural softwood,44x74,72.0,1,Ties the two heater studs together; screw them together before standing them up
 Front heater stud block upper,Blocking,Nogging,Structural softwood,44x74,72.0,1,Ties the two heater studs together; screw them together before standing them up
 Front heater guard nogging,Blocking,Nogging,Structural softwood,44x74,244.2,1,Backs the lower end of the wall upright of the heater guard
+Front heater guard nogging upper,Blocking,Nogging,Structural softwood,44x74,244.2,1,Backs the upper end of the wall upright of the heater guard
 Front nogging 01,Blocking,Nogging,Structural softwood,44x74,172.5,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
 Front nogging 02,Blocking,Nogging,Structural softwood,44x74,244.2,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
 Front nogging 03,Blocking,Nogging,Structural softwood,44x74,244.2,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
@@ -92,7 +92,6 @@ Right nogging 01,Blocking,Nogging,Structural softwood,44x74,370.5,1,Continues th
 Right nogging 02,Blocking,Nogging,Structural softwood,44x74,331.5,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
 Right air outlet head,Blocking,Nogging,Structural softwood,44x74,370.5,1,Top of the air outlet
 Air inlet upper batten,Battens,Internal batten,Softwood,24x48,68.0,1,Closes the batten gap round the air opening; tape the foil to the wooden frame
-Air inlet lower batten,Battens,Internal batten,Softwood,24x48,68.0,1,Closes the batten gap round the air opening; tape the foil to the wooden frame; rip to 44 mm
 Right air outlet post,Blocking,Nogging,Structural softwood,44x74,100,1,Side of the air outlet; stands on the bottom rail
 Air outlet upper batten,Battens,Internal batten,Softwood,24x48,205.0,1,Closes the batten gap round the air opening; tape the foil to the wooden frame
 Air outlet lower batten,Battens,Internal batten,Softwood,24x48,205.0,1,Closes the batten gap round the air opening; tape the foil to the wooden frame; rip to 44 mm

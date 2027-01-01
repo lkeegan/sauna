@@ -1,8 +1,8 @@
 check,status,value,requirement,notes
 Sauna door,PENDING,72 mm thick; about 30 kg; 640 mm between stops; 613 mm clear when open at 90 degrees; 3.3 mm latch-side swing clearance; 5 mm from door edge to seal line,"Opens outwards by pushing, without a lock or latch that can trap someone; hinges and hinge post rated for the mass","Mass excludes screws, hinges and moisture; hinge pins move the door 15 mm in or out against the seal, not sideways; hinge load rating not published"
 Heater minimum room height,PASS,2018 mm clear,at least 2000 mm,"Harvia Spirit SP60FC, Harvia product page"
-Heater distance to ceiling,PASS,1118 mm,at least 900 mm,"Harvia Spirit SP60FC, Harvia product page"
-Heater distance to floor,PASS,150 mm,100 to 300 mm,"Harvia Spirit SP60FC, Harvia product page"
+Heater distance to ceiling,PASS,1158 mm,at least 900 mm,"Harvia Spirit SP60FC, Harvia product page"
+Heater distance to floor,PASS,110 mm,100 to 300 mm,"Harvia Spirit SP60FC, Harvia product page"
 Heater output for sauna volume,PASS,6.39 m3; 6.60 m3 with door glass,5 to 8 m3,"Harvia Spirit SP60FC, Harvia product page"
 Ventilation through the floor gap,PENDING,"20 mm gap all round: 1182 cm2 in total, 91 cm2 beside the heater","at least 50 cm2 by the heater and 201 cm2 elsewhere, as 80 and 160 mm pipes; 38 m3/h for 6 air changes per hour","Harvia specifies round openings, not a floor gap; confirm with the dealer; airflow is not calculated"
 Framed air openings,PASS,inlet 51 cm2 under the heater; outlet 205 cm2 in the opposite corner,"at least 50 and 201 cm2, as 80 and 160 mm pipes","Harvia manual; keep both open while the heater is on, unless the floor gap proves to be enough"

@@ -21,12 +21,12 @@ Status: **concept only — not construction-ready**
    three studs. A 74 mm wide batten on the side wall overlaps its end stud by
    20 mm and backs the ends of the lining boards. No existing masonry wall is used as part of the
    sauna envelope.
-5. Both benches are on the rear wall. The upper bench is 654 mm deep at 900 mm
+5. Both benches are on the rear wall. The upper bench is 654 mm deep at 1000 mm
    height; 602 mm of it are in front of the backrest. Its front board overhangs the
    frame by 28 mm and covers the upright front trim below it, so the trim adds
    neither depth nor an edge to lie on; round the front edge of this board. The trim
    is sawn to 74 mm, just enough to cover the frame. The rearmost board is only 42
-   mm wide and lies mostly under the backrest. The lower bench is 600 mm deep at 450
+   mm wide and lies mostly under the backrest. The lower bench is 600 mm deep at 550
    mm; its rear 140 mm reach under the upper tier, with about 350 mm of headroom, so
    460 mm are free to sit on. All boards run full width and start 11 mm behind the
    heater guard, which leaves 434 mm of floor in front of the benches.
@@ -55,7 +55,7 @@ Status: **concept only — not construction-ready**
    silicone end cap to keep it waterproof. Have the strip at hand before routing; 1 mm more or less depth changes the length by about 8 mm. Rout after
    assembling the frame, and keep screws out of the path. The strip ends meet at the
    lower corner on the heater side, where the cable goes straight out through the back
-   wall, below 1 m and beside the stud. Seal the foil there. The 40 W power supply and
+   wall, just above 1 m and beside the stud. Seal the foil there. The 40 W power supply and
    the radio controller are out of sight behind the sauna, across the two corner studs
    at about 1.4 m height, above the water pipes, so the 1 m cable of the strip reaches.
    Cut two of the left side boards over the corner stud, so that their last 250 mm can
@@ -65,7 +65,7 @@ Status: **concept only — not construction-ready**
    conduit inside the left wall, on the cool side of the wool: drill the studs about
    30 mm from their outer face, which passes behind the brace, slit the wool to fit
    over the conduit, and photograph the route. Power supply and controller may get no
-   warmer than 40 C. The upper run is above 1 m, where
+   warmer than 40 C. The whole strip is above 1 m, where
    DIN VDE 0100-703 asks for equipment rated for 125 C and cables for 170 C. The strip
    is listed for 110 C, but another page of the shop says 90 C. The electrician has to
    confirm the strip, the cables and all positions.
@@ -118,10 +118,10 @@ Status: **concept only — not construction-ready**
    ceiling, front-to-back. They are clash markers, not surveyed services; their
    route is described in note 16.
 9. The heater is a Harvia Spirit SP60FC (HSP604MFC), 6 kW, mounted on the front wall
-   left of the door, 104 mm from the left wall and 150 mm above the floor. Harvia
+   left of the door, 104 mm from the left wall and 110 mm above the floor. Harvia
    lists it for 5-8 m3; the sauna has 6.4 m3, or 6.6 m3 with Harvia's allowance of
    1.2 m3 per m2 of uninsulated surface for the door glass. Safety distances to
-   timber are 60 mm at the sides and front, 900 mm above, 100-300 mm below. The
+   timber are 60 mm at the sides and front, 900 mm above, 100-300 mm below; keep the 100 mm above the highest tile under it. The
    timber guard stands outside them and must not be higher than the heater. The
    bracket screws need two uprights 116 mm apart: one extra floor-to-ceiling stud in
    the front wall and the regular one beside it, each with a batten in front. The
@@ -151,7 +151,7 @@ Status: **concept only — not construction-ready**
    short heater cable. The 400 V supply is expected from the room opposite the door,
    along the room ceiling beside the insulated pipes, but not in their channel over
    the sauna. It then drops down the front bay of the left wall, between the wool
-   and the outer boards, in conduit, through a hole in the nogging at about 780 mm.
+   and the outer boards, in conduit, through a hole in the nogging at about 880 mm.
    Cables surrounded by wool carry less current, so the electrician has to choose
    the cross-section (the manual asks for at least 5 x 1.5 mm2), the fuse and the
    all-pole isolating switch. The data cable is 5 m and the sensor cable 4 m long;
@@ -173,9 +173,9 @@ Status: **concept only — not construction-ready**
     studs, so that each joist is fixed to a stud at both ends with an angle
     bracket; the one over the door sits on a trimmer between the door posts. The
     outer two joists are screwed to the side wall studs instead. Noggings continue the row of upper bench
-    blocking round the cabin and across the corners at 754-798 mm, except
-    behind the heater. It also backs the heater guard, together with one more
-    nogging at 300 mm height. Two short blocks tie the heater studs
+    blocking round the cabin and across the corners at 854-898 mm, except
+    behind the heater. Two more noggings, at 300 and 776 mm height, back the
+    heater guard. Two short blocks tie the heater studs
     together. Noggings do not brace the frame
     diagonally: one 19 x 74 mm board on each of the back, left and right walls
     does, let 19 mm into the outer faces of the studs, rails and noggings it
@@ -276,15 +276,17 @@ Status: **concept only — not construction-ready**
 25. Two framed air openings follow Harvia's manual (an 80 mm inlet and a 160 mm
     outlet) as rectangles of the same area: 68 x 75 mm between the heater studs,
     under the heater, and 205 x 100 mm at the bottom of the right wall, in the
-    opposite corner under the benches. Both stand on the bottom rail and have wood on
-    all four sides, in the stud layer and in the batten layer, so the foil can be
-    folded in and taped to it. Harvia does not mention floor gaps. Whether the
+    opposite corner under the benches. The inlet starts right above the floor gap:
+    the short bottom rail between the heater studs is left out, because the heater
+    hangs only 110 mm above the floor. The outlet stands on the bottom rail. Both
+    are framed with wood, in the stud layer and in the batten layer, so the foil can
+    be folded in and taped to it. Harvia does not mention floor gaps. Whether the
     openings, the floor gap or both are needed is decided in use: sliding plywood
     covers can close the openings, and a removable strip of wood screwed to the
     outside along the floor can reduce or close the gap. Never close both while the
     heater is on. The strip may get wet and is meant to be replaced; leave it off
-    behind the sauna, where the gap also airs the pipes. Humid air can reach the cold
-    pipe there, so insulate that pipe. Covers and strip are not modelled.
+    behind the sauna, where the gap also airs the pipes. Humid air can reach the
+    cold pipe there, so insulate that pipe. Covers and strip are not modelled.
 
 ## Measurements needed next
 

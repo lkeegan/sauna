@@ -22,7 +22,6 @@ Internal batten,Softwood,24x48,205.0,1,205.0,Closes the batten gap round the air
 Internal batten,Softwood,24x48,100,1,100,Closes the batten gap round the air opening; tape the foil to the wooden frame
 Internal batten,Softwood,24x48,98,1,98,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Internal batten,Softwood,24x48,68.0,1,68.0,Closes the batten gap round the air opening; tape the foil to the wooden frame
-Internal batten,Softwood,24x48,68.0,1,68.0,Closes the batten gap round the air opening; tape the foil to the wooden frame; rip to 44 mm
 Internal batten,Softwood,24x74,1978,4,7912,Ends kept clear for cavity drainage and drying; align wall battens with framing
 External cladding board,Spruce,14x121,2296,3,6888,Spruce/fir tongue-and-groove; 121 mm overall / 111 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile
 External cladding board,Spruce,14x121,2296,1,2296,Spruce/fir tongue-and-groove; 121 mm overall / 111 mm cover; horizontal; flat visible-cover geometry omits the tongue-and-groove profile; notch top edge around ceiling pipes
@@ -104,6 +103,7 @@ Nogging,Structural softwood,44x74,259.0,1,259.0,Continues the row of upper bench
 Raised bottom rail,Structural softwood,44x74,259.0,2,518.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Bench ledger blocking,Structural softwood,44x74,244.2,2,488.4,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Nogging,Structural softwood,44x74,244.2,1,244.2,Backs the lower end of the wall upright of the heater guard
+Nogging,Structural softwood,44x74,244.2,1,244.2,Backs the upper end of the wall upright of the heater guard
 Nogging,Structural softwood,44x74,244.2,2,488.4,Continues the row of upper bench blocking round the cabin; keeps the studs straight
 Raised bottom rail,Structural softwood,44x74,244.2,4,976.8,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Nogging,Structural softwood,44x74,172.5,1,172.5,Continues the row of upper bench blocking round the cabin; keeps the studs straight
@@ -111,6 +111,5 @@ Raised bottom rail,Structural softwood,44x74,172.5,1,172.5,"Between the studs ab
 Nogging,Structural softwood,44x74,100,1,100,Side of the air outlet; stands on the bottom rail
 Nogging,Structural softwood,44x74,72.0,2,144.0,Ties the two heater studs together; screw them together before standing them up
 Nogging,Structural softwood,44x74,72.0,1,72.0,Top of the air inlet
-Raised bottom rail,Structural softwood,44x74,72.0,1,72.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Nogging,Structural softwood,44x74,68.0,4,272.0,Ties the corner stud to the stud beside it
 Raised bottom rail,Structural softwood,44x74,68.0,4,272.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
