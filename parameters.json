@@ -243,17 +243,24 @@
     "backrest_clearance_above_upper": 50,
     "backrest_light": {
       "strip_width": 12,
-      "strip_thickness": 5.5,
-      "stock_length": 5000,
-      "power_per_metre": 10,
-      "groove_width": 14,
-      "groove_depth": 15,
-      "recess": 20,
-      "end_gap": 40,
-      "dimmer_size": 80,
-      "dimmer_centre_x": 380,
-      "transformer": [163, 43, 32],
-      "transformer_bottom_height": 1560
+      "strip_thickness": 4,
+      "strip_length": 4667,
+      "power_per_metre": 6.1,
+      "groove_width": 15,
+      "groove_depth": 13,
+      "groove_corner_radius": 20,
+      "recess": 18,
+      "end_gap": 30,
+      "power_supply": [200, 30, 21],
+      "power_supply_watts": 40,
+      "power_supply_bottom_height": 1445,
+      "controller": [150, 46.5, 20],
+      "controller_bottom_height": 1385,
+      "controls_start_x": -100,
+      "cable_length": 1000,
+      "remote_diameter": 70,
+      "remote_thickness": 24,
+      "remote_centre_x": 380
     },
     "frame_width": 44,
     "frame_depth": 74
@@ -301,10 +308,12 @@
     },
     "power_unit": {
       "width": 284,
-      "height": 225,
-      "depth": 80,
-      "centre_x": 240,
-      "bottom_height": 1650
+      "height": 276,
+      "depth": 85,
+      "centre_x": 202,
+      "bottom_height": 80,
+      "max_top_height": 400,
+      "min_heater_distance": 1000
     },
     "control_panel": {
       "width": 94,

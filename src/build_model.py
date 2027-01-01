@@ -776,11 +776,6 @@ class ModelBuilder:
         for wall_name in ("Front", "Back"):
             for side, start, end in (("left", -reach, 0.0), ("right", width, width + reach)):
                 blocks.setdefault(wall_name, []).append((f"{side} corner block", start, end, row_z, row_z + sw, "Ties the corner stud to the stud beside it"))
-        unit = heater["power_unit"]
-        unit_bay = next((bay for bay in front_bays if bay[0] < unit["centre_x"] < bay[1]), None)
-        if unit_bay:
-            top = unit["bottom_height"] + unit["height"]
-            blocks["Front"].append(("power unit nogging", *unit_bay, top - 1.5 * sw, top - sw / 2, "Behind the upper part of the heater power unit; match its screw holes"))
         for side in ("left", "right"):
             pieces = blocks[side.capitalize()] = []
             number = 0
@@ -1552,7 +1547,7 @@ class ModelBuilder:
         shining through the gaps between the boards.
         """
         room, wall, bench = self.p["room"], self.p["wall"], self.p["benches"]
-        light, unit = bench["backrest_light"], self.p["heater"]["power_unit"]
+        light = bench["backrest_light"]
         width, thickness = light["strip_width"], light["strip_thickness"]
         groove = light["groove_depth"]
         count, batten = bench["backrest_board_count"], wall["internal_batten_depth"]
@@ -1573,18 +1568,33 @@ class ModelBuilder:
             ("upper run", (left, strip_y, high), (right - left, width, thickness)),
         ):
             self.add_box("Lighting", f"Backrest light {name}", xyz, size, category="LED strip", material="LED strip", color="light", notes=run)
-        length = 2 * (right - left - thickness + high - low)
-        if length > light["stock_length"]:
-            raise ValueError(f"Backrest light needs {length:.0f} mm of strip, more than one {light['stock_length']} mm roll")
-        self.quantities.append({"item": f"Backrest LED strip, 24 V, from a {light['stock_length'] / 1000:g} m roll", "quantity": round(length / 1000, 2), "unit": "m", "basis": f"Loop round the backrest frame; about {length / 1000 * light['power_per_metre']:.0f} W"})
+        # Along the middle of the strip, with the corners of the groove rounded.
+        radius = light["groove_corner_radius"] + thickness / 2
+        path = 2 * (right - left + high - low) - (8 - 2 * math.pi) * radius
+        length, power = light["strip_length"], light["strip_length"] / 1000 * light["power_per_metre"]
+        if not 10 <= path - length <= 40:
+            raise ValueError(f"Backrest light strip of {length} mm does not suit its groove of {path:.0f} mm")
+        if power > 0.8 * light["power_supply_watts"]:
+            raise ValueError("Backrest light needs a stronger power supply")
+        self.quantities.append({"item": "Backrest LED strip, 24 V RGBWW", "quantity": round(length / 1000, 2), "unit": "m", "basis": f"One piece; the groove round the backrest frame is {path:.0f} mm long; about {power:.0f} W"})
 
         outside, panel = -wall_build_up(self.p), self.p["heater"]["control_panel"]
-        size, knob = light["dimmer_size"], 30
-        notes = "Position provisional, electrician to confirm; wired after the transformer, on the 24 V side"
-        self.add_box("Lighting", "Light dimmer", (light["dimmer_centre_x"] - size / 2, outside - 10, panel["centre_height"] - size / 2), (size, 10, size), category="Light control", material="Control unit", color="sanitary", notes=notes)
-        self.add_cylinder("Lighting", "Light dimmer knob", (light["dimmer_centre_x"], outside - 10, panel["centre_height"]), (0, -1, 0), 15, knob, category="Light control", material="Control unit", color="seal", notes=notes)
-        length_x, height_z, depth_y = light["transformer"]
-        self.add_box("Lighting", "Light transformer", (unit["centre_x"] - length_x / 2, outside - depth_y, light["transformer_bottom_height"]), (length_x, depth_y, height_z), category="Light control", material="Control unit", color="seal", notes="230 V to 24 V, switched by the light output of the Fenix control; position provisional, electrician to confirm")
+        notes = "Position provisional, electrician to confirm; at most 40 C around it"
+        # Both boxes are out of sight behind the sauna; the cable of the strip goes straight through the back wall.
+        start_x, back = light["controls_start_x"], self.corner_reach()[1] + wall["back_membrane_thickness_display"]
+        for name, note in (
+            ("power_supply", "230 V to 24 V, switched by the light output of the Fenix control"),
+            ("controller", "Dims and colours the strip; set it to RGBW; keeps its setting when switched off"),
+        ):
+            length_x, height_z, depth_y = light[name]
+            bottom_height = light[f"{name}_bottom_height"]
+            corner, size = self.wall_box("Back", start_x, start_x + length_x, bottom_height, bottom_height + height_z, back, back + depth_y)
+            self.add_box("Lighting", f"Light {name.replace('_', ' ')}", corner, size, category="Light control", material="Control unit", color="seal", notes=f"{note}. Behind the sauna, reached through a removable piece of the side boards. {notes}")
+        length_x, height_z, _ = light["controller"]
+        reach = room["interior_depth"] + back - strip_y + abs(start_x + length_x / 2 - left) + light["controller_bottom_height"] + height_z / 2 - low
+        if reach > 0.8 * light["cable_length"]:
+            raise ValueError(f"Backrest light controller is {reach:.0f} mm of cable away from the strip; move it closer")
+        self.add_cylinder("Lighting", "Light remote control", (light["remote_centre_x"], outside, panel["centre_height"]), (0, -1, 0), light["remote_thickness"], light["remote_diameter"], category="Light control", material="Control unit", color="seal", notes="Radio remote with two AAA batteries; can be kept anywhere outside the sauna")
 
     def build_benches(self):
         room, bench = self.p["room"], self.p["benches"]
@@ -1647,7 +1657,22 @@ class ModelBuilder:
         self.add_box("Heater", "Heater temperature sensor", *place(offset + width / 2 - sensor["width"] / 2, 0, room["interior_height"] - sensor["ceiling_distance"] - sensor["height"], sensor["width"], sensor["depth"], sensor["height"]), category="Heater control", material="Control unit", color="seal", notes="On the heater centre line, 100 mm below the ceiling; no air inlet within 1000 mm")
         outside = -wall_build_up(self.p)
         unit, panel = heater["power_unit"], heater["control_panel"]
-        self.add_box("Heater", "Heater power unit", (unit["centre_x"] - unit["width"] / 2, outside - unit["depth"], unit["bottom_height"]), (unit["width"], unit["depth"], unit["height"]), category="Heater control", material="Control unit", color="seal", notes="Position provisional, electrician to confirm; cable glands must point down")
+        heater_box = Part.makeBox(*size, App.Vector(*corner))
+        # Inside, low on the back wall under the upper bench, in front of the boxes of the backrest light.
+        corner, size = self.wall_box("Back", unit["centre_x"] - unit["width"] / 2, unit["centre_x"] + unit["width"] / 2, unit["bottom_height"], unit["bottom_height"] + unit["height"], -unit["depth"], 0)
+        unit_box = Part.makeBox(*size, App.Vector(*corner))
+        self.add_box("Heater", "Heater power unit", corner, size, category="Heater control", material="Control unit", color="seal", notes="Only the FX1104XC (11 kW, IPX5) may be inside; cable glands down; screws at most 30 mm long, to stay clear of the foil; electrician to confirm")
+        distance, top_height = heater_box.distToShape(unit_box)[0], unit["bottom_height"] + unit["height"]
+        hits = [o.Label for o in self.solids if o.Assembly in ("Benches", "InternalCladding") and o.Shape.common(unit_box).Volume > 1]
+        self.checks.append(
+            {
+                "check": "Heater power unit inside the sauna",
+                "status": "PASS" if distance >= unit["min_heater_distance"] and top_height <= unit["max_top_height"] and not hits else "FAIL",
+                "value": f"{distance:.0f} mm from the heater; top {top_height:.0f} mm above the floor; " + ("hits " + ", ".join(hits) if hits else "clear of the benches"),
+                "requirement": f"at least {unit['min_heater_distance']} mm from the heater; top at most {unit['max_top_height']} mm above the floor",
+                "notes": "Fenix manual, figure 5; only for the FX1104XC, which is allowed inside",
+            }
+        )
         self.add_box("Heater", "Heater control panel", (panel["centre_x"] - panel["width"] / 2, outside - panel["depth"], panel["centre_height"] - panel["height"] / 2), (panel["width"], panel["depth"], panel["height"]), category="Heater control", material="Control unit", color="seal", notes="Fenix panel, included with the heater")
 
         # The guard is timber, so it hangs completely outside the safety distances. It is
@@ -2431,7 +2456,7 @@ class ModelBuilder:
             ("Heater", "12 Heater, sensor and controls"),
             ("HeaterGuard", "13 Heater guard"),
             ("Door", "14 Sauna door"),
-            ("Lighting", "15 Backrest light and dimmer"),
+            ("Lighting", "15 Backrest light and controls"),
             ("Person", "70 Person for scale"),
             ("BasementRoom", "80 Existing basement room"),
             ("RoomServices", "81 Room fixtures and water pipes"),

@@ -427,20 +427,20 @@ Lower bench cross rail 05,Benches,Bench cross rail,Structural softwood,44x74,498
 Lower left wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,498,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
 Lower right wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,498,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
 Upper bench front fascia,Benches,Upper bench fascia board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock
-Backrest rail lower,Benches,Backrest rail,Structural softwood,24x48,1924,1,"Outer edge grooved 14 x 15 mm for the LED strip, after assembly; round the groove at the frame corners"
-Backrest rail upper,Benches,Backrest rail,Structural softwood,24x48,1924,1,"Outer edge grooved 14 x 15 mm for the LED strip, after assembly; round the groove at the frame corners"
-Backrest support 01,Benches,Backrest support,Structural softwood,24x48,362,1,"Outer edge grooved 14 x 15 mm for the LED strip, after assembly; round the groove at the frame corners"
-Backrest support 02,Benches,Backrest support,Structural softwood,24x48,362,1,"In front of a back wall stud; two 5 x 100 mm screws, through the gaps between the boards into the stud"
-Backrest support 03,Benches,Backrest support,Structural softwood,24x48,362,1,"In front of a back wall stud; two 5 x 100 mm screws, through the gaps between the boards into the stud"
-Backrest support 04,Benches,Backrest support,Structural softwood,24x48,362,1,"In front of a back wall stud; two 5 x 100 mm screws, through the gaps between the boards into the stud"
-Backrest support 05,Benches,Backrest support,Structural softwood,24x48,362,1,"In front of a back wall stud; two 5 x 100 mm screws, through the gaps between the boards into the stud"
-Backrest support 06,Benches,Backrest support,Structural softwood,24x48,362,1,"In front of a back wall stud; two 5 x 100 mm screws, through the gaps between the boards into the stud"
-Backrest support 07,Benches,Backrest support,Structural softwood,24x48,362,1,"Outer edge grooved 14 x 15 mm for the LED strip, after assembly; round the groove at the frame corners"
-Backrest board 01,Benches,Backrest board,Aspen,28x90,1964,1,Aspen; cut from 2100 mm stock; 12 mm gaps
-Backrest board 02,Benches,Backrest board,Aspen,28x90,1964,1,Aspen; cut from 2100 mm stock; 12 mm gaps
-Backrest board 03,Benches,Backrest board,Aspen,28x90,1964,1,Aspen; cut from 2100 mm stock; 12 mm gaps
-Backrest board 04,Benches,Backrest board,Aspen,28x90,1964,1,Aspen; cut from 2100 mm stock; 12 mm gaps
-Backrest board 05,Benches,Backrest board,Aspen,28x90,1964,1,Aspen; cut from 2100 mm stock; 12 mm gaps
+Backrest rail lower,Benches,Backrest rail,Structural softwood,24x48,1948,1,"Outer edge grooved 15 x 13 mm for the LED strip, after assembly; round the groove at the frame corners"
+Backrest rail upper,Benches,Backrest rail,Structural softwood,24x48,1948,1,"Outer edge grooved 15 x 13 mm for the LED strip, after assembly; round the groove at the frame corners"
+Backrest support 01,Benches,Backrest support,Structural softwood,24x48,366,1,"Outer edge grooved 15 x 13 mm for the LED strip, after assembly; round the groove at the frame corners"
+Backrest support 02,Benches,Backrest support,Structural softwood,24x48,366,1,"In front of a back wall stud; two 5 x 100 mm screws, through the gaps between the boards into the stud"
+Backrest support 03,Benches,Backrest support,Structural softwood,24x48,366,1,"In front of a back wall stud; two 5 x 100 mm screws, through the gaps between the boards into the stud"
+Backrest support 04,Benches,Backrest support,Structural softwood,24x48,366,1,"In front of a back wall stud; two 5 x 100 mm screws, through the gaps between the boards into the stud"
+Backrest support 05,Benches,Backrest support,Structural softwood,24x48,366,1,"In front of a back wall stud; two 5 x 100 mm screws, through the gaps between the boards into the stud"
+Backrest support 06,Benches,Backrest support,Structural softwood,24x48,366,1,"In front of a back wall stud; two 5 x 100 mm screws, through the gaps between the boards into the stud"
+Backrest support 07,Benches,Backrest support,Structural softwood,24x48,366,1,"Outer edge grooved 15 x 13 mm for the LED strip, after assembly; round the groove at the frame corners"
+Backrest board 01,Benches,Backrest board,Aspen,28x90,1984,1,Aspen; cut from 2100 mm stock; 12 mm gaps
+Backrest board 02,Benches,Backrest board,Aspen,28x90,1984,1,Aspen; cut from 2100 mm stock; 12 mm gaps
+Backrest board 03,Benches,Backrest board,Aspen,28x90,1984,1,Aspen; cut from 2100 mm stock; 12 mm gaps
+Backrest board 04,Benches,Backrest board,Aspen,28x90,1984,1,Aspen; cut from 2100 mm stock; 12 mm gaps
+Backrest board 05,Benches,Backrest board,Aspen,28x90,1984,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Heater guard corner wall upright,HeaterGuard,Heater guard,Planed spruce,44x44,620,1,Screwed through the lining into the wall behind; choose a piece without knots or resin
 Heater guard outer upright,HeaterGuard,Heater guard,Planed spruce,44x44,620,1,Hangs from the rails; does not touch the floor; choose a piece without knots or resin
 Heater guard door-side wall upright,HeaterGuard,Heater guard,Planed spruce,44x44,620,1,Screwed through lining and batten into two noggings; choose a piece without knots or resin

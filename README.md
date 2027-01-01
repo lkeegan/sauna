@@ -106,7 +106,7 @@ committed before a rebuild and reflected back into `parameters.json` or
   frame, spruce boards on both faces aligned with the walls, 72 mm thick, on two
   galvanised strap hinges with adjustable pins, with an outside
   roller latch, a push-in seal in the door stops and a 300 x 480 mm safety-glass window. `door.open_angle` sets how far open it is drawn.
-- Dimmable LED strip behind the backrest, shining out on all four sides, switched by the heater control
+- Dimmable white and colour LED strip behind the backrest, shining out on all four sides, switched by the heater control
 - Harvia Spirit SP60FC, 6 kW, on the front wall left of the door, with its safety
   distances, wall-hung timber guard, sensor, Fenix panel and power unit
 

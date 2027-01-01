@@ -33,24 +33,34 @@ Status: **concept only — not construction-ready**
    2100 mm stock: seven upper deck boards, one upper front fascia, five lower deck
    boards and five backrest boards. All adjacent boards have 12 mm clear gaps.
    The backrest is 498 mm high, starts 50 mm above the upper bench and stands
-   52 mm off the wall. Its boards stop 40 mm short of each side wall to let the light
+   52 mm off the wall. Its boards stop 30 mm short of each side wall to let the light
    out, and are screwed from behind to a frame of 24 x 48 mm battens: a rail along
    the top and bottom with seven uprights between them. The five middle uprights are in
    front of back wall studs. Two 5 x 100 mm stainless screws in each of these go through
    the lowest and highest gaps between the boards, the lining and the wall batten about
    38 mm into the stud; pre-drill them, and put a patch of butyl or foil tape on the
    foil behind each one.
-   A 24 V LED strip (12 x 5.5 mm, about 4.7 m in one piece, 47 W) lies in a groove 14 mm
-   wide and 15 mm deep round the outer edge of this frame, facing outwards on all four
-   sides, about 30 mm behind the board edges. The groove hides it and keeps light from
-   shining through the gaps between the boards. Rout it after assembling the frame,
-   with rounded corners for the strip, and keep screws out of its path. The strip ends
-   meet at the lower corner on the heater side. The light output of the Fenix control
-   (230 V, 100 W at most) switches a transformer outside; a dimmer that keeps its
-   setting without power sits between transformer and strip, on the 24 V side. The upper
-   run is above 1 m, where DIN VDE 0100-703 asks for equipment rated for 125 C and
-   cables for 170 C. The electrician has to confirm the strip, the cable and all
-   positions.
+   A 24 V RGBWW LED strip (leds24 Heat RGBWW, 12 x 4 mm, 4.667 m in one piece, 28 W)
+   lies in a groove 15 mm wide and 13 mm deep round the outer edge of this frame,
+   facing outwards on all four sides, about 27 mm behind the board edges. The groove
+   hides it and keeps light from shining through the gaps between the boards. The
+   strip is only sold in steps of 166.7 mm, so the frame is sized for it: the groove
+   is about 4.70 m long with 20 mm corner radii. Have the strip at hand before
+   routing; 1 mm more or less depth changes the length by about 8 mm. Rout after
+   assembling the frame, and keep screws out of the path. The strip ends meet at the
+   lower corner on the heater side, where the cable goes straight out through the back
+   wall, below 1 m and beside the stud. Seal the foil there. The 40 W power supply and
+   the radio controller are out of sight behind the sauna, across the two corner studs
+   at about 1.4 m height, above the water pipes, so the 1 m cable of the strip reaches.
+   Cut two of the left side boards over the corner stud, so that their last 250 mm can
+   be unscrewed to reach both. The controller, set to RGBW, dims and colours the light
+   and keeps its setting without power. The light output of the Fenix control (230 V,
+   100 W at most) switches the power supply through a short silicone cable: the Fenix
+   power unit hangs inside on the other side of the same wall. Power supply and
+   controller may get no warmer than 40 C. The upper run is above 1 m, where
+   DIN VDE 0100-703 asks for equipment rated for 125 C and cables for 170 C. The strip
+   is listed for 110 C, but another page of the shop says 90 C. The electrician has to
+   confirm the strip, the cables and all positions.
 6. The door sits 281 mm right of centre in the front wall, about 340 mm from the
    heater guard. The hinge post clears the ceiling pipes by about 260 mm. The door
    opens outward; folded right back it would reach about 280 mm past the corner of
@@ -117,8 +127,16 @@ Status: **concept only — not construction-ready**
    about 340 mm from the door opening and is not a seat; its joints are not designed. Bracket and guard details come from a North American
    Spirit manual, so check them against the manual supplied. The Fenix panel,
    power unit and temperature sensor are included; the sensor goes on the heater
-   centre line 100 mm below the ceiling. Panel and power unit are drawn outside,
-   left of the door; the electrician decides their final position.
+   centre line 100 mm below the ceiling. The panel is drawn outside,
+   left of the door, so that only it and the light remote are on the front wall. The
+   power unit is inside, low on the back wall under the upper bench: 1.13 m from the
+   heater and with its top 356 mm above the floor, against at least 1 m and at most
+   400 mm in the manual. This is allowed for the FX1104XC (11 kW, IPX5) only, not for
+   the FX1704XC, so check the type label. It weighs 1.8 kg: screw it to the lining with
+   screws of at most 30 mm, which stay clear of the foil. Its cover can be reached
+   between the two benches. Use silicone cables rated for 150 C, seal every cable hole
+   in the foil, and do not hose down that corner. The data cable is 5 m and the sensor
+   cable 4 m long. The electrician decides the final positions.
 10. The 24 x 48 mm internal wall battens are shown vertically at no more than
     400 mm centres, as Thermory's sauna panel guide recommends; it allows 600 mm.
     Each has a stud behind it; the short one over the door is backed by the door
@@ -137,8 +155,8 @@ Status: **concept only — not construction-ready**
     outer two joists are screwed to the side wall studs instead. Noggings continue the row of upper bench
     blocking round the cabin and across the corners at 754-798 mm, except
     behind the heater. It also backs the heater guard, together with one more
-    nogging at 300 mm height. The heater power unit hangs outside on the two heater studs, and two short
-    blocks tie the heater studs together. Noggings do not brace the frame
+    nogging at 300 mm height. Two short blocks tie the heater studs
+    together. Noggings do not brace the frame
     diagonally: one 19 x 74 mm board on each of the back, left and right walls
     does, let 19 mm into the outer faces of the studs, rails and noggings it
     crosses. They are cut from 3 m boards, so the one on the back wall ends about

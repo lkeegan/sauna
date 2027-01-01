@@ -61,7 +61,7 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
-| [Harvia Spirit SP60FC, 6 kW, HSP604MFC (Amilano)](https://amilano.de/Saunaofen-Harvia-Spirit-SP60FC-WiFi-mit-Steuerung-Fenix-Wifi-Bedienteil-Core-60-kW) | 1 | 728.99 | 728.99 | shop page | Includes the Fenix control, so no separate FX110 |
+| [Harvia Spirit SP60FC, 6 kW, HSP604MFC (Amilano)](https://amilano.de/Saunaofen-Harvia-Spirit-SP60FC-WiFi-mit-Steuerung-Fenix-Wifi-Bedienteil-Core-60-kW) | 1 | 728.99 | 728.99 | shop page | Ask whether the power unit is the FX1104XC: only that one may be mounted inside. Includes the Fenix control, so no separate FX110 |
 | [Harvia round stones 5-10 cm, 15 kg (Amilano)](https://amilano.de/saunasteine/saunaofensteine-harvia-gerundet-5-10-cm-15-kg) | 4 | 45.00 | 180.00 | shop page | 60 kg; not included with the heater |
 | **Subtotal** | | | **908.99** | | |
 
@@ -69,10 +69,11 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
-| [Sauna LED strip 24 V, 3000 K, 5 m, advertised for 125 C (Lichtdekor)](https://www.lichtdekor.de/led-streifen/sauna-led-streifen/led-streifen-fuer-sauna-warmweiss-5m/) | 1 | 161.85 | 161.85 | shop page | Without transformer and remote dimmer. Ask for the data sheet and the rating of the cable; the electrician has to approve it |
-| [Transformer 24 V, 60 W, Mean Well LPV-60-24 (Longlife LED)](https://blog.longlife-led.de/sauna-led-beleuchtung/310/) | 1 | 17.95 | 17.95 | shop page | The strip needs about 47 W |
-| [Wall dimmer with knob, 24 V, keeps its setting (LED-Konzept)](https://www.led-konzept.de/LED-Wand-Dimmer-mir-Drehrad) | 1 | 39.90 | 39.90 | search result | Between transformer and strip, outside the sauna |
-| **Subtotal** | | | **219.70** | | |
+| [Sauna LED strip Heat RGBWW 24 V, 466.7 cm, with 1 m cable (leds24)](https://www.leds24.com/24v-wasserfester-sauna-led-streifen-rgbww-ip68-30-leds-je-meter-alle-16-7-cm-teilbar-83-3-cm-25-leds-5-watt-281-lumen/XWS-06-N-005) | 1 | 100.45 | 100.45 | shop page | Choose 466.7 cm, not 483.3 cm. Strip EUR 98.00, worked out from the price of 483.3 cm, and cable EUR 2.45. Ask whether it is rated for 110 or 90 C; the electrician has to approve it |
+| [Power supply Power Core Aqua 24 V, 40 W, IP67 (leds24)](https://www.leds24.com/LED-Netzteil-fuer-Aussenbereich-24V-DC-167A-40Watt-wasserfest-IP67) | 1 | 19.95 | 19.95 | shop page | The strip needs 28 W; behind the sauna, beside the controller |
+| [Controller and remote Synx Set Felix Aqua 5K (leds24)](https://www.leds24.com/led-funk-controller-set-1-zone-5-kanal-rgb-cct-fernbedienung-2-4-ghz-ip66-wasserfest-schwarz) | 1 | 33.90 | 33.90 | shop page | Set it to RGBW; behind the sauna, within reach of the 1 m cable; needs two AAA batteries |
+| Silicone cable 3 x 1.5 mm2, 2 m | 1 | 8.00 | 8.00 | **estimate** | From the Fenix power unit through the back wall to the light power supply; electrician to choose and connect |
+| **Subtotal** | | | **162.30** | | |
 
 ## Screws and fixings
 
@@ -99,14 +100,12 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 |---|---:|---|
 | Bauhaus | 2303.68 | Framing, Boards inside and outside, Insulation, foil and membrane, Screws and fixings |
 | Amilano | 1398.85 | Insulation, foil and membrane, Benches, Heater |
-| Lichtdekor | 161.85 | Backrest light |
+| leds24 | 154.30 | Backrest light |
 | technischekunststoffe24 | 81.20 | Framing |
-| Not chosen yet | 70.00 | Screws and fixings |
+| Not chosen yet | 78.00 | Backrest light, Screws and fixings |
 | Spiegel21 | 60.00 | Door |
 | Edinger | 56.34 | Door |
-| LED-Konzept | 39.90 | Backrest light |
 | HAUS&DACH | 24.99 | Door |
-| Longlife LED | 17.95 | Backrest light |
 
 ## Total
 
@@ -118,11 +117,11 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | Door | 141.33 |
 | Benches | 446.37 |
 | Heater | 908.99 |
-| Backrest light | 219.70 |
+| Backrest light | 162.30 |
 | Screws and fixings | 393.80 |
-| **Total** | **4214.76** |
+| **Total** | **4157.36** |
 
-EUR 286.20 of this is estimated.
+EUR 294.20 of this is estimated.
 
 ## Not included
 
