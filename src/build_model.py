@@ -755,6 +755,19 @@ class ModelBuilder:
             return None
         return next(bay for bay in self.clear_bays(self.p["room"]["interior_width"], sw, self.front_stud_positions()) if bay[0] <= x <= bay[1])
 
+    def step_layout(self) -> tuple[str, float, float, float, float]:
+        """Side wall that carries the step to the lower bench, its depth range, and the height range of its wall ledger."""
+        bench, door = self.p["benches"], self.p["door"]
+        step, width = bench["step"], self.p["room"]["interior_width"]
+        side = "right" if self.heater_corner() == "left" else "left"
+        end = self.lower_bench_front() - step["gap_to_bench"]
+        start = end - step["board_count"] * (bench["slat_width"] + bench["slat_gap"]) + bench["slat_gap"]
+        free = width - door["x"] - door["width"] if side == "right" else door["x"]
+        if start < 0 or step["width"] > free:
+            raise ValueError("The step does not fit in the corner beside the door")
+        ledger_z = step["height"] - bench["slat_thickness"] - bench["frame_depth"] - bench["frame_width"]
+        return side, start, end, ledger_z, ledger_z + bench["frame_width"]
+
     def noggings(self) -> dict[str, list[tuple[str, float, float, float, float, str]]]:
         """Blocks between studs, besides the bench blocking, as (label, start, end, z start, z end, notes)."""
         room, wall, door, bench, heater = self.p["room"], self.p["wall"], self.p["door"], self.p["benches"], self.p["heater"]
@@ -794,6 +807,10 @@ class ModelBuilder:
                 elif end <= depth - bench["upper_depth"]:
                     number += 1
                     pieces.append((f"nogging {number:02d}", start, end, row_z, row_z + sw, row_notes))
+        step_side, step_start, step_end, low, high = self.step_layout()
+        for start, end in self.clear_bays(depth, sw, self.side_stud_positions(step_side)):
+            if min(end, step_end) - max(start, step_start) > sw:
+                blocks[step_side.capitalize()].append(("step nogging", start, end, low, high, "Backs the wall ledger of the step"))
         for name, (wall_name, start, end, _, high) in self.air_openings().items():
             bays = self.clear_bays(width, sw, self.front_stud_positions()) if wall_name == "Front" else self.clear_bays(depth, sw, self.side_stud_positions(wall_name.lower()))
             bay = next(bay for bay in bays if bay[0] <= start and end <= bay[1])
@@ -1613,6 +1630,31 @@ class ModelBuilder:
         if reach > 0.8 * light["cable_length"]:
             raise ValueError(f"Backrest light controller is {reach:.0f} mm of cable away from the strip; move it closer")
         self.add_cylinder("Lighting", "Light remote control", (light["remote_centre_x"], outside, light["remote_centre_height"]), (0, -1, 0), light["remote_thickness"], light["remote_diameter"], category="Light control", material="Control unit", color="seal", notes="Radio remote with two AAA batteries; needs no cable, screwed to the boards below the Fenix panel")
+
+    def build_step(self):
+        """Short third bench as a step: one side on a wall ledger, the other on two legs."""
+        bench, width = self.p["benches"], self.p["room"]["interior_width"]
+        step, pad = bench["step"], self.p["wall"]["floor_gap"]
+        side, start, end, ledger_z, frame_z = self.step_layout()
+        slat_t, slat_w, gap = bench["slat_thickness"], bench["slat_width"], bench["slat_gap"]
+        fw, fd, length, depth = bench["frame_width"], bench["frame_depth"], step["width"], end - start
+        x = width - length if side == "right" else 0
+        wall_x, free_x = (width - fw, x) if side == "right" else (0, length - fw)
+        section = f"{fw:g}x{fd:g}"
+        for index in range(step["board_count"]):
+            self.add_box("Benches", f"Step top board {index + 1:02d}", (x, start + index * (slat_w + gap), step["height"] - slat_t), (length, slat_w, slat_t), category="Step top board", material="Aspen", color="bench", cut_length=length, section=f"{slat_t:g}x{slat_w:g}", notes="Screwed from below; round the edges", count_in_cutlist=True)
+        timber = {"material": "Structural softwood", "color": "bench", "section": section, "count_in_cutlist": True}
+        for name, y in (("front", start), ("rear", end - fw)):
+            self.add_box("Benches", f"Step {name} rail", (x, y, frame_z), (length, fw, fd), category="Step rail", cut_length=length, **timber)
+        for name, rail_x in (("wall-side", wall_x), ("free", free_x)):
+            self.add_box("Benches", f"Step {name} cross rail", (rail_x, start + fw, frame_z), (fw, depth - 2 * fw, fd), category="Step cross rail", cut_length=depth - 2 * fw, **timber)
+        self.add_box("Benches", "Step wall ledger", (width - fd if side == "right" else 0, start, ledger_z), (fd, depth, fw), category="Bench wall ledger", cut_length=depth, notes="Fix through the lining into the nogging and the stud behind it", **timber)
+        for name, y in (("front", start), ("rear", end - fd)):
+            self.add_box("Benches", f"Step {name} leg", (free_x, y, pad), (fw, fd, frame_z - pad), category="Step leg", cut_length=frame_z - pad, notes="Trim to the floor; seal the lower end", **timber)
+            self.add_box("Benches", f"Step {name} leg pad", (free_x, y, 0), (fw, fd, pad), category="Step leg pad", material="Solid EPDM rubber", color="seal", section=section, notes="As under the studs")
+        boards = self.stock_pieces([length] * step["board_count"], [bench["board_stock_length"]])
+        self.quantities.append({"item": "Aspen bench boards for the step", "quantity": sum(boards.values()), "unit": "pieces", "basis": f"{step['board_count']} boards of {length:g} mm"})
+        self.quantities.append({"item": "Solid EPDM rubber pads for the step legs", "quantity": 2, "unit": "pieces", "basis": "Same size as the stud pads"})
 
     def build_benches(self):
         room, bench = self.p["room"], self.p["benches"]
@@ -2487,6 +2529,7 @@ class ModelBuilder:
         self.build_braces()
         self.build_envelope()
         self.build_benches()
+        self.build_step()
         self.build_heater()
         self.check_ventilation()
         self.build_person()

@@ -100,6 +100,8 @@ committed before a rebuild and reflected back into `parameters.json` or
 - `SHOPPING_LIST.md` lists products, prices and shops
 - Two tiered benches, supported without floor legs on wall ledgers,
   with full-clear-bay blocking end-fixed between studs behind every ledger
+- A step to the lower bench in the corner beside the door, built like a short bench
+  with a wall ledger and two legs
 - Bench tops, upper fascia and backrest from eighteen 28 x 90 x 2100 mm
   natural aspen boards, trimmed to fit and spaced 12 mm apart
 - Outward-opening door for the 700 x 1900 mm opening: 44 mm insulated timber

@@ -34,6 +34,10 @@ Status: **concept only — not construction-ready**
    upper tier also has a rear-wall ledger. Each supporting block is a full-bay
    nogging fitted between and end-fixed to adjacent studs; blocks are included
    for every stud bay intersected by a ledger.
+   A step halves the 550 mm up to the lower bench: a short third bench, 380 x 396 mm
+   and 275 mm high, in the corner beside the door and away from the heater. It is built
+   like the others, with a ledger on the right wall and two legs on rubber pads at its
+   free side; trim the legs to the sloping floor. It leaves the door opening clear.
    Visible bench timber is 28 x 90 mm natural aspen, not heat-treated, cut from
    2100 mm stock: six upper deck boards, one upper front trim, six lower deck
    boards and five backrest boards, plus the narrow rear board of the upper bench. All adjacent boards have 12 mm clear gaps.

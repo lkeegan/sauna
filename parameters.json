@@ -242,6 +242,12 @@
     "lower_board_count": 6,
     "backrest_board_count": 5,
     "backrest_clearance_above_upper": 50,
+    "step": {
+      "height": 275,
+      "width": 380,
+      "board_count": 4,
+      "gap_to_bench": 12
+    },
     "backrest_light": {
       "strip_width": 12,
       "strip_thickness": 4,

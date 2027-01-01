@@ -10,7 +10,7 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
 | [Planed timber 44 x 74 mm, 2 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746870) | 8 | 11.50 | 92.00 | search result | The three lengths together cover the cutting list with the least waste; pick straight pieces |
-| [Planed timber 44 x 74 mm, 2.5 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20829072) | 14 | 14.23 | 199.22 | search result | 13 + 1 spare; some listings say EUR 13.63 |
+| [Planed timber 44 x 74 mm, 2.5 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20829072) | 14 | 14.23 | 199.22 | search result | No spare; some listings say EUR 13.63 |
 | [Planed timber 44 x 74 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746889) | 27 | 17.25 | 465.75 | search result | 26 + 1 spare; was once shown out of stock. Without it: 9 of 2 m and 45 of 2.5 m, plus spares |
 | [Bracing board 19 x 74 mm, 3 m (Bauhaus)](https://www.bauhaus.info/bretter-dielen/glattkantbrett/p/20746205) | 4 | 6.30 | 25.20 | search result | 3 braces; the fourth gives the hinge bars |
 | [Batten 24 x 48 mm, 2 m, rough-sawn (Bauhaus)](https://www.bauhaus.info/latten-rahmen/fita-latten-saeger24-x-48-mm-200-m/p/14416236) | 22 | 1.68 | 36.96 | search result | 20 wall battens + 2 spare |
@@ -18,7 +18,7 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | [Batten 24 x 74 mm, 2 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz-latte/p/20746791) | 4 | 5.90 | 23.60 | search result | Wide battens in the corners |
 | [Timber 44 x 44 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746861) | 2 | 11.70 | 23.40 | search result | Rails around the door window, part of the bottom door rail, and the three uprights of the heater guard (pick pieces without knots for those) |
 | [Timber 34 x 54 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746852) | 2 | 8.85 | 17.70 | search result | Door stops, cut down to 30 x 45 mm |
-| [EPDM rubber cut to 44 x 74 x 10 mm (technischekunststoffe24)](https://technischekunststoffe24.de/elastomere/epdm-gummiplatten/) | 58 | 1.40 | 81.20 | **estimate** | 29 pads of two layers; earlier estimate EUR 50-70 |
+| [EPDM rubber cut to 44 x 74 x 10 mm (technischekunststoffe24)](https://technischekunststoffe24.de/elastomere/epdm-gummiplatten/) | 62 | 1.40 | 86.80 | **estimate** | 29 stud pads and 2 for the legs of the step, two layers each; earlier estimate EUR 50-70 |
 | **Subtotal** | | | **986.03** | | |
 
 ## Boards inside and outside
@@ -53,7 +53,7 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
-| [Natural aspen bench board 28 x 90 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/espenholz-saunabanklatten-28x90-2100-mm) | 20 | 22.59 | 451.80 | shop page | Not the heat-treated version. 18 for the benches and backrest, 2 to saw lengthwise into the rails of the heater guard and the narrow rear board of the upper bench; make these last, so that the 2 boards are spares until then |
+| [Natural aspen bench board 28 x 90 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/espenholz-saunabanklatten-28x90-2100-mm) | 21 | 22.59 | 474.39 | shop page | Not the heat-treated version. 18 for the benches and backrest, 1 for the step, 2 to saw lengthwise into the rails of the heater guard and the narrow rear board of the upper bench; make these last, so that the 2 boards are spares until then |
 | **Subtotal** | | | **451.80** | | |
 
 ## Heater
@@ -98,9 +98,9 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | Shop | EUR | For |
 |---|---:|---|
 | Bauhaus | 2315.68 | Framing, Boards inside and outside, Insulation, foil and membrane, Backrest light, Screws and fixings |
-| Amilano | 1404.28 | Insulation, foil and membrane, Benches, Heater |
+| Amilano | 1426.87 | Insulation, foil and membrane, Benches, Heater |
 | leds24 | 154.30 | Backrest light |
-| technischekunststoffe24 | 81.20 | Framing |
+| technischekunststoffe24 | 86.80 | Framing |
 | Not chosen yet | 70.00 | Screws and fixings |
 | Spiegel21 | 60.00 | Door |
 | Edinger | 56.34 | Door |
@@ -110,17 +110,17 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Group | EUR |
 |---|---:|
-| Framing | 986.03 |
+| Framing | 991.63 |
 | Boards inside and outside | 759.80 |
 | Insulation, foil and membrane | 358.74 |
 | Door | 141.33 |
-| Benches | 451.80 |
+| Benches | 474.39 |
 | Heater | 908.99 |
 | Backrest light | 166.30 |
 | Screws and fixings | 393.80 |
-| **Total** | **4166.79** |
+| **Total** | **4194.98** |
 
-EUR 298.20 of this is estimated.
+EUR 303.80 of this is estimated.
 
 ## Not included
 

@@ -90,6 +90,7 @@ Left nogging 01,Blocking,Nogging,Structural softwood,44x74,345.0,1,Continues the
 Left nogging 02,Blocking,Nogging,Structural softwood,44x74,340.0,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
 Right nogging 01,Blocking,Nogging,Structural softwood,44x74,370.5,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
 Right nogging 02,Blocking,Nogging,Structural softwood,44x74,331.5,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Right step nogging,Blocking,Nogging,Structural softwood,44x74,370.5,1,Backs the wall ledger of the step
 Right air outlet head,Blocking,Nogging,Structural softwood,44x74,370.5,1,Top of the air outlet
 Air inlet upper batten,Battens,Internal batten,Softwood,24x48,68.0,1,Closes the batten gap round the air opening; tape the foil to the wooden frame
 Right air outlet post,Blocking,Nogging,Structural softwood,44x74,100,1,Side of the air outlet; stands on the bottom rail
@@ -441,6 +442,17 @@ Backrest board 02,Benches,Backrest board,Aspen,28x90,1894,1,Aspen; cut from 2100
 Backrest board 03,Benches,Backrest board,Aspen,28x90,1894,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Backrest board 04,Benches,Backrest board,Aspen,28x90,1894,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Backrest board 05,Benches,Backrest board,Aspen,28x90,1894,1,Aspen; cut from 2100 mm stock; 12 mm gaps
+Step top board 01,Benches,Step top board,Aspen,28x90,380,1,Screwed from below; round the edges
+Step top board 02,Benches,Step top board,Aspen,28x90,380,1,Screwed from below; round the edges
+Step top board 03,Benches,Step top board,Aspen,28x90,380,1,Screwed from below; round the edges
+Step top board 04,Benches,Step top board,Aspen,28x90,380,1,Screwed from below; round the edges
+Step front rail,Benches,Step rail,Structural softwood,44x74,380,1,
+Step rear rail,Benches,Step rail,Structural softwood,44x74,380,1,
+Step wall-side cross rail,Benches,Step cross rail,Structural softwood,44x74,308,1,
+Step free cross rail,Benches,Step cross rail,Structural softwood,44x74,308,1,
+Step wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,396,1,Fix through the lining into the nogging and the stud behind it
+Step front leg,Benches,Step leg,Structural softwood,44x74,153,1,Trim to the floor; seal the lower end
+Step rear leg,Benches,Step leg,Structural softwood,44x74,153,1,Trim to the floor; seal the lower end
 Heater guard corner wall upright,HeaterGuard,Heater guard,Planed spruce,44x44,620,1,Screwed through lining and batten into the wall stud behind; choose a piece without knots or resin
 Heater guard outer upright,HeaterGuard,Heater guard,Planed spruce,44x44,620,1,Hangs from the rails; does not touch the floor; choose a piece without knots or resin
 Heater guard door-side wall upright,HeaterGuard,Heater guard,Planed spruce,44x44,620,1,Screwed through lining and batten into two noggings; choose a piece without knots or resin
