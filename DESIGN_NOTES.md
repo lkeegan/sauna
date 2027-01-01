@@ -33,20 +33,21 @@ Status: **concept only — not construction-ready**
    2100 mm stock: seven upper deck boards, one upper front fascia, five lower deck
    boards and five backrest boards. All adjacent boards have 12 mm clear gaps.
    The backrest is 498 mm high, starts 50 mm above the upper bench and stands
-   52 mm off the wall. Its boards stop 30 mm short of each side wall to let the light
+   52 mm off the wall. Its boards stop 75 mm short of each side wall to let the light
    out, and are screwed from behind to a frame of 24 x 48 mm battens: a rail along
    the top and bottom with seven uprights between them. The five middle uprights are in
    front of back wall studs. Two 5 x 100 mm stainless screws in each of these go through
    the lowest and highest gaps between the boards, the lining and the wall batten about
    38 mm into the stud; pre-drill them, and put a patch of butyl or foil tape on the
    foil behind each one.
-   A 24 V RGBWW LED strip (leds24 Heat RGBWW, 12 x 4 mm, 4.667 m in one piece, 28 W)
+   A 24 V RGBWW LED strip (leds24 Heat RGBWW, 12 x 4 mm, 4.50 m in one piece, 27 W)
    lies in a groove 15 mm wide and 13 mm deep round the outer edge of this frame,
    facing outwards on all four sides, about 27 mm behind the board edges. The groove
    hides it and keeps light from shining through the gaps between the boards. The
-   strip is only sold in steps of 166.7 mm, so the frame is sized for it: the groove
-   is about 4.70 m long with 20 mm corner radii. Have the strip at hand before
-   routing; 1 mm more or less depth changes the length by about 8 mm. Rout after
+   strip can only be cut every 166.7 mm, so the frame is sized for it: the groove is
+   about 4.52 m long with 20 mm corner radii. The strip was ordered 4.667 m long: cut
+   one section off the end without the cable, at the cut mark, and seal it with a
+   silicone end cap to keep it waterproof. Have the strip at hand before routing; 1 mm more or less depth changes the length by about 8 mm. Rout after
    assembling the frame, and keep screws out of the path. The strip ends meet at the
    lower corner on the heater side, where the cable goes straight out through the back
    wall, below 1 m and beside the stud. Seal the foil there. The 40 W power supply and

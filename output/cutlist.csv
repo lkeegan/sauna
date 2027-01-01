@@ -4,7 +4,7 @@ Heater guard,Aspen,28x42,439,5,2195,102 mm gaps; screwed flat onto the outside o
 Lower bench top board,Aspen,28x90,2044,5,10220,Aspen; cut from 2100 mm stock; 12 mm gaps
 Upper bench fascia board,Aspen,28x90,2044,1,2044,Aspen; cut from 2100 mm stock
 Upper bench top board,Aspen,28x90,2044,7,14308,Aspen; cut from 2100 mm stock; 12 mm gaps
-Backrest board,Aspen,28x90,1984,5,9920,Aspen; cut from 2100 mm stock; 12 mm gaps
+Backrest board,Aspen,28x90,1894,5,9470,Aspen; cut from 2100 mm stock; 12 mm gaps
 Door latch strike,Beech,35x52,45,1,45,"Trial piece with a 25 degree holding ramp; make 20, 25 and 30 degree versions, fix through slotted holes and aim for a 30 to 50 N push from inside"
 Heater guard,Planed spruce,44x44,620,1,620,Screwed through the lining into the wall behind; choose a piece without knots or resin
 Heater guard,Planed spruce,44x44,620,1,620,Hangs from the rails; does not touch the floor; choose a piece without knots or resin
@@ -52,7 +52,7 @@ Door stop,Spruce,30x45,1880,2,3760,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove
 Door stop,Spruce,30x45,640,1,640,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove sideways into the inner corner; fix last, with slotted holes for adjustment towards the door"
 Diagonal brace,Structural softwood,19x74,2980.0,1,2980.0,"One board let into the outer faces; two screws per crossing, four at each end; joints not designed"
 Diagonal brace,Structural softwood,19x74,2774.9,2,5549.8,"One board let into the outer faces; two screws per crossing, four at each end; joints not designed"
-Backrest rail,Structural softwood,24x48,1948,2,3896,"Outer edge grooved 15 x 13 mm for the LED strip, after assembly; round the groove at the frame corners"
+Backrest rail,Structural softwood,24x48,1858,2,3716,"Outer edge grooved 15 x 13 mm for the LED strip, after assembly; round the groove at the frame corners"
 Backrest support,Structural softwood,24x48,366,2,732,"Outer edge grooved 15 x 13 mm for the LED strip, after assembly; round the groove at the frame corners"
 Backrest support,Structural softwood,24x48,366,5,1830,"In front of a back wall stud; two 5 x 100 mm screws, through the gaps between the boards into the stud"
 Door frame member,Structural softwood,44x118,528.0,1,528.0,"Straight, dry timber; joints and bracing against sagging not designed"
