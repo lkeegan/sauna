@@ -53,7 +53,7 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
-| [Natural aspen bench board 28 x 90 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/espenholz-saunabanklatten-28x90-2100-mm) | 20 | 22.59 | 451.80 | shop page | Not the heat-treated version. 18 for the benches and backrest, 2 to saw lengthwise into the rails of the heater guard; make the guard last, so that these 2 are spares until then |
+| [Natural aspen bench board 28 x 90 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/espenholz-saunabanklatten-28x90-2100-mm) | 20 | 22.59 | 451.80 | shop page | Not the heat-treated version. 18 for the benches and backrest, 2 to saw lengthwise into the rails of the heater guard and the narrow rear board of the upper bench; make these last, so that the 2 boards are spares until then |
 | **Subtotal** | | | **451.80** | | |
 
 ## Heater

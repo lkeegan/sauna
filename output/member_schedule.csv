@@ -1,23 +1,23 @@
 mark,assembly,category,material,section_mm,cut_length_mm,quantity,notes
 Front raised bottom rail 01,Framing,Raised bottom rail,Structural softwood,44x74,68.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Front raised bottom rail 02,Framing,Raised bottom rail,Structural softwood,44x74,165.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Front raised bottom rail 02,Framing,Raised bottom rail,Structural softwood,44x74,172.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Front raised bottom rail 03,Framing,Raised bottom rail,Structural softwood,44x74,72.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Front raised bottom rail 04,Framing,Raised bottom rail,Structural softwood,44x74,248.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Front raised bottom rail 05,Framing,Raised bottom rail,Structural softwood,44x74,248.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Front raised bottom rail 04,Framing,Raised bottom rail,Structural softwood,44x74,244.2,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Front raised bottom rail 05,Framing,Raised bottom rail,Structural softwood,44x74,244.2,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Front raised bottom rail 06,Framing,Raised bottom rail,Structural softwood,44x74,259.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Front raised bottom rail 07,Framing,Raised bottom rail,Structural softwood,44x74,68.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Back raised bottom rail 01,Framing,Raised bottom rail,Structural softwood,44x74,68.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Back raised bottom rail 02,Framing,Raised bottom rail,Structural softwood,44x74,281.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Back raised bottom rail 03,Framing,Raised bottom rail,Structural softwood,44x74,248.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Back raised bottom rail 04,Framing,Raised bottom rail,Structural softwood,44x74,248.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Back raised bottom rail 02,Framing,Raised bottom rail,Structural softwood,44x74,288.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Back raised bottom rail 03,Framing,Raised bottom rail,Structural softwood,44x74,244.2,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Back raised bottom rail 04,Framing,Raised bottom rail,Structural softwood,44x74,244.2,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Back raised bottom rail 05,Framing,Raised bottom rail,Structural softwood,44x74,350.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Back raised bottom rail 06,Framing,Raised bottom rail,Structural softwood,44x74,350.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Back raised bottom rail 07,Framing,Raised bottom rail,Structural softwood,44x74,259.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Back raised bottom rail 08,Framing,Raised bottom rail,Structural softwood,44x74,68,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Left raised bottom rail 01,Framing,Raised bottom rail,Structural softwood,44x74,370.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Left raised bottom rail 02,Framing,Raised bottom rail,Structural softwood,44x74,331.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Left raised bottom rail 03,Framing,Raised bottom rail,Structural softwood,44x74,331.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Left raised bottom rail 04,Framing,Raised bottom rail,Structural softwood,44x74,370.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Left raised bottom rail 01,Framing,Raised bottom rail,Structural softwood,44x74,345.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Left raised bottom rail 02,Framing,Raised bottom rail,Structural softwood,44x74,340.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Left raised bottom rail 03,Framing,Raised bottom rail,Structural softwood,44x74,340.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
+Left raised bottom rail 04,Framing,Raised bottom rail,Structural softwood,44x74,379.0,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Right raised bottom rail 01,Framing,Raised bottom rail,Structural softwood,44x74,370.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Right raised bottom rail 02,Framing,Raised bottom rail,Structural softwood,44x74,331.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Right raised bottom rail 03,Framing,Raised bottom rail,Structural softwood,44x74,331.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
@@ -60,34 +60,34 @@ Right stud 02,Framing,Stud,Structural softwood,44x74,2250,1,
 Right stud 03,Framing,Stud,Structural softwood,44x74,2250,1,
 Right stud 04,Framing,Stud,Structural softwood,44x74,2250,1,
 Right stud 05,Framing,Stud,Structural softwood,44x74,2250,1,
-Lower left bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,331.5,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
-Lower left bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,331.5,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
+Lower left bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,340.0,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
+Lower left bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,340.0,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
 Lower right bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,331.5,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
 Lower right bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,331.5,1,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
-Upper left bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,331.5,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Upper left bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,370.5,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Upper left bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,340.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Upper left bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,379.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Upper right bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,331.5,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Upper right bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,370.5,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Upper rear bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,281.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Upper rear bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,248.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Upper rear bench ledger full-bay blocking 03,Blocking,Bench ledger blocking,Structural softwood,44x74,248.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Upper rear bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,288.5,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Upper rear bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,244.2,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Upper rear bench ledger full-bay blocking 03,Blocking,Bench ledger blocking,Structural softwood,44x74,244.2,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Upper rear bench ledger full-bay blocking 04,Blocking,Bench ledger blocking,Structural softwood,44x74,350.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Upper rear bench ledger full-bay blocking 05,Blocking,Bench ledger blocking,Structural softwood,44x74,350.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Upper rear bench ledger full-bay blocking 06,Blocking,Bench ledger blocking,Structural softwood,44x74,259.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Front heater stud block lower,Blocking,Nogging,Structural softwood,44x74,72.0,1,Ties the two heater studs together; screw them together before standing them up
 Front heater stud block upper,Blocking,Nogging,Structural softwood,44x74,72.0,1,Ties the two heater studs together; screw them together before standing them up
-Front heater guard nogging,Blocking,Nogging,Structural softwood,44x74,248.0,1,Backs the lower end of the wall upright of the heater guard
-Front nogging 01,Blocking,Nogging,Structural softwood,44x74,165.0,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
-Front nogging 02,Blocking,Nogging,Structural softwood,44x74,248.0,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
-Front nogging 03,Blocking,Nogging,Structural softwood,44x74,248.0,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Front heater guard nogging,Blocking,Nogging,Structural softwood,44x74,244.2,1,Backs the lower end of the wall upright of the heater guard
+Front nogging 01,Blocking,Nogging,Structural softwood,44x74,172.5,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Front nogging 02,Blocking,Nogging,Structural softwood,44x74,244.2,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Front nogging 03,Blocking,Nogging,Structural softwood,44x74,244.2,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
 Front nogging 04,Blocking,Nogging,Structural softwood,44x74,259.0,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
 Front left corner block,Blocking,Nogging,Structural softwood,44x74,68.0,1,Ties the corner stud to the stud beside it
 Front right corner block,Blocking,Nogging,Structural softwood,44x74,68,1,Ties the corner stud to the stud beside it
 Front air inlet head,Blocking,Nogging,Structural softwood,44x74,72.0,1,Top of the air inlet
 Back left corner block,Blocking,Nogging,Structural softwood,44x74,68.0,1,Ties the corner stud to the stud beside it
 Back right corner block,Blocking,Nogging,Structural softwood,44x74,68,1,Ties the corner stud to the stud beside it
-Left nogging 01,Blocking,Nogging,Structural softwood,44x74,370.5,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
-Left nogging 02,Blocking,Nogging,Structural softwood,44x74,331.5,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Left nogging 01,Blocking,Nogging,Structural softwood,44x74,345.0,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Left nogging 02,Blocking,Nogging,Structural softwood,44x74,340.0,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
 Right nogging 01,Blocking,Nogging,Structural softwood,44x74,370.5,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
 Right nogging 02,Blocking,Nogging,Structural softwood,44x74,331.5,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
 Right air outlet head,Blocking,Nogging,Structural softwood,44x74,370.5,1,Top of the air outlet
@@ -401,32 +401,33 @@ Upper bench top board 03,Benches,Upper bench top board,Aspen,28x90,2044,1,Aspen;
 Upper bench top board 04,Benches,Upper bench top board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Upper bench top board 05,Benches,Upper bench top board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Upper bench top board 06,Benches,Upper bench top board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
-Upper bench top board 07,Benches,Upper bench top board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
+Upper bench top board 07,Benches,Upper bench top board,Aspen,28x42,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Upper bench front rail,Benches,Bench rail,Structural softwood,44x74,2044,1,
 Upper bench rear rail,Benches,Bench rail,Structural softwood,44x74,2044,1,
-Upper bench cross rail 01,Benches,Bench cross rail,Structural softwood,44x74,702,1,
-Upper bench cross rail 02,Benches,Bench cross rail,Structural softwood,44x74,702,1,
-Upper bench cross rail 03,Benches,Bench cross rail,Structural softwood,44x74,702,1,
-Upper bench cross rail 04,Benches,Bench cross rail,Structural softwood,44x74,702,1,
-Upper bench cross rail 05,Benches,Bench cross rail,Structural softwood,44x74,702,1,
-Upper left wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,702,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
-Upper right wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,702,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
+Upper bench cross rail 01,Benches,Bench cross rail,Structural softwood,44x74,626,1,
+Upper bench cross rail 02,Benches,Bench cross rail,Structural softwood,44x74,626,1,
+Upper bench cross rail 03,Benches,Bench cross rail,Structural softwood,44x74,626,1,
+Upper bench cross rail 04,Benches,Bench cross rail,Structural softwood,44x74,626,1,
+Upper bench cross rail 05,Benches,Bench cross rail,Structural softwood,44x74,626,1,
+Upper left wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,626,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
+Upper right wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,626,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
 Upper rear wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,2044,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
 Lower bench top board 01,Benches,Lower bench top board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Lower bench top board 02,Benches,Lower bench top board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Lower bench top board 03,Benches,Lower bench top board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Lower bench top board 04,Benches,Lower bench top board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Lower bench top board 05,Benches,Lower bench top board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
+Lower bench top board 06,Benches,Lower bench top board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Lower bench front rail,Benches,Bench rail,Structural softwood,44x74,2044,1,
 Lower bench rear rail,Benches,Bench rail,Structural softwood,44x74,2044,1,
-Lower bench cross rail 01,Benches,Bench cross rail,Structural softwood,44x74,498,1,
-Lower bench cross rail 02,Benches,Bench cross rail,Structural softwood,44x74,498,1,
-Lower bench cross rail 03,Benches,Bench cross rail,Structural softwood,44x74,498,1,
-Lower bench cross rail 04,Benches,Bench cross rail,Structural softwood,44x74,498,1,
-Lower bench cross rail 05,Benches,Bench cross rail,Structural softwood,44x74,498,1,
-Lower left wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,498,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
-Lower right wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,498,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
-Upper bench front fascia,Benches,Upper bench fascia board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock
+Lower bench cross rail 01,Benches,Bench cross rail,Structural softwood,44x74,600,1,
+Lower bench cross rail 02,Benches,Bench cross rail,Structural softwood,44x74,600,1,
+Lower bench cross rail 03,Benches,Bench cross rail,Structural softwood,44x74,600,1,
+Lower bench cross rail 04,Benches,Bench cross rail,Structural softwood,44x74,600,1,
+Lower bench cross rail 05,Benches,Bench cross rail,Structural softwood,44x74,600,1,
+Lower left wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,600,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
+Lower right wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,600,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
+Upper bench front fascia,Benches,Upper bench fascia board,Aspen,28x74,2044,1,Aspen; cut from 2100 mm stock and sawn to 74 mm height
 Backrest rail lower,Benches,Backrest rail,Structural softwood,24x48,1858,1,"Outer edge grooved 15 x 13 mm for the LED strip, after assembly; round the groove at the frame corners"
 Backrest rail upper,Benches,Backrest rail,Structural softwood,24x48,1858,1,"Outer edge grooved 15 x 13 mm for the LED strip, after assembly; round the groove at the frame corners"
 Backrest support 01,Benches,Backrest support,Structural softwood,24x48,366,1,"Outer edge grooved 15 x 13 mm for the LED strip, after assembly; round the groove at the frame corners"
@@ -441,16 +442,16 @@ Backrest board 02,Benches,Backrest board,Aspen,28x90,1894,1,Aspen; cut from 2100
 Backrest board 03,Benches,Backrest board,Aspen,28x90,1894,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Backrest board 04,Benches,Backrest board,Aspen,28x90,1894,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Backrest board 05,Benches,Backrest board,Aspen,28x90,1894,1,Aspen; cut from 2100 mm stock; 12 mm gaps
-Heater guard corner wall upright,HeaterGuard,Heater guard,Planed spruce,44x44,620,1,Screwed through the lining into the wall behind; choose a piece without knots or resin
+Heater guard corner wall upright,HeaterGuard,Heater guard,Planed spruce,44x44,620,1,Screwed through lining and batten into the wall stud behind; choose a piece without knots or resin
 Heater guard outer upright,HeaterGuard,Heater guard,Planed spruce,44x44,620,1,Hangs from the rails; does not touch the floor; choose a piece without knots or resin
 Heater guard door-side wall upright,HeaterGuard,Heater guard,Planed spruce,44x44,620,1,Screwed through lining and batten into two noggings; choose a piece without knots or resin
-Heater guard front rail 1,HeaterGuard,Heater guard,Aspen,28x42,613.5,1,102 mm gaps; screwed flat onto the outside of the uprights
-Heater guard door-side rail 1,HeaterGuard,Heater guard,Aspen,28x42,439,1,102 mm gaps; screwed flat onto the outside of the uprights
-Heater guard front rail 2,HeaterGuard,Heater guard,Aspen,28x42,613.5,1,102 mm gaps; screwed flat onto the outside of the uprights
-Heater guard door-side rail 2,HeaterGuard,Heater guard,Aspen,28x42,439,1,102 mm gaps; screwed flat onto the outside of the uprights
-Heater guard front rail 3,HeaterGuard,Heater guard,Aspen,28x42,613.5,1,102 mm gaps; screwed flat onto the outside of the uprights
-Heater guard door-side rail 3,HeaterGuard,Heater guard,Aspen,28x42,439,1,102 mm gaps; screwed flat onto the outside of the uprights
-Heater guard front rail 4,HeaterGuard,Heater guard,Aspen,28x42,613.5,1,102 mm gaps; screwed flat onto the outside of the uprights
-Heater guard door-side rail 4,HeaterGuard,Heater guard,Aspen,28x42,439,1,102 mm gaps; screwed flat onto the outside of the uprights
-Heater guard front rail 5,HeaterGuard,Heater guard,Aspen,28x42,613.5,1,102 mm gaps; screwed flat onto the outside of the uprights
-Heater guard door-side rail 5,HeaterGuard,Heater guard,Aspen,28x42,439,1,102 mm gaps; screwed flat onto the outside of the uprights
+Heater guard front rail 1,HeaterGuard,Heater guard,Aspen,28x42,621,1,102 mm gaps; screwed flat onto the outside of the uprights
+Heater guard door-side rail 1,HeaterGuard,Heater guard,Aspen,28x42,395,1,102 mm gaps; screwed flat onto the outside of the uprights
+Heater guard front rail 2,HeaterGuard,Heater guard,Aspen,28x42,621,1,102 mm gaps; screwed flat onto the outside of the uprights
+Heater guard door-side rail 2,HeaterGuard,Heater guard,Aspen,28x42,395,1,102 mm gaps; screwed flat onto the outside of the uprights
+Heater guard front rail 3,HeaterGuard,Heater guard,Aspen,28x42,621,1,102 mm gaps; screwed flat onto the outside of the uprights
+Heater guard door-side rail 3,HeaterGuard,Heater guard,Aspen,28x42,395,1,102 mm gaps; screwed flat onto the outside of the uprights
+Heater guard front rail 4,HeaterGuard,Heater guard,Aspen,28x42,621,1,102 mm gaps; screwed flat onto the outside of the uprights
+Heater guard door-side rail 4,HeaterGuard,Heater guard,Aspen,28x42,395,1,102 mm gaps; screwed flat onto the outside of the uprights
+Heater guard front rail 5,HeaterGuard,Heater guard,Aspen,28x42,621,1,102 mm gaps; screwed flat onto the outside of the uprights
+Heater guard door-side rail 5,HeaterGuard,Heater guard,Aspen,28x42,395,1,102 mm gaps; screwed flat onto the outside of the uprights

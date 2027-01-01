@@ -803,7 +803,12 @@ class ModelBuilder:
         sw, spacing = wall["stud_width"], wall["stud_spacing"]
         first, last = -inner, self.p["room"]["interior_depth"] + inner - sw
         shift = wall["internal_batten_depth"] + (wall["corner_batten_width"] - sw) / 2  # end stud to its batten's centre line
-        if side != self.p["heater"]["wall"]:
+        heater = self.p["heater"]
+        if heater["wall"] == "front" and side == self.heater_corner():
+            # One stud carries the corner post of the heater guard.
+            post = heater["depth"] + heater["front_clearance"] - heater["guard"]["upright"] / 2 - sw / 2
+            return [first, *self.evenly_spaced(first + shift, post, spacing)[1:], *self.evenly_spaced(post, last - shift, spacing)[1:-1], last]
+        if side != heater["wall"]:
             return [first, *self.evenly_spaced(first + shift, last - shift, spacing)[1:-1], last]
         mounts = self.heater_stud_positions()
         if mounts[0] < first + sw or mounts[1] > last - sw:
@@ -1444,7 +1449,7 @@ class ModelBuilder:
         pitch = bench["slat_width"] + bench["slat_gap"]
         bench_y = self.lower_bench_front()
         along_wall = heater["offset_from_corner"] + heater["width"] + heater["side_clearance"] + heater["guard"]["upright"] + heater["guard"]["rail_thickness"]
-        off_wall = heater["depth"] + heater["front_clearance"] + heater["guard"]["upright"] + heater["guard"]["rail_thickness"]
+        off_wall = heater["depth"] + heater["front_clearance"] + heater["guard"]["rail_thickness"]
         zone_end, zone_length = (off_wall, along_wall) if heater["wall"] == "front" else (along_wall, off_wall)
         short_boards = math.ceil(max(0, zone_end - bench_y) / pitch)
         if short_boards == 0:
@@ -1453,7 +1458,7 @@ class ModelBuilder:
             raise ValueError("Heater zone leaves no full-width lower bench board to carry the notched bench")
         return zone_length + bench["lower_heater_gap"], bench_y + short_boards * pitch
 
-    def build_bench(self, tier: str, height: float, depth: float, y_start: float, board_count: int, notch: tuple[float, float] | None = None):
+    def build_bench(self, tier: str, height: float, depth: float, y_start: float, board_count: int, notch: tuple[float, float] | None = None, trim: float = 0):
         room, bench = self.p["room"], self.p["benches"]
         width = room["interior_width"]
         heater_left = self.heater_corner() == "left"
@@ -1472,6 +1477,10 @@ class ModelBuilder:
             section = f"{slat_t:g}x{board_w:g}"
             self.add_box("Benches", f"{tier} bench top board {index + 1:02d}", (board_x, y, height - slat_t), (board_length, board_w, slat_t), category=f"{tier} bench top board", material="Aspen", color="bench", cut_length=board_length, section=section, notes=board_notes, count_in_cutlist=True)
 
+        # The front board overhangs the frame by the thickness of the trim below it.
+        y_start, depth = y_start + trim, depth - trim
+        if not notch:
+            notch_y = y_start
         fw, fd = bench["frame_width"], bench["frame_depth"]
         frame_z = height - slat_t - fd
         frame_section = f"{int(fw)}x{int(fd)}"
@@ -1602,26 +1611,30 @@ class ModelBuilder:
         room, bench = self.p["room"], self.p["benches"]
         upper_y = room["interior_depth"] - bench["upper_depth"]
         lower_y = self.lower_bench_front()
-        self.build_bench("Upper", bench["upper_height"], bench["upper_depth"], upper_y, bench["upper_board_count"])
+        self.build_bench("Upper", bench["upper_height"], bench["upper_depth"], upper_y, bench["upper_board_count"], trim=bench["slat_thickness"])
         self.build_bench("Lower", bench["lower_height"], bench["lower_depth"], lower_y, bench["lower_board_count"], self.lower_bench_notch())
 
         fascia_count = bench["upper_fascia_count"]
         if fascia_count != 1:
             raise ValueError(f"The current upper fascia layout requires exactly one board, got {fascia_count}")
         board_t, board_w, gap = bench["slat_thickness"], bench["slat_width"], bench["slat_gap"]
-        board_section = f"{int(board_t)}x{int(board_w)}"
-        board_notes = f"Aspen; cut from {bench['board_stock_length']} mm stock"
-        self.add_box("Benches", "Upper bench front fascia", (0, upper_y - board_t, bench["upper_height"] - board_w), (room["interior_width"], board_t, board_w), category="Upper bench fascia board", material="Aspen", color="bench", cut_length=room["interior_width"], section=board_section, notes=board_notes, count_in_cutlist=True)
+        trim_height = bench["upper_fascia_height"]
+        if trim_height > board_w:
+            raise ValueError("Upper bench front trim is higher than the board it is sawn from")
+        board_notes = f"Aspen; cut from {bench['board_stock_length']} mm stock and sawn to {trim_height:g} mm height"
+        self.add_box("Benches", "Upper bench front fascia", (0, upper_y, bench["upper_height"] - board_t - trim_height), (room["interior_width"], board_t, trim_height), category="Upper bench fascia board", material="Aspen", color="bench", cut_length=room["interior_width"], section=f"{board_t:g}x{trim_height:g}", notes=board_notes, count_in_cutlist=True)
 
         self.build_backrest()
         self.build_backrest_light()
-        aspen_board_count = bench["upper_board_count"] + fascia_count + bench["lower_board_count"] + bench["backrest_board_count"]
+        narrow = bench["upper_depth"] < bench["upper_board_count"] * (board_w + gap) - gap
+        self.narrow_bench_boards, full_upper = int(narrow), bench["upper_board_count"] - int(narrow)
+        aspen_board_count = full_upper + fascia_count + bench["lower_board_count"] + bench["backrest_board_count"]
         self.quantities.append(
             {
                 "item": f"Aspen boards {int(board_t)}x{int(board_w)}x{int(bench['board_stock_length'])} mm",
                 "quantity": aspen_board_count,
                 "unit": "pieces",
-                "basis": f"{bench['upper_board_count']} upper top + {fascia_count} upper fascia + {bench['backrest_board_count']} backrest + {bench['lower_board_count']} lower top",
+                "basis": f"{full_upper} upper top + {fascia_count} upper fascia + {bench['backrest_board_count']} backrest + {bench['lower_board_count']} lower top",
             }
         )
 
@@ -1671,8 +1684,8 @@ class ModelBuilder:
         bottom, top, count = guard["bottom_height"], guard["height"], guard["rail_count"]
         if top > z + height:
             raise ValueError("Heater guard must not be higher than the heater")
-        if offset < side:
-            raise ValueError("Heater is too close to the corner for its side clearance")
+        if offset < side + post:
+            raise ValueError("The guard post does not fit between the corner and the heater's side clearance")
         outer = offset + width + side + post  # outer faces of the uprights, which carry the rails
         guard_end = outer + thickness
         if on_front and guard_end > self.p["door"]["x"]:
@@ -1684,23 +1697,23 @@ class ModelBuilder:
             self.add_box("HeaterGuard", f"Heater guard {name}", *corner_and_size, category="Heater guard", material=material, color="guard", cut_length=length, section=section, notes=notes, count_in_cutlist=True)
 
         for name, along, off, notes in (
-            ("corner wall upright", 0, zone_front, "Screwed through the lining into the wall behind"),
-            ("outer upright", outer - post, zone_front, "Hangs from the rails; does not touch the floor"),
+            ("corner wall upright", 0, zone_front - post, "Screwed through lining and batten into the wall stud behind"),
+            ("outer upright", outer - post, zone_front - post, "Hangs from the rails; does not touch the floor"),
             (f"{far_side}-side wall upright", outer - post, 0, "Screwed through lining and batten into two noggings"),
         ):
             add_guard(name, place(along, off, bottom, post, post, top - bottom), top - bottom, f"{post}x{post}", "Planed spruce", notes + "; choose a piece without knots or resin")
         for index in range(count):
             rail_z = bottom + index * pitch
             rail = (f"{thickness}x{rail_width}", "Aspen", f"{pitch - rail_width:.0f} mm gaps; screwed flat onto the outside of the uprights")
-            add_guard(f"front rail {index + 1}", place(0, zone_front + post, rail_z, guard_end, thickness, rail_width), guard_end, *rail)
-            add_guard(f"{far_side}-side rail {index + 1}", place(outer, 0, rail_z, thickness, zone_front + post, rail_width), zone_front + post, *rail)
-        # The rails are sawn lengthwise from spare bench boards.
+            add_guard(f"front rail {index + 1}", place(0, zone_front, rail_z, guard_end, thickness, rail_width), guard_end, *rail)
+            add_guard(f"{far_side}-side rail {index + 1}", place(outer, 0, rail_z, thickness, zone_front, rail_width), zone_front, *rail)
+        # The rails and the narrow rear board of the upper bench are sawn lengthwise from spare bench boards.
         bench, saw_cut = self.p["benches"], 3
-        strips = sum(self.stock_pieces([guard_end, zone_front + post] * count, [bench["board_stock_length"]]).values())
+        strips = self.narrow_bench_boards + sum(self.stock_pieces([guard_end, zone_front] * count, [bench["board_stock_length"]]).values())
         strips_per_board = int((bench["slat_width"] + saw_cut) // (rail_width + saw_cut))
         if thickness != bench["slat_thickness"] or strips_per_board < 1:
             raise ValueError("Heater guard rails cannot be sawn from the bench boards")
-        self.quantities.append({"item": "Aspen bench boards for the heater guard", "quantity": math.ceil(strips / strips_per_board), "unit": "pieces", "basis": f"{2 * count} rails need {strips} strips, {strips_per_board} sawn from each board; build the guard last, so these are spares for the benches"})
+        self.quantities.append({"item": "Aspen bench boards to saw lengthwise", "quantity": math.ceil(strips / strips_per_board), "unit": "pieces", "basis": f"{strips} strips for {2 * count} heater guard rails and {self.narrow_bench_boards} narrow rear bench board, {strips_per_board} sawn from each board"})
 
         clear_above = room["interior_height"] - z - height
         floor_low, floor_high = heater["floor_clearance_range"]

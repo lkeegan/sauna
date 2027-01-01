@@ -21,17 +21,22 @@ Status: **concept only — not construction-ready**
    three studs. A 74 mm wide batten on the side wall overlaps its end stud by
    20 mm and backs the ends of the lining boards. No existing masonry wall is used as part of the
    sauna envelope.
-5. Both benches are on the rear wall. The upper bench is 702 mm deep at 900 mm.
-   The lower bench is 498 mm deep at 450 mm; its rear 130 mm reach under the upper
-   tier, so 368 mm are free to use. All boards run full width and start 11 mm
-   behind the heater guard, which leaves 478 mm of floor in front of the benches.
+5. Both benches are on the rear wall. The upper bench is 654 mm deep at 900 mm
+   height; 602 mm of it are in front of the backrest. Its front board overhangs the
+   frame by 28 mm and covers the upright front trim below it, so the trim adds
+   neither depth nor an edge to lie on; round the front edge of this board. The trim
+   is sawn to 74 mm, just enough to cover the frame. The rearmost board is only 42
+   mm wide and lies mostly under the backrest. The lower bench is 600 mm deep at 450
+   mm; its rear 140 mm reach under the upper tier, with about 350 mm of headroom, so
+   460 mm are free to sit on. All boards run full width and start 11 mm behind the
+   heater guard, which leaves 434 mm of floor in front of the benches.
    Neither tier has floor legs. Both rest on ledgers fixed to the side walls; the
    upper tier also has a rear-wall ledger. Each supporting block is a full-bay
    nogging fitted between and end-fixed to adjacent studs; blocks are included
    for every stud bay intersected by a ledger.
    Visible bench timber is 28 x 90 mm natural aspen, not heat-treated, cut from
-   2100 mm stock: seven upper deck boards, one upper front fascia, five lower deck
-   boards and five backrest boards. All adjacent boards have 12 mm clear gaps.
+   2100 mm stock: six upper deck boards, one upper front trim, six lower deck
+   boards and five backrest boards, plus the narrow rear board of the upper bench. All adjacent boards have 12 mm clear gaps.
    The backrest is 498 mm high, starts 50 mm above the upper bench and stands
    52 mm off the wall. Its boards stop 75 mm short of each side wall to let the light
    out, and are screwed from behind to a frame of 24 x 48 mm battens: a rail along
@@ -64,7 +69,7 @@ Status: **concept only — not construction-ready**
    DIN VDE 0100-703 asks for equipment rated for 125 C and cables for 170 C. The strip
    is listed for 110 C, but another page of the shop says 90 C. The electrician has to
    confirm the strip, the cables and all positions.
-6. The door sits 281 mm right of centre in the front wall, about 340 mm from the
+6. The door sits 281 mm right of centre in the front wall, about 330 mm from the
    heater guard. The hinge post clears the ceiling pipes by about 260 mm. The door
    opens outward; folded right back it would reach about 280 mm past the corner of
    the sauna. It is built like the
@@ -112,25 +117,30 @@ Status: **concept only — not construction-ready**
 8. Two 100 mm overall-diameter insulated water pipes run above the sauna
    ceiling, front-to-back. They are clash markers, not surveyed services; their
    route is described in note 16.
-9. The heater is a Harvia Spirit SP60FC (HSP604MFC), 6 kW, mounted on the
-   front wall left of the door, 96.5 mm from the left wall and 150 mm above the floor. Harvia lists
-   it for 5-8 m3; the sauna has 6.4 m3, or 6.6 m3 with Harvia's allowance of
+9. The heater is a Harvia Spirit SP60FC (HSP604MFC), 6 kW, mounted on the front wall
+   left of the door, 104 mm from the left wall and 150 mm above the floor. Harvia
+   lists it for 5-8 m3; the sauna has 6.4 m3, or 6.6 m3 with Harvia's allowance of
    1.2 m3 per m2 of uninsulated surface for the door glass. Safety distances to
    timber are 60 mm at the sides and front, 900 mm above, 100-300 mm below. The
    timber guard stands outside them and must not be higher than the heater. The
-   bracket screws need two uprights 116 mm apart: one extra floor-to-ceiling
-   stud in the front wall and the regular one beside it, each with a batten in front.
-   The heater offset is chosen so that this regular stud stays in line with its joist.
-   The guard hangs on the
-   left and front walls, clear of the floor: three planed 44 x 44 mm spruce uprights
-   with five 28 x 42 mm aspen rails on each side screwed flat onto their outer faces,
-   from 180 to 800 mm height with about 100 mm gaps. The rails are sawn lengthwise
-   from two extra bench boards, two rails side by side, and their edges rounded. Make
-   the guard last: until then the extra boards are spares, and a spoiled bench board
-   can become rails. One upright is screwed to the left wall stud behind it, about
-   12 mm from the edge of the upright, so pre-drill; one is screwed through a batten
-   to two noggings in the front wall; the outer one hangs from the rails. It ends
-   about 340 mm from the door opening and is not a seat; its joints are not designed. Bracket and guard details come from a North American
+   bracket screws need two uprights 116 mm apart: one extra floor-to-ceiling stud in
+   the front wall and the regular one beside it, each with a batten in front. The
+   back wall stud and the joist in line with that regular stud follow the heater,
+   which stands just far enough from the left wall for the 44 mm guard post beside
+   its 60 mm safety distance. The guard hangs on the left and front walls, clear of
+   the floor: three planed 44 x 44 mm spruce uprights with five 28 x 42 mm aspen
+   rails on each side screwed flat onto their outer faces, from 180 to 800 mm height
+   with about 100 mm gaps. The uprights stand beside the safety zone, not in front
+   of it, so only the front rails take up depth; they start exactly at the 60 mm, so
+   check this distance in the manual supplied before building the guard. The rails
+   and the narrow rear board of the upper bench are sawn lengthwise from two extra
+   bench boards, two strips from each, and their edges rounded. Make the guard last:
+   until then an extra board is a spare, and a spoiled bench board can become rails.
+   One upright is screwed through lining and batten into the left wall stud, which
+   is placed right behind it; one is screwed through a batten to two noggings in the
+   front wall; the outer one hangs from the rails. It ends about 330 mm from the
+   door opening and is not a seat; its joints are not designed. Bracket and guard
+   details come from a North American
    Spirit manual, so check them against the manual supplied. The Fenix panel, power
    unit and temperature sensor are included; the sensor goes on the heater centre
    line 100 mm below the ceiling. The panel is drawn outside, about 120 mm left of
