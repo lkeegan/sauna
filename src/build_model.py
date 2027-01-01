@@ -183,6 +183,8 @@ class ModelBuilder:
             raise ValueError(f"Non-positive size for {name}: {size}")
         if shape is None and group_name in ("Framing", "Blocking", "Insulation"):
             shape = self.notched_for_braces(xyz, size)
+        if shape is None and group_name in ("Foil", "InternalCladding", "ExternalCladding"):
+            shape = self.cut_for_air_openings(xyz, size)
         obj = self.doc.addObject("Part::Feature" if shape else "Part::Box", safe_name(name))
         obj.Label = name
         if shape:
@@ -656,6 +658,57 @@ class ModelBuilder:
                 box, notched = box.cut(brace), True
         return box if notched else None
 
+    def air_openings(self) -> dict[str, tuple[str, float, float, float, float]]:
+        """Air openings straight through the walls as (wall, start, end, z start, z end).
+
+        Both stand on the raised bottom rail. The inlet is between the two heater studs, the
+        outlet beside the first stud of the last bay, in the corner opposite the heater.
+        """
+        wall, vent = self.p["wall"], self.p["ventilation"]
+        sw, batten, low = wall["stud_width"], wall["internal_batten_width"], wall["floor_gap"] + wall["stud_width"]
+        lap = (batten - sw) / 2
+        mounts = self.heater_stud_positions()
+        side = "right" if self.heater_corner() == "left" else "left"
+        start = self.side_stud_positions(side)[-2] + sw + lap
+        return {
+            "inlet": (self.p["heater"]["wall"].capitalize(), mounts[0] + sw + lap, mounts[1] - lap, low, low + vent["inlet_height"]),
+            "outlet": (side.capitalize(), start, start + vent["outlet_width"], low, low + vent["outlet_height"]),
+        }
+
+    def wall_box(self, wall_name: str, start: float, end: float, z_start: float, z_end: float, near: float, far: float):
+        """Corner and size of a box in a wall, between two distances outwards from the inside face."""
+        room = self.p["room"]
+        across = {"Front": -far, "Left": -far, "Back": room["interior_depth"] + near, "Right": room["interior_width"] + near}[wall_name]
+        if wall_name in ("Front", "Back"):
+            return (start, across, z_start), (end - start, far - near, z_end - z_start)
+        return (across, start, z_start), (far - near, end - start, z_end - z_start)
+
+    def cut_for_air_openings(self, xyz: tuple[float, float, float], size: tuple[float, float, float]):
+        """Return the box, relative to its own corner, with the air openings cut out, or None if it has none."""
+        box, cut = Part.makeBox(*size), False
+        for opening in self.air_openings().values():
+            corner, extent = self.wall_box(*opening, -1, wall_build_up(self.p) + 1)
+            hole = Part.makeBox(*extent, App.Vector(*corner) - App.Vector(*xyz))
+            if box.BoundBox.intersect(hole.BoundBox) and box.common(hole).Volume > 1e-6:
+                box, cut = box.cut(hole), True
+        return box if cut else None
+
+    def build_air_openings(self):
+        """Frame the air openings with wood on all four sides, in the stud layer and in the batten layer."""
+        wall = self.p["wall"]
+        sw, sd, batten, thickness = wall["stud_width"], wall["stud_depth"], wall["internal_batten_width"], wall["internal_batten_depth"]
+        inside, (inner, outer) = wall["internal_cladding_thickness"], self.corner_reach()
+        for name, (wall_name, start, end, low, high) in self.air_openings().items():
+            pieces = [("upper batten", start, end, high, high + batten), ("lower batten", start, end, wall["floor_gap"], low)]
+            if name == "outlet":
+                corner, size = self.wall_box(wall_name, end, end + sw, low, high, inner, outer)
+                self.add_box("Blocking", f"{wall_name} air outlet post", corner, size, category="Nogging", material="Structural softwood", color="blocking", cut_length=high - low, section=f"{int(sw)}x{int(sd)}", notes="Side of the air outlet; stands on the bottom rail", count_in_cutlist=True)
+                pieces.append(("side batten", end, end + batten, low, high))
+            for label, piece_start, piece_end, z_start, z_end in pieces:
+                corner, size = self.wall_box(wall_name, piece_start, piece_end, z_start, z_end, inside, inside + thickness)
+                length, height = max(piece_end - piece_start, z_end - z_start), min(piece_end - piece_start, z_end - z_start)
+                self.add_box("Battens", f"Air {name} {label}", corner, size, category="Internal batten", material="Softwood", color="batten", cut_length=length, section=f"{int(thickness)}x{int(batten)}", notes="Closes the batten gap round the air opening; tape the foil to the wooden frame" + ("" if height == batten else f"; rip to {height:g} mm"), count_in_cutlist=True)
+
     def build_braces(self):
         wall = self.p["wall"]
         section = f"{wall['brace_thickness']:g}x{wall['brace_width']:g}"
@@ -737,6 +790,10 @@ class ModelBuilder:
                 elif end <= depth - bench["upper_depth"]:
                     number += 1
                     pieces.append((f"nogging {number:02d}", start, end, row_z, row_z + sw, row_notes))
+        for name, (wall_name, start, end, _, high) in self.air_openings().items():
+            bays = self.clear_bays(width, sw, self.front_stud_positions()) if wall_name == "Front" else self.clear_bays(depth, sw, self.side_stud_positions(wall_name.lower()))
+            bay = next(bay for bay in bays if bay[0] <= start and end <= bay[1])
+            blocks[wall_name].append((f"air {name} head", *bay, high, high + sw, f"Top of the air {name}"))
         return blocks
 
     def side_stud_positions(self, side: str) -> list[float]:
@@ -1227,6 +1284,9 @@ class ModelBuilder:
         trimmer_obstructions = {name: [(start, end, joist_z, cavity_top) for start, end in spans] for name, spans in self.joist_trimmers().items()}
 
         nogging_obstructions = {name: [piece[1:5] for piece in pieces] for name, pieces in self.noggings().items()}
+        for name, (wall_name, start, end, low, high) in self.air_openings().items():
+            # The whole width between the studs at the inlet, and the post as well at the outlet.
+            nogging_obstructions[wall_name].append((start - sw / 2, end + (sw if name == "outlet" else sw / 2), low, high))
 
         opening_start = door["x"]
         opening_end = opening_start + door["width"]
@@ -1456,54 +1516,67 @@ class ModelBuilder:
         support_depth = wall["internal_batten_depth"]
         support_width = wall["internal_batten_width"]
         support_section = f"{int(support_depth)}x{int(support_width)}"
-        support_notes = "In front of the back wall studs; two 5 x 100 mm screws each, through the gaps between the boards into the stud"
         light = bench["backrest_light"]
-        support_z, support_length = bottom_z + light["recess"], backrest_height - 2 * light["recess"]
-        for index, stud in enumerate(self.back_stud_positions(), start=1):
-            x = min(max(0, stud + (wall["stud_width"] - support_width) / 2), width - support_width - light["turn_gap"])
-            self.add_box("Benches", f"Backrest support {index:02d}", (x, depth - support_depth, support_z), (support_width, support_depth, support_length), category="Backrest support", material="Structural softwood", color="bench", cut_length=support_length, section=support_section, notes=support_notes, count_in_cutlist=True)
+        start, bottom = light["end_gap"] + light["recess"], bottom_z + light["recess"]
+        end, top = width - start, bottom_z + backrest_height - light["recess"]
+        frame_y, groove, groove_width = depth - support_depth, light["groove_depth"], light["groove_width"]
+        # One groove round the outer edge of the whole frame, routed after assembly.
+        ring_y = frame_y + (support_depth - groove_width) / 2
+        ring = Part.makeBox(end - start, groove_width, top - bottom, App.Vector(start, ring_y, bottom)).cut(
+            Part.makeBox(end - start - 2 * groove, groove_width, top - bottom - 2 * groove, App.Vector(start + groove, ring_y, bottom + groove))
+        )
+        groove_notes = f"Outer edge grooved {groove_width} x {groove} mm for the LED strip, after assembly; round the groove at the frame corners"
+        upright_z, upright_length = bottom + support_width, top - bottom - 2 * support_width
+        studs = [stud + (wall["stud_width"] - support_width) / 2 for stud in self.back_stud_positions()[1:-1]]
+        pieces = [(f"rail {side}", (start, frame_y, z), (end - start, support_depth, support_width), True, groove_notes) for side, z in (("lower", bottom), ("upper", top - support_width))]
+        for index, x in enumerate([start, *studs, end - support_width], start=1):
+            stud_notes = "In front of a back wall stud; two 5 x 100 mm screws, through the gaps between the boards into the stud"
+            pieces.append((f"support {index:02d}", (x, frame_y, upright_z), (support_width, support_depth, upright_length), x not in studs, stud_notes if x in studs else groove_notes))
+        for name, corner, size, grooved, notes in pieces:
+            shape = Part.makeBox(*size, App.Vector(*corner)).cut(ring) if grooved else None
+            self.add_box("Benches", f"Backrest {name}", (0, 0, 0) if grooved else corner, size, category="Backrest rail" if "rail" in name else "Backrest support", material="Structural softwood", color="bench", cut_length=max(size), section=support_section, notes=notes, count_in_cutlist=True, shape=shape)
 
         board_y = depth - support_depth - board_t
+        board_length = width - 2 * light["end_gap"]
         board_section = f"{int(board_t)}x{int(board_w)}"
         board_notes = f"Aspen; cut from {bench['board_stock_length']} mm stock; {int(gap)} mm gaps"
         for index in range(board_count):
             z = bottom_z + index * (board_w + gap)
-            self.add_box("Benches", f"Backrest board {index + 1:02d}", (0, board_y, z), (width, board_t, board_w), category="Backrest board", material="Aspen", color="bench", cut_length=width, section=board_section, notes=board_notes, count_in_cutlist=True)
+            self.add_box("Benches", f"Backrest board {index + 1:02d}", (light["end_gap"], board_y, z), (board_length, board_t, board_w), category="Backrest board", material="Aspen", color="bench", cut_length=board_length, section=board_section, notes=board_notes, count_in_cutlist=True)
 
     def build_backrest_light(self):
-        """LED strip looped round the backrest supports: facing down below them and up above them.
+        """LED strip in the groove round the backrest frame, facing outwards on all four sides.
 
-        The strip only bends flat, like a belt. It turns upwards at the end away from the
-        heater, so both of its ends and the cable are on the heater side.
+        The strip only bends flat, like a belt. Its two ends meet at the lower corner on the
+        heater side, where the cable leaves below 1 m. The groove walls keep the light from
+        shining through the gaps between the boards.
         """
         room, wall, bench = self.p["room"], self.p["wall"], self.p["benches"]
         light, unit = bench["backrest_light"], self.p["heater"]["power_unit"]
         width, thickness = light["strip_width"], light["strip_thickness"]
-        bar_width, bar = light["carrier_width"], light["carrier_thickness"]
+        groove = light["groove_depth"]
         count, batten = bench["backrest_board_count"], wall["internal_batten_depth"]
         bottom = bench["upper_height"] + bench["backrest_clearance_above_upper"] + light["recess"]
         top = bottom + count * bench["slat_width"] + (count - 1) * bench["slat_gap"] - 2 * light["recess"]
-        if bar + thickness >= light["recess"]:
-            raise ValueError("Backrest light is not hidden behind the edges of the backrest boards")
-        middle = room["interior_depth"] - batten / 2
-        start, end = 5, room["interior_width"] - light["turn_gap"]
-        strip_y, bar_y = middle - width / 2, middle - bar_width / 2
-
-        bar_length = min(light["carrier_length"], end - start)
-        for side, z in (("lower", bottom - bar), ("upper", top)):
-            self.add_box("Lighting", f"Backrest light {side} carrier", (end - bar_length, bar_y, z), (bar_length, bar_width, bar), category="Light carrier", material="Aluminium", color="hinge", cut_length=bar_length, section=f"{bar}x{bar_width}", notes="Flat bar screwed to the ends of the backrest supports; carries the strip between them", count_in_cutlist=True)
+        if thickness >= groove or width > light["groove_width"]:
+            raise ValueError("Backrest light does not fit in its groove")
+        start = light["end_gap"] + light["recess"]
+        end = room["interior_width"] - start
+        strip_y = room["interior_depth"] - (batten + width) / 2
         run = f"24 V LED strip {width} x {thickness} mm; one uncut loop"
-        low, high = bottom - bar - thickness, top + bar
+        low, high = bottom + groove - thickness, top - groove
+        left, right = start + groove - thickness, end - groove + thickness
         for name, xyz, size in (
-            ("lower run", (start, strip_y, low), (end + thickness - start, width, thickness)),
-            ("turn", (end, strip_y, low + thickness), (thickness, width, high - low - thickness)),
-            ("upper run", (start, strip_y, high), (end + thickness - start, width, thickness)),
+            ("lower run", (left, strip_y, low), (right - left, width, thickness)),
+            ("left run", (left, strip_y, low + thickness), (thickness, width, high - low - thickness)),
+            ("right run", (right - thickness, strip_y, low + thickness), (thickness, width, high - low - thickness)),
+            ("upper run", (left, strip_y, high), (right - left, width, thickness)),
         ):
             self.add_box("Lighting", f"Backrest light {name}", xyz, size, category="LED strip", material="LED strip", color="light", notes=run)
-        length = 2 * (end - start) + high - low
+        length = 2 * (right - left - thickness + high - low)
         if length > light["stock_length"]:
             raise ValueError(f"Backrest light needs {length:.0f} mm of strip, more than one {light['stock_length']} mm roll")
-        self.quantities.append({"item": f"Backrest LED strip, 24 V, from a {light['stock_length'] / 1000:g} m roll", "quantity": round(length / 1000, 2), "unit": "m", "basis": f"Loop round the backrest supports; about {length / 1000 * light['power_per_metre']:.0f} W"})
+        self.quantities.append({"item": f"Backrest LED strip, 24 V, from a {light['stock_length'] / 1000:g} m roll", "quantity": round(length / 1000, 2), "unit": "m", "basis": f"Loop round the backrest frame; about {length / 1000 * light['power_per_metre']:.0f} W"})
 
         outside, panel = -wall_build_up(self.p), self.p["heater"]["control_panel"]
         size, knob = light["dimmer_size"], 30
@@ -1643,6 +1716,16 @@ class ModelBuilder:
                 "value": f"{gap:.0f} mm gap all round: {total:.0f} cm2 in total, {near_heater:.0f} cm2 beside the heater",
                 "requirement": f"at least {inlet:.0f} cm2 by the heater and {outlet:.0f} cm2 elsewhere, as {vent['inlet_diameter']} and {vent['outlet_diameter']} mm pipes; {airflow:.0f} m3/h for {vent['air_changes_per_hour']} air changes per hour",
                 "notes": "Harvia specifies round openings, not a floor gap; confirm with the dealer; airflow is not calculated",
+            }
+        )
+        inlet_area, outlet_area = ((end - start) * (high - low) / 100 for _, start, end, low, high in self.air_openings().values())
+        self.checks.append(
+            {
+                "check": "Framed air openings",
+                "status": "PASS" if inlet_area >= inlet and outlet_area >= outlet else "FAIL",
+                "value": f"inlet {inlet_area:.0f} cm2 under the heater; outlet {outlet_area:.0f} cm2 in the opposite corner",
+                "requirement": f"at least {inlet:.0f} and {outlet:.0f} cm2, as {vent['inlet_diameter']} and {vent['outlet_diameter']} mm pipes",
+                "notes": "Harvia manual; keep both open while the heater is on, unless the floor gap proves to be enough",
             }
         )
         self.quantities.append({"item": f"Solid EPDM rubber stud pads, {wall['stud_width']:.0f}x{wall['stud_depth']:.0f}x{gap:.0f} mm", "quantity": self.stud_pad_count, "unit": "pieces", "basis": "One under each stud and door post"})
@@ -2359,6 +2442,7 @@ class ModelBuilder:
         self.plan_braces()
         self.build_framing()
         self.build_noggings()
+        self.build_air_openings()
         self.build_braces()
         self.build_envelope()
         self.build_benches()

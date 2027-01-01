@@ -70,10 +70,9 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
 | [Sauna LED strip 24 V, 3000 K, 5 m, advertised for 125 C (Lichtdekor)](https://www.lichtdekor.de/led-streifen/sauna-led-streifen/led-streifen-fuer-sauna-warmweiss-5m/) | 1 | 161.85 | 161.85 | shop page | Without transformer and remote dimmer. Ask for the data sheet and the rating of the cable; the electrician has to approve it |
-| [Transformer 24 V, 60 W, Mean Well LPV-60-24 (Longlife LED)](https://blog.longlife-led.de/sauna-led-beleuchtung/310/) | 1 | 17.95 | 17.95 | shop page | The strip needs about 45 W |
+| [Transformer 24 V, 60 W, Mean Well LPV-60-24 (Longlife LED)](https://blog.longlife-led.de/sauna-led-beleuchtung/310/) | 1 | 17.95 | 17.95 | shop page | The strip needs about 47 W |
 | [Wall dimmer with knob, 24 V, keeps its setting (LED-Konzept)](https://www.led-konzept.de/LED-Wand-Dimmer-mir-Drehrad) | 1 | 39.90 | 39.90 | search result | Between transformer and strip, outside the sauna |
-| Aluminium flat bar 15 x 2 mm, 2 m (Bauhaus) | 2 | 6.00 | 12.00 | **estimate** | Carries the strip below and above the battens; no product chosen |
-| **Subtotal** | | | **231.70** | | |
+| **Subtotal** | | | **219.70** | | |
 
 ## Screws and fixings
 
@@ -88,22 +87,23 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | [Stainless screws 3.5 x 30 mm A2, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/10805281) | 1 | 15.85 | 15.85 | search result | First and last boards, hidden behind trim |
 | [Angle bracket 70 x 70 x 55 mm (Bauhaus)](https://www.bauhaus.info/schwerlastwinkel/stabilit-schwerlast-winkelverbinder/p/10676654) | 20 | 0.95 | 19.00 | search result | Two at each of 10 joist ends |
 | [Staples 10 mm, 1080 pieces (Bauhaus)](https://www.bauhaus.info/tackerklammern/rapid-heftklammer-high-performance-5310/p/22893426) | 1 | 3.95 | 3.95 | search result | Type 53; check that they fit your stapler |
-| Stainless screws 5 x 100 mm, 25 pieces (Bauhaus) | 1 | 12.00 | 12.00 | **estimate** | Backrest battens into the studs, 14 needed; no product chosen |
+| Stainless screws 5 x 100 mm, 25 pieces (Bauhaus) | 1 | 12.00 | 12.00 | **estimate** | Backrest battens into the studs, 10 needed; no product chosen |
 | [Stainless screws 4 x 40 mm A2, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/10805339) | 1 | 18.00 | 18.00 | **estimate** | Backrest boards from behind, about 70 |
+| Allowance: plywood covers for the two air openings, floor strips | 1 | 20.00 | 20.00 | **estimate** | Optional; decide after trying the sauna |
 | Allowance: bench screws, hinge bolts, glazing tape | 1 | 50.00 | 50.00 | **estimate** | No products chosen yet |
-| **Subtotal** | | | **373.80** | | |
+| **Subtotal** | | | **393.80** | | |
 
 ## Orders by shop
 
 | Shop | EUR | For |
 |---|---:|---|
-| Bauhaus | 2315.68 | Framing, Boards inside and outside, Insulation, foil and membrane, Backrest light, Screws and fixings |
+| Bauhaus | 2303.68 | Framing, Boards inside and outside, Insulation, foil and membrane, Screws and fixings |
 | Amilano | 1398.85 | Insulation, foil and membrane, Benches, Heater |
 | Lichtdekor | 161.85 | Backrest light |
 | technischekunststoffe24 | 81.20 | Framing |
+| Not chosen yet | 70.00 | Screws and fixings |
 | Spiegel21 | 60.00 | Door |
 | Edinger | 56.34 | Door |
-| Not chosen yet | 50.00 | Screws and fixings |
 | LED-Konzept | 39.90 | Backrest light |
 | HAUS&DACH | 24.99 | Door |
 | Longlife LED | 17.95 | Backrest light |
@@ -118,11 +118,11 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | Door | 141.33 |
 | Benches | 446.37 |
 | Heater | 908.99 |
-| Backrest light | 231.70 |
-| Screws and fixings | 373.80 |
-| **Total** | **4206.76** |
+| Backrest light | 219.70 |
+| Screws and fixings | 393.80 |
+| **Total** | **4214.76** |
 
-EUR 278.20 of this is estimated.
+EUR 286.20 of this is estimated.
 
 ## Not included
 

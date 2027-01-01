@@ -33,20 +33,24 @@ Status: **concept only — not construction-ready**
    2100 mm stock: seven upper deck boards, one upper front fascia, five lower deck
    boards and five backrest boards. All adjacent boards have 12 mm clear gaps.
    The backrest is 498 mm high, starts 50 mm above the upper bench and stands
-   52 mm off the wall. Its boards are screwed from behind to seven vertical
-   24 x 48 mm battens in front of the back wall studs. Two 5 x 100 mm stainless
-   screws per batten go through the gaps between the boards, the lining and the wall
-   batten about 38 mm into the stud; put a patch of butyl or foil tape on the foil
-   behind each one. The outer right batten is shifted 15 mm for the light, so its
-   screws have to go in near its right edge.
-   A 24 V LED strip (12 x 5.5 mm, about 4.5 m in one piece, 45 W) loops round these
-   battens like a belt, facing down below them and up above them, on two aluminium
-   bars, about 13 mm behind the board edges. Both ends are on the heater side. The
-   light output of the Fenix control (230 V, 100 W at most) switches a transformer
-   outside; a dimmer that keeps its setting without power sits between transformer
-   and strip, on the 24 V side. The upper run is above 1 m, where DIN VDE 0100-703
-   asks for equipment rated for 125 C and cables for 170 C. The electrician has to
-   confirm the strip, the cable and all positions.
+   52 mm off the wall. Its boards stop 40 mm short of each side wall to let the light
+   out, and are screwed from behind to a frame of 24 x 48 mm battens: a rail along
+   the top and bottom with seven uprights between them. The five middle uprights are in
+   front of back wall studs. Two 5 x 100 mm stainless screws in each of these go through
+   the lowest and highest gaps between the boards, the lining and the wall batten about
+   38 mm into the stud; pre-drill them, and put a patch of butyl or foil tape on the
+   foil behind each one.
+   A 24 V LED strip (12 x 5.5 mm, about 4.7 m in one piece, 47 W) lies in a groove 14 mm
+   wide and 15 mm deep round the outer edge of this frame, facing outwards on all four
+   sides, about 30 mm behind the board edges. The groove hides it and keeps light from
+   shining through the gaps between the boards. Rout it after assembling the frame,
+   with rounded corners for the strip, and keep screws out of its path. The strip ends
+   meet at the lower corner on the heater side. The light output of the Fenix control
+   (230 V, 100 W at most) switches a transformer outside; a dimmer that keeps its
+   setting without power sits between transformer and strip, on the 24 V side. The upper
+   run is above 1 m, where DIN VDE 0100-703 asks for equipment rated for 125 C and
+   cables for 170 C. The electrician has to confirm the strip, the cable and all
+   positions.
 6. The door sits 281 mm right of centre in the front wall, about 340 mm from the
    heater guard. The hinge post clears the ceiling pipes by about 260 mm. The door
    opens outward; folded right back it would reach about 280 mm past the corner of
@@ -223,15 +227,26 @@ Status: **concept only — not construction-ready**
     boards. Whether this is enough, and insulation of the cold pipe, remain to be
     decided.
 24. The walls have no bottom plates. Each stud and door post stands on a
-    44 x 74 x 20 mm pad of solid EPDM rubber (65-80 Shore A), and rails between the studs close the wall 20 mm above the
-    floor. This gap runs all round, also under the door and the back wall, and
-    replaces separate air openings: about 1180 cm2 in total and 90 cm2 beside
-    the heater, against 50 and 200 cm2 for the 80 mm inlet and 160 mm outlet that
-    would follow Harvia's manual. Harvia does not mention floor gaps, so confirm
-    this with the dealer. If openings are needed, there is room for an 80 mm one
-    in the front wall (centre 430 mm from the inside of the left wall, 115 mm above
-    the floor) and a 160 mm one in the right wall (1372 mm and 140 mm). Humid air
-    can also reach the cold pipe behind the sauna, so insulate that pipe.
+    44 x 74 x 20 mm pad of solid EPDM rubber (65-80 Shore A), and rails between the
+    studs close the wall 20 mm above the floor. The tiled floor probably slopes
+    towards the drain, so this is simpler than levelling long plates: cut each stud
+    to its measured length, let each rail follow the floor, and trim the lowest
+    boards to fit. While building, mark the walls on the floor, screw a straight
+    batten across the studs near the bottom until the rails are in, and a spacer
+    across the foot of the door opening. The gap runs all round, also under the door
+    and the back wall: about 1180 cm2 in total and 90 cm2 beside the heater.
+25. Two framed air openings follow Harvia's manual (an 80 mm inlet and a 160 mm
+    outlet) as rectangles of the same area: 68 x 75 mm between the heater studs,
+    under the heater, and 205 x 100 mm at the bottom of the right wall, in the
+    opposite corner under the benches. Both stand on the bottom rail and have wood on
+    all four sides, in the stud layer and in the batten layer, so the foil can be
+    folded in and taped to it. Harvia does not mention floor gaps. Whether the
+    openings, the floor gap or both are needed is decided in use: sliding plywood
+    covers can close the openings, and a removable strip of wood screwed to the
+    outside along the floor can reduce or close the gap. Never close both while the
+    heater is on. The strip may get wet and is meant to be replaced; leave it off
+    behind the sauna, where the gap also airs the pipes. Humid air can reach the cold
+    pipe there, so insulate that pipe. Covers and strip are not modelled.
 
 ## Measurements needed next
 
@@ -262,8 +277,8 @@ Status: **concept only — not construction-ready**
 - Check every heater distance, the bracket and the sensor position against the
   manual supplied with the heater before fixing the guard, heater studs or benches.
 - Harvia asks for six air changes per hour, about 38 m3/h here. The airflow
-  through the floor gap is not calculated. Check it in use, and add an opening or
-  a small extract fan if it is too weak. Insufficient ventilation can overheat
+  through the floor gap and the two openings is not calculated. Check it in use, and
+  add a small extract fan if it is too weak. Insufficient ventilation can overheat
   equipment. The basement room must be aired as well.
 - Electrical design and final connection must be completed by the electrician,
   including supply, protective devices, control unit, sensor, lighting and cable

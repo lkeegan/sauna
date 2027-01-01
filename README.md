@@ -1,8 +1,15 @@
-# Basement sauna concept
+# Sauna
 
-Parametric concept model for a small timber-framed sauna in a tiled basement
-room in Germany. The current model is deliberately provisional: dimensions and
-heater-specific safety requirements still need to be confirmed.
+Todo:
+
+- consider solid bottom plates, maybe with continuous rubber underneath
+  - then there is a solid starting point at the bottom
+  - also something to contain the insulation from the bottom
+  - and a bottom for the door frame
+  - BUT: floor is not flat, and exposes more wood to get wet from floor contact
+- consider adding in/out aeration vents
+  - should be framed to make it easy to seal around
+  - heater specs define them
 
 ## Open the model
 
@@ -72,6 +79,8 @@ committed before a rebuild and reflected back into `parameters.json` or
 - Side cladding extended to the masonry, closing the 200 mm gap behind the sauna
 - No bottom plates: studs stand on solid rubber pads, and walls and door end 20 mm
   above the floor all round (`wall.floor_gap`), which also ventilates the cabin
+- Two framed air openings as in Harvia's manual, under the heater and in the
+  opposite corner; sliding covers can be added
 - Four stud walls on the existing tiled floor
 - 44 x 74 mm timber studs spaced evenly at up to 400 mm centres, with
   three studs at each corner and a diagonal board let into the back and side walls
@@ -97,7 +106,7 @@ committed before a rebuild and reflected back into `parameters.json` or
   frame, spruce boards on both faces aligned with the walls, 72 mm thick, on two
   galvanised strap hinges with adjustable pins, with an outside
   roller latch, a push-in seal in the door stops and a 300 x 480 mm safety-glass window. `door.open_angle` sets how far open it is drawn.
-- Dimmable LED strip behind the backrest, shining up and down, switched by the heater control
+- Dimmable LED strip behind the backrest, shining out on all four sides, switched by the heater control
 - Harvia Spirit SP60FC, 6 kW, on the front wall left of the door, with its safety
   distances, wall-hung timber guard, sensor, Fenix panel and power unit
 

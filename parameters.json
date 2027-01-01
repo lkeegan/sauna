@@ -246,11 +246,10 @@
       "strip_thickness": 5.5,
       "stock_length": 5000,
       "power_per_metre": 10,
-      "carrier_width": 15,
-      "carrier_thickness": 2,
-      "carrier_length": 2000,
+      "groove_width": 14,
+      "groove_depth": 15,
       "recess": 20,
-      "turn_gap": 15,
+      "end_gap": 40,
       "dimmer_size": 80,
       "dimmer_centre_x": 380,
       "transformer": [163, 43, 32],
@@ -318,7 +317,10 @@
   "ventilation": {
     "air_changes_per_hour": 6,
     "inlet_diameter": 80,
-    "outlet_diameter": 160
+    "outlet_diameter": 160,
+    "inlet_height": 75,
+    "outlet_width": 205,
+    "outlet_height": 100
   },
   "ceiling": {
     "joist_width": 44,

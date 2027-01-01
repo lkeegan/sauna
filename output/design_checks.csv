@@ -5,6 +5,7 @@ Heater distance to ceiling,PASS,1118 mm,at least 900 mm,"Harvia Spirit SP60FC, H
 Heater distance to floor,PASS,150 mm,100 to 300 mm,"Harvia Spirit SP60FC, Harvia product page"
 Heater output for sauna volume,PASS,6.39 m3; 6.60 m3 with door glass,5 to 8 m3,"Harvia Spirit SP60FC, Harvia product page"
 Ventilation through the floor gap,PENDING,"20 mm gap all round: 1182 cm2 in total, 90 cm2 beside the heater","at least 50 cm2 by the heater and 201 cm2 elsewhere, as 80 and 160 mm pipes; 38 m3/h for 6 air changes per hour","Harvia specifies round openings, not a floor gap; confirm with the dealer; airflow is not calculated"
+Framed air openings,PASS,inlet 51 cm2 under the heater; outlet 205 cm2 in the opposite corner,"at least 50 and 201 cm2, as 80 and 160 mm pipes","Harvia manual; keep both open while the heater is on, unless the floor gap proves to be enough"
 Door hinge post runs full height,PASS,hinge post at 1697 to 1741 mm; pipe opening 1182 to 1436 mm,At least one door post on the hinge side must reach the ceiling plate beside the pipes,Shift the door with door.offset_from_centre once the pipes are measured
 Finished outside footprint,PASS,2296 x 1800 mm,2296 x 1800 mm,Derived clear interior 2044 x 1548 mm
 Ceiling build-up to ceiling-plate underside,PASS,finish top 2126.0 mm; plate underside 2236.0 mm,Ceiling build-up must not extend above the ceiling-plate underside,110 mm between ceiling build-up and ceiling-plate underside
