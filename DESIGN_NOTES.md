@@ -127,18 +127,20 @@ Status: **concept only — not construction-ready**
    12 mm from the edge of the upright, so pre-drill; one is screwed through a batten
    to two noggings in the front wall; the outer one hangs from the rails. It ends
    about 340 mm from the door opening and is not a seat; its joints are not designed. Bracket and guard details come from a North American
-   Spirit manual, so check them against the manual supplied. The Fenix panel,
-   power unit and temperature sensor are included; the sensor goes on the heater
-   centre line 100 mm below the ceiling. The panel is drawn outside,
-   left of the door, so that only it and the light remote are on the front wall. The
-   power unit hangs outside on the left wall, round the front corner and beside the
-   heater, with its bottom at 500 mm: dry, easy to reach, and with a short heater
-   cable. The 400 V supply is expected from the room opposite the door, along the room
-   ceiling beside the insulated pipes, but not in their channel over the sauna. It then
-   drops down the front bay of the left wall, between the wool and the outer boards,
-   in conduit, through a hole in the nogging at about 780 mm. Cables surrounded by
-   wool carry less current, so the electrician has to choose the cross-section (the
-   manual asks for at least 5 x 1.5 mm2), the fuse and the all-pole isolating switch. The data cable is 5 m and the sensor cable 4 m long;
+   Spirit manual, so check them against the manual supplied. The Fenix panel, power
+   unit and temperature sensor are included; the sensor goes on the heater centre
+   line 100 mm below the ceiling. The panel is drawn outside, about 120 mm left of
+   the door opening at 1.4 m height, between two studs so that its data cable can go
+   straight into the wall, with the light remote below it. Only these two are on the
+   front wall. The power unit hangs outside on the left wall, round the front corner
+   and beside the heater, with its bottom at 500 mm: dry, easy to reach, and with a
+   short heater cable. The 400 V supply is expected from the room opposite the door,
+   along the room ceiling beside the insulated pipes, but not in their channel over
+   the sauna. It then drops down the front bay of the left wall, between the wool
+   and the outer boards, in conduit, through a hole in the nogging at about 780 mm.
+   Cables surrounded by wool carry less current, so the electrician has to choose
+   the cross-section (the manual asks for at least 5 x 1.5 mm2), the fuse and the
+   all-pole isolating switch. The data cable is 5 m and the sensor cable 4 m long;
    keep the sensor cable apart from the mains cables. The electrician decides the
    final positions.
 10. The 24 x 48 mm internal wall battens are shown vertically at no more than

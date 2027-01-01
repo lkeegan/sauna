@@ -33,6 +33,7 @@ COLORS = {
     "hinge": (0.70, 0.73, 0.76),
     "seal": (0.15, 0.15, 0.15),
     "roller": (0.93, 0.92, 0.88),
+    "control_white": (0.96, 0.96, 0.96),
     "person": (0.42, 0.56, 0.72),
     "reference": (0.85, 0.20, 0.16),
     "room_wall": (0.62, 0.62, 0.60),
@@ -59,6 +60,7 @@ TRANSPARENCY = {
     "guard": 20,
     "hinge": 0,
     "seal": 0,
+    "control_white": 0,
     "roller": 0,
     "person": 0,
     "reference": 85,
@@ -1578,7 +1580,7 @@ class ModelBuilder:
             raise ValueError("Backrest light needs a stronger power supply")
         self.quantities.append({"item": "Backrest LED strip, 24 V RGBWW", "quantity": round(length / 1000, 2), "unit": "m", "basis": f"One piece; the groove round the backrest frame is {path:.0f} mm long; about {power:.0f} W"})
 
-        outside, panel = -wall_build_up(self.p), self.p["heater"]["control_panel"]
+        outside = -wall_build_up(self.p)
         notes = "Position provisional, electrician to confirm; at most 40 C around it"
         # Both boxes are out of sight behind the sauna; the cable of the strip goes straight through the back wall.
         start_x, back = light["controls_start_x"], self.corner_reach()[1] + wall["back_membrane_thickness_display"]
@@ -1594,7 +1596,7 @@ class ModelBuilder:
         reach = room["interior_depth"] + back - strip_y + abs(start_x + length_x / 2 - left) + light["controller_bottom_height"] + height_z / 2 - low
         if reach > 0.8 * light["cable_length"]:
             raise ValueError(f"Backrest light controller is {reach:.0f} mm of cable away from the strip; move it closer")
-        self.add_cylinder("Lighting", "Light remote control", (light["remote_centre_x"], outside, panel["centre_height"]), (0, -1, 0), light["remote_thickness"], light["remote_diameter"], category="Light control", material="Control unit", color="seal", notes="Radio remote with two AAA batteries; can be kept anywhere outside the sauna")
+        self.add_cylinder("Lighting", "Light remote control", (light["remote_centre_x"], outside, light["remote_centre_height"]), (0, -1, 0), light["remote_thickness"], light["remote_diameter"], category="Light control", material="Control unit", color="seal", notes="Radio remote with two AAA batteries; needs no cable, screwed to the boards below the Fenix panel")
 
     def build_benches(self):
         room, bench = self.p["room"], self.p["benches"]
@@ -1659,7 +1661,7 @@ class ModelBuilder:
         unit, panel = heater["power_unit"], heater["control_panel"]
         # Outside on the side wall next to the heater, round the corner from the door.
         corner, size = self.wall_box(self.heater_corner().capitalize(), unit["centre_y"] - unit["width"] / 2, unit["centre_y"] + unit["width"] / 2, unit["bottom_height"], unit["bottom_height"] + unit["height"], -outside, unit["depth"] - outside)
-        self.add_box("Heater", "Heater power unit", corner, size, category="Heater control", material="Control unit", color="seal", notes="Position provisional, electrician to confirm; cable glands must point down; keep its cover accessible")
+        self.add_box("Heater", "Heater power unit", corner, size, category="Heater control", material="Control unit", color="control_white", notes="Position provisional, electrician to confirm; cable glands must point down; keep its cover accessible")
         self.add_box("Heater", "Heater control panel", (panel["centre_x"] - panel["width"] / 2, outside - panel["depth"], panel["centre_height"] - panel["height"] / 2), (panel["width"], panel["depth"], panel["height"]), category="Heater control", material="Control unit", color="seal", notes="Fenix panel, included with the heater")
 
         # The guard is timber, so it hangs completely outside the safety distances. It is

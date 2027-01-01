@@ -260,7 +260,8 @@
       "cable_length": 1000,
       "remote_diameter": 70,
       "remote_thickness": 24,
-      "remote_centre_x": 380
+      "remote_centre_x": 785,
+      "remote_centre_height": 1260
     },
     "frame_width": 44,
     "frame_depth": 74
@@ -317,7 +318,7 @@
       "width": 94,
       "height": 131,
       "depth": 20,
-      "centre_x": 240,
+      "centre_x": 785,
       "centre_height": 1400
     }
   },
