@@ -1694,6 +1694,13 @@ class ModelBuilder:
             rail = (f"{thickness}x{rail_width}", "Aspen", f"{pitch - rail_width:.0f} mm gaps; screwed flat onto the outside of the uprights")
             add_guard(f"front rail {index + 1}", place(0, zone_front + post, rail_z, guard_end, thickness, rail_width), guard_end, *rail)
             add_guard(f"{far_side}-side rail {index + 1}", place(outer, 0, rail_z, thickness, zone_front + post, rail_width), zone_front + post, *rail)
+        # The rails are sawn lengthwise from spare bench boards.
+        bench, saw_cut = self.p["benches"], 3
+        strips = sum(self.stock_pieces([guard_end, zone_front + post] * count, [bench["board_stock_length"]]).values())
+        strips_per_board = int((bench["slat_width"] + saw_cut) // (rail_width + saw_cut))
+        if thickness != bench["slat_thickness"] or strips_per_board < 1:
+            raise ValueError("Heater guard rails cannot be sawn from the bench boards")
+        self.quantities.append({"item": "Aspen bench boards for the heater guard", "quantity": math.ceil(strips / strips_per_board), "unit": "pieces", "basis": f"{2 * count} rails need {strips} strips, {strips_per_board} sawn from each board; build the guard last, so these are spares for the benches"})
 
         clear_above = room["interior_height"] - z - height
         floor_low, floor_high = heater["floor_clearance_range"]

@@ -53,9 +53,8 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
-| [Natural aspen bench board 28 x 90 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/espenholz-saunabanklatten-28x90-2100-mm) | 18 | 22.59 | 406.62 | shop page | Not the heat-treated version. No spare; 12 mm gaps |
-| [Natural aspen batten 28 x 42 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/espenholz-saunabanklatten-28x42-2100-mm) | 3 | 13.25 | 39.75 | shop page | Rails of the heater guard |
-| **Subtotal** | | | **446.37** | | |
+| [Natural aspen bench board 28 x 90 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/espenholz-saunabanklatten-28x90-2100-mm) | 20 | 22.59 | 451.80 | shop page | Not the heat-treated version. 18 for the benches and backrest, 2 to saw lengthwise into the rails of the heater guard; make the guard last, so that these 2 are spares until then |
+| **Subtotal** | | | **451.80** | | |
 
 ## Heater
 
@@ -99,7 +98,7 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | Shop | EUR | For |
 |---|---:|---|
 | Bauhaus | 2315.68 | Framing, Boards inside and outside, Insulation, foil and membrane, Backrest light, Screws and fixings |
-| Amilano | 1398.85 | Insulation, foil and membrane, Benches, Heater |
+| Amilano | 1404.28 | Insulation, foil and membrane, Benches, Heater |
 | leds24 | 154.30 | Backrest light |
 | technischekunststoffe24 | 81.20 | Framing |
 | Not chosen yet | 70.00 | Screws and fixings |
@@ -115,11 +114,11 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | Boards inside and outside | 759.80 |
 | Insulation, foil and membrane | 358.74 |
 | Door | 141.33 |
-| Benches | 446.37 |
+| Benches | 451.80 |
 | Heater | 908.99 |
 | Backrest light | 166.30 |
 | Screws and fixings | 393.80 |
-| **Total** | **4161.36** |
+| **Total** | **4166.79** |
 
 EUR 298.20 of this is estimated.
 

@@ -124,7 +124,10 @@ Status: **concept only — not construction-ready**
    The guard hangs on the
    left and front walls, clear of the floor: three planed 44 x 44 mm spruce uprights
    with five 28 x 42 mm aspen rails on each side screwed flat onto their outer faces,
-   from 180 to 800 mm height with about 100 mm gaps. One upright is screwed to the left wall stud behind it, about
+   from 180 to 800 mm height with about 100 mm gaps. The rails are sawn lengthwise
+   from two extra bench boards, two rails side by side, and their edges rounded. Make
+   the guard last: until then the extra boards are spares, and a spoiled bench board
+   can become rails. One upright is screwed to the left wall stud behind it, about
    12 mm from the edge of the upright, so pre-drill; one is screwed through a batten
    to two noggings in the front wall; the outer one hangs from the rails. It ends
    about 340 mm from the door opening and is not a seat; its joints are not designed. Bracket and guard details come from a North American
