@@ -1657,22 +1657,9 @@ class ModelBuilder:
         self.add_box("Heater", "Heater temperature sensor", *place(offset + width / 2 - sensor["width"] / 2, 0, room["interior_height"] - sensor["ceiling_distance"] - sensor["height"], sensor["width"], sensor["depth"], sensor["height"]), category="Heater control", material="Control unit", color="seal", notes="On the heater centre line, 100 mm below the ceiling; no air inlet within 1000 mm")
         outside = -wall_build_up(self.p)
         unit, panel = heater["power_unit"], heater["control_panel"]
-        heater_box = Part.makeBox(*size, App.Vector(*corner))
-        # Inside, low on the back wall under the upper bench, in front of the boxes of the backrest light.
-        corner, size = self.wall_box("Back", unit["centre_x"] - unit["width"] / 2, unit["centre_x"] + unit["width"] / 2, unit["bottom_height"], unit["bottom_height"] + unit["height"], -unit["depth"], 0)
-        unit_box = Part.makeBox(*size, App.Vector(*corner))
-        self.add_box("Heater", "Heater power unit", corner, size, category="Heater control", material="Control unit", color="seal", notes="Only the FX1104XC (11 kW, IPX5) may be inside; cable glands down; screws at most 30 mm long, to stay clear of the foil; electrician to confirm")
-        distance, top_height = heater_box.distToShape(unit_box)[0], unit["bottom_height"] + unit["height"]
-        hits = [o.Label for o in self.solids if o.Assembly in ("Benches", "InternalCladding") and o.Shape.common(unit_box).Volume > 1]
-        self.checks.append(
-            {
-                "check": "Heater power unit inside the sauna",
-                "status": "PASS" if distance >= unit["min_heater_distance"] and top_height <= unit["max_top_height"] and not hits else "FAIL",
-                "value": f"{distance:.0f} mm from the heater; top {top_height:.0f} mm above the floor; " + ("hits " + ", ".join(hits) if hits else "clear of the benches"),
-                "requirement": f"at least {unit['min_heater_distance']} mm from the heater; top at most {unit['max_top_height']} mm above the floor",
-                "notes": "Fenix manual, figure 5; only for the FX1104XC, which is allowed inside",
-            }
-        )
+        # Outside on the side wall next to the heater, round the corner from the door.
+        corner, size = self.wall_box(self.heater_corner().capitalize(), unit["centre_y"] - unit["width"] / 2, unit["centre_y"] + unit["width"] / 2, unit["bottom_height"], unit["bottom_height"] + unit["height"], -outside, unit["depth"] - outside)
+        self.add_box("Heater", "Heater power unit", corner, size, category="Heater control", material="Control unit", color="seal", notes="Position provisional, electrician to confirm; cable glands must point down; keep its cover accessible")
         self.add_box("Heater", "Heater control panel", (panel["centre_x"] - panel["width"] / 2, outside - panel["depth"], panel["centre_height"] - panel["height"] / 2), (panel["width"], panel["depth"], panel["height"]), category="Heater control", material="Control unit", color="seal", notes="Fenix panel, included with the heater")
 
         # The guard is timber, so it hangs completely outside the safety distances. It is

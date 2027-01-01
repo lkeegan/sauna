@@ -55,9 +55,11 @@ Status: **concept only — not construction-ready**
    Cut two of the left side boards over the corner stud, so that their last 250 mm can
    be unscrewed to reach both. The controller, set to RGBW, dims and colours the light
    and keeps its setting without power. The light output of the Fenix control (230 V,
-   100 W at most) switches the power supply through a short silicone cable: the Fenix
-   power unit hangs inside on the other side of the same wall. Power supply and
-   controller may get no warmer than 40 C. The upper run is above 1 m, where
+   100 W at most) switches the power supply through a cable of about 3 m in
+   conduit inside the left wall, on the cool side of the wool: drill the studs about
+   30 mm from their outer face, which passes behind the brace, slit the wool to fit
+   over the conduit, and photograph the route. Power supply and controller may get no
+   warmer than 40 C. The upper run is above 1 m, where
    DIN VDE 0100-703 asks for equipment rated for 125 C and cables for 170 C. The strip
    is listed for 110 C, but another page of the shop says 90 C. The electrician has to
    confirm the strip, the cables and all positions.
@@ -129,14 +131,16 @@ Status: **concept only — not construction-ready**
    power unit and temperature sensor are included; the sensor goes on the heater
    centre line 100 mm below the ceiling. The panel is drawn outside,
    left of the door, so that only it and the light remote are on the front wall. The
-   power unit is inside, low on the back wall under the upper bench: 1.13 m from the
-   heater and with its top 356 mm above the floor, against at least 1 m and at most
-   400 mm in the manual. This is allowed for the FX1104XC (11 kW, IPX5) only, not for
-   the FX1704XC, so check the type label. It weighs 1.8 kg: screw it to the lining with
-   screws of at most 30 mm, which stay clear of the foil. Its cover can be reached
-   between the two benches. Use silicone cables rated for 150 C, seal every cable hole
-   in the foil, and do not hose down that corner. The data cable is 5 m and the sensor
-   cable 4 m long. The electrician decides the final positions.
+   power unit hangs outside on the left wall, round the front corner and beside the
+   heater, with its bottom at 500 mm: dry, easy to reach, and with a short heater
+   cable. The 400 V supply is expected from the room opposite the door, along the room
+   ceiling beside the insulated pipes, but not in their channel over the sauna. It then
+   drops down the front bay of the left wall, between the wool and the outer boards,
+   in conduit, through a hole in the nogging at about 780 mm. Cables surrounded by
+   wool carry less current, so the electrician has to choose the cross-section (the
+   manual asks for at least 5 x 1.5 mm2), the fuse and the all-pole isolating switch. The data cable is 5 m and the sensor cable 4 m long;
+   keep the sensor cable apart from the mains cables. The electrician decides the
+   final positions.
 10. The 24 x 48 mm internal wall battens are shown vertically at no more than
     400 mm centres, as Thermory's sauna panel guide recommends; it allows 600 mm.
     Each has a stud behind it; the short one over the door is backed by the door

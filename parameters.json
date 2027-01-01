@@ -310,10 +310,8 @@
       "width": 284,
       "height": 276,
       "depth": 85,
-      "centre_x": 202,
-      "bottom_height": 80,
-      "max_top_height": 400,
-      "min_heater_distance": 1000
+      "centre_y": 191,
+      "bottom_height": 500
     },
     "control_panel": {
       "width": 94,
