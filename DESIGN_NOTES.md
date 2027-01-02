@@ -34,6 +34,9 @@ Status: **concept only — not construction-ready**
    upper tier also has a rear-wall ledger. Each supporting block is a full-bay
    nogging fitted between and end-fixed to adjacent studs; blocks are included
    for every stud bay intersected by a ledger.
+   The battens run only over the studs, so nine short packing pieces of batten,
+   24 x 48 x 120 mm, fill the 24 mm of air between the boards and the blocks where
+   the side ledgers are screwed on.
    A step halves the 550 mm up to the lower bench: a short third bench, 380 x 396 mm
    and 275 mm high, in the corner beside the door and away from the heater. It is built
    like the others, with a ledger on the right wall and two legs on rubber pads at its
@@ -181,8 +184,10 @@ Status: **concept only — not construction-ready**
     studs, so that each joist is fixed to a stud at both ends with an angle
     bracket; the one over the door sits on a trimmer between the door posts. The
     outer two joists are screwed to the side wall studs instead. Noggings continue the row of upper bench
-    blocking round the cabin and across the corners at 854-898 mm, except
-    behind the heater. Two more noggings, at 300 and 776 mm height, back the
+    blocking round the cabin and across the corners, except behind the heater.
+    Every other one sits 60 mm higher (854 and 914 mm), so that both ends can be
+    screwed through the studs. Only the blocks behind the side ledgers of the
+    benches stay in line. The rear ledger is screwed to the studs. Two more noggings, at 300 and 776 mm height, back the
     heater guard. Two short blocks tie the heater studs
     together. Noggings do not brace the frame
     diagonally: one 19 x 74 mm board on each of the back, left and right walls
@@ -191,7 +196,9 @@ Status: **concept only — not construction-ready**
     320 mm below the top of the corner stud. The front wall has none, because of
     the door posts. The
     ceiling needs none, because the plates are fixed to the concrete. The mineral wool
-    is squeezed behind the boards, not cut. Cut the mineral wool to each bay width. The
+    is squeezed behind the boards, not cut. Cut the mineral wool across the
+    1000 x 625 mm slab, 10 mm wider than each bay, and stack the strips: about 30
+    slabs for the 70 mm wall and ceiling bays, against 33 with cuts along the slab. The
     wool is 70 mm thick, so 4 mm of the 74 mm stud depth stays empty.
 12. Mineral wool is modelled as separate snug-fit pieces within each clear stud
     and ceiling-joist bay. Wall pieces are divided around the door header and
@@ -305,12 +312,30 @@ assumption in these notes. It stops with an error if a part is missing from the
 steps or if the timber on the shopping list is not enough. Points it shows that
 are still open:
 
-- The bench supports need long screws, about 8 x 180 mm, through 38 mm of boards
-  and battens into the studs. They are not on the shopping list yet.
 - There is no timber behind the screw holes of the heater's power unit. A spare
   piece of 44 x 74 mm between the two studs is enough.
 - The lower bench spans 2044 mm between its two side supports. The estimate is
   about 8 mm of bending with three people on it.
+
+## Screws
+
+`src/manual_screws.py` lists every screwed joint and counts it from the model. It
+stops if a screw would come out of the wood or holds in less than about four times
+its diameter. The manual prints the table and repeats the screws in each step.
+
+- Rails and noggings: two 5 x 90 mm through the stud. Where the next piece or a
+  corner stud is in the way, two 5 x 90 mm toe-screws, 35 mm from the end at 45
+  degrees, pre-drilled. The bottom rails cannot be staggered, so they have most of
+  these ends.
+- Braces 5 x 60 mm: 5 x 90 mm would come out through the foil.
+- Studs to the ceiling plates 6 x 120 mm; corner studs and outer joists 5 x 90 mm.
+- Inner joists: a 60 x 60 x 40 mm bracket below each end and a toe-screw from
+  above. A longer bracket would meet the battens. The joist over the door has no
+  stud below its front end and is screwed on through the trimmer.
+- Bench ledgers 8 x 180 mm, one at every stud and two at every packing piece.
+
+The sizes follow from the thickness of the timber and normal practice, not from a
+structural calculation.
 
 ## Measurements needed next
 

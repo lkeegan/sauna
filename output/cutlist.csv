@@ -21,6 +21,7 @@ Rear closure batten,Softwood,24x48,954.0,1,954.0,Joins the side boards at the ma
 Internal batten,Softwood,24x48,522.0,1,522.0,Screwed to the two noggings behind the heater guard
 Internal batten,Softwood,24x48,205.0,1,205.0,Closes the batten gap round the air opening; tape the foil to the wooden frame
 Internal batten,Softwood,24x48,205.0,1,205.0,Closes the batten gap round the air opening; tape the foil to the wooden frame; rip to 44 mm
+Bench support packer,Softwood,24x48,120,9,1080,"Screwed to the block behind the bench ledger, over the foil; two ledger screws go through it"
 Internal batten,Softwood,24x48,100,1,100,Closes the batten gap round the air opening; tape the foil to the wooden frame
 Internal batten,Softwood,24x48,98,1,98,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Internal batten,Softwood,24x48,68.0,1,68.0,Closes the batten gap round the air opening; tape the foil to the wooden frame
@@ -68,7 +69,7 @@ Bench wall ledger,Structural softwood,44x74,2044,1,2044,Fix through the lining i
 Stud,Structural softwood,44x74,2036,1,2036,
 Door frame member,Structural softwood,44x74,1868,2,3736,"Straight, dry timber; joints and bracing against sagging not designed"
 Ceiling joist,Structural softwood,44x74,1624,2,3248,Outer joists screwed to the side wall studs
-Ceiling joist,Structural softwood,44x74,1624,5,8120,"Angle bracket at each end, to a stud or joist trimmer"
+Ceiling joist,Structural softwood,44x74,1624,5,8120,"Angle bracket under each end, on a stud; through the joist trimmer over the door"
 Ceiling plate,Structural softwood,44x74,1476,2,2952,"Fixed flat to the concrete with 6 x 30 mm dowels and 5 x 80 mm screws, inside the studs, which are screwed to its edge"
 Ceiling plate,Structural softwood,44x74,1219.5,2,2439.0,"Fixed flat to the concrete with 6 x 30 mm dowels and 5 x 80 mm screws, inside the studs, which are screwed to its edge"
 Joist trimmer,Structural softwood,44x74,744.0,1,744.0,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
@@ -84,35 +85,35 @@ Bench wall ledger,Structural softwood,44x74,396,1,396,Fix through the lining int
 Bench ledger blocking,Structural softwood,44x74,379.0,1,379.0,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Raised bottom rail,Structural softwood,44x74,379.0,1,379.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Bench ledger blocking,Structural softwood,44x74,370.5,1,370.5,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Nogging,Structural softwood,44x74,370.5,1,370.5,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Nogging,Structural softwood,44x74,370.5,1,370.5,"Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
 Nogging,Structural softwood,44x74,370.5,1,370.5,Backs the wall ledger of the step
 Nogging,Structural softwood,44x74,370.5,1,370.5,Top of the air outlet
 Raised bottom rail,Structural softwood,44x74,370.5,2,741.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Step rail,Structural softwood,44x74,352,2,704,
-Bench ledger blocking,Structural softwood,44x74,350.0,2,700.0,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Nogging,Structural softwood,44x74,350.0,2,700.0,"Keeps the studs straight; the rear bench ledger is screwed to the studs. Staggered, so that both ends can be screwed through the studs"
 Raised bottom rail,Structural softwood,44x74,350.0,2,700.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Nogging,Structural softwood,44x74,345.0,1,345.0,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Nogging,Structural softwood,44x74,345.0,1,345.0,"Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
 Raised bottom rail,Structural softwood,44x74,345.0,1,345.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Bench ledger blocking,Structural softwood,44x74,340.0,2,680.0,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
 Bench ledger blocking,Structural softwood,44x74,340.0,1,340.0,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Nogging,Structural softwood,44x74,340.0,1,340.0,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Nogging,Structural softwood,44x74,340.0,1,340.0,"Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
 Raised bottom rail,Structural softwood,44x74,340.0,2,680.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Bench ledger blocking,Structural softwood,44x74,331.5,2,663.0,Full clear-bay nogging between studs behind lower bench ledger; end fixing and load capacity not designed
 Bench ledger blocking,Structural softwood,44x74,331.5,1,331.5,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Nogging,Structural softwood,44x74,331.5,1,331.5,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Nogging,Structural softwood,44x74,331.5,1,331.5,"Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
 Raised bottom rail,Structural softwood,44x74,331.5,2,663.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Step cross rail,Structural softwood,44x74,308,2,616,
-Bench ledger blocking,Structural softwood,44x74,288.5,1,288.5,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Nogging,Structural softwood,44x74,288.5,1,288.5,"Keeps the studs straight; the rear bench ledger is screwed to the studs. Staggered, so that both ends can be screwed through the studs"
 Raised bottom rail,Structural softwood,44x74,288.5,1,288.5,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Bench ledger blocking,Structural softwood,44x74,259.0,1,259.0,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Nogging,Structural softwood,44x74,259.0,1,259.0,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Nogging,Structural softwood,44x74,259.0,1,259.0,"Keeps the studs straight; the rear bench ledger is screwed to the studs. Staggered, so that both ends can be screwed through the studs"
+Nogging,Structural softwood,44x74,259.0,1,259.0,"Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
 Raised bottom rail,Structural softwood,44x74,259.0,2,518.0,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Bench ledger blocking,Structural softwood,44x74,244.2,2,488.4,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Nogging,Structural softwood,44x74,244.2,2,488.4,"Keeps the studs straight; the rear bench ledger is screwed to the studs. Staggered, so that both ends can be screwed through the studs"
 Nogging,Structural softwood,44x74,244.2,1,244.2,Backs the lower end of the wall upright of the heater guard
 Nogging,Structural softwood,44x74,244.2,1,244.2,Backs the upper end of the wall upright of the heater guard
-Nogging,Structural softwood,44x74,244.2,2,488.4,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Nogging,Structural softwood,44x74,244.2,2,488.4,"Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
 Raised bottom rail,Structural softwood,44x74,244.2,4,976.8,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Nogging,Structural softwood,44x74,172.5,1,172.5,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Nogging,Structural softwood,44x74,172.5,1,172.5,"Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
 Raised bottom rail,Structural softwood,44x74,172.5,1,172.5,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Step leg,Structural softwood,44x74,153,2,306,Trim to the floor; seal the lower end
 Nogging,Structural softwood,44x74,100,1,100,Side of the air outlet; stands on the bottom rail

@@ -47,7 +47,7 @@ WALLS = ("Front", "Back", "Left", "Right")
 def wall_of_frame(part):
     """Wall that a part of the frame is built into."""
     name = part["name"]
-    for word, wall in ((" left bench ledger", "Left"), (" right bench ledger", "Right"), (" rear bench ledger", "Back")):
+    for word, wall in ((" left bench ledger", "Left"), (" right bench ledger", "Right")):
         if word in name:
             return wall
     return "Front" if name.startswith("Door") else name.split()[0]
@@ -321,6 +321,16 @@ def frame_page(step, wall, notes):
         drawing.tag((u0 + u1) / 2, 1560 + 90 * (flip % 2), part["code"])
         flip += 1
     tag_parts(drawing, [p for p in parts if not is_stud(p)])
+    blocked = 0
+    for part, ends in ((p, manual_screws.nogging_ends(sys.modules[__name__]).get(id(p), ())) for p in parts):
+        for key, end in zip(("low", "high"), ends):
+            if end == "toe":
+                point = list(part["low"])
+                point[along] = part[key][along] + (12 if key == "low" else -12)
+                point[2] = part["high"][2] - 8
+                drawing.ax.plot(*view.project([point])[0][:2], "o", ms=4.2, color=RED, mec="white", mew=0.4, zorder=9)
+                blocked += 1
+    notes = list(notes) + [f"Red dots: {blocked} ends that need toe-screws. Screw all other ends through the stud."]
     rows = [(f"*{number(level)}", name, ", ".join(sorted(set(codes), key=lambda c: int(c[1:])))) for level, names in levels.items() for name, codes in names.items()]
     where = {"Front": "0 = left end of the frame (heater side)", "Back": "0 = the end behind the heater side; it is on the right in this view"}.get(wall, "0 = the end at the front wall")
     side_panel(page, 186, f"{wall.lower()} outside", where, notes, rows + [(f"*{number(t)}", "top of the studs" if t == tops[-1] else "top of the short stud", "") for t in tops], "Height of the underside")
@@ -401,6 +411,7 @@ def cut_bars(page, x, y, width, plan, stock_length, height=4.6, label_width=20):
     return y
 
 
+import manual_screws  # noqa: E402
 from manual_steps import build_pages  # noqa: E402
 
 

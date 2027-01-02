@@ -67,29 +67,29 @@ Upper left bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Stru
 Upper left bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,379.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Upper right bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,331.5,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
 Upper right bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,370.5,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Upper rear bench ledger full-bay blocking 01,Blocking,Bench ledger blocking,Structural softwood,44x74,288.5,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Upper rear bench ledger full-bay blocking 02,Blocking,Bench ledger blocking,Structural softwood,44x74,244.2,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Upper rear bench ledger full-bay blocking 03,Blocking,Bench ledger blocking,Structural softwood,44x74,244.2,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Upper rear bench ledger full-bay blocking 04,Blocking,Bench ledger blocking,Structural softwood,44x74,350.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Upper rear bench ledger full-bay blocking 05,Blocking,Bench ledger blocking,Structural softwood,44x74,350.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
-Upper rear bench ledger full-bay blocking 06,Blocking,Bench ledger blocking,Structural softwood,44x74,259.0,1,Full clear-bay nogging between studs behind upper bench ledger; end fixing and load capacity not designed
+Back nogging 01,Blocking,Nogging,Structural softwood,44x74,288.5,1,"Keeps the studs straight; the rear bench ledger is screwed to the studs. Staggered, so that both ends can be screwed through the studs"
+Back nogging 02,Blocking,Nogging,Structural softwood,44x74,244.2,1,"Keeps the studs straight; the rear bench ledger is screwed to the studs. Staggered, so that both ends can be screwed through the studs"
+Back nogging 03,Blocking,Nogging,Structural softwood,44x74,244.2,1,"Keeps the studs straight; the rear bench ledger is screwed to the studs. Staggered, so that both ends can be screwed through the studs"
+Back nogging 04,Blocking,Nogging,Structural softwood,44x74,350.0,1,"Keeps the studs straight; the rear bench ledger is screwed to the studs. Staggered, so that both ends can be screwed through the studs"
+Back nogging 05,Blocking,Nogging,Structural softwood,44x74,350.0,1,"Keeps the studs straight; the rear bench ledger is screwed to the studs. Staggered, so that both ends can be screwed through the studs"
+Back nogging 06,Blocking,Nogging,Structural softwood,44x74,259.0,1,"Keeps the studs straight; the rear bench ledger is screwed to the studs. Staggered, so that both ends can be screwed through the studs"
 Front heater stud block lower,Blocking,Nogging,Structural softwood,44x74,72.0,1,Ties the two heater studs together; screw them together before standing them up
 Front heater stud block upper,Blocking,Nogging,Structural softwood,44x74,72.0,1,Ties the two heater studs together; screw them together before standing them up
 Front heater guard nogging,Blocking,Nogging,Structural softwood,44x74,244.2,1,Backs the lower end of the wall upright of the heater guard
 Front heater guard nogging upper,Blocking,Nogging,Structural softwood,44x74,244.2,1,Backs the upper end of the wall upright of the heater guard
-Front nogging 01,Blocking,Nogging,Structural softwood,44x74,172.5,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
-Front nogging 02,Blocking,Nogging,Structural softwood,44x74,244.2,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
-Front nogging 03,Blocking,Nogging,Structural softwood,44x74,244.2,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
-Front nogging 04,Blocking,Nogging,Structural softwood,44x74,259.0,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Front nogging 01,Blocking,Nogging,Structural softwood,44x74,172.5,1,"Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
+Front nogging 02,Blocking,Nogging,Structural softwood,44x74,244.2,1,"Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
+Front nogging 03,Blocking,Nogging,Structural softwood,44x74,244.2,1,"Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
+Front nogging 04,Blocking,Nogging,Structural softwood,44x74,259.0,1,"Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
 Front left corner block,Blocking,Nogging,Structural softwood,44x74,68.0,1,Ties the corner stud to the stud beside it
 Front right corner block,Blocking,Nogging,Structural softwood,44x74,68,1,Ties the corner stud to the stud beside it
 Front air inlet head,Blocking,Nogging,Structural softwood,44x74,72.0,1,Top of the air inlet
 Back left corner block,Blocking,Nogging,Structural softwood,44x74,68.0,1,Ties the corner stud to the stud beside it
 Back right corner block,Blocking,Nogging,Structural softwood,44x74,68,1,Ties the corner stud to the stud beside it
-Left nogging 01,Blocking,Nogging,Structural softwood,44x74,345.0,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
-Left nogging 02,Blocking,Nogging,Structural softwood,44x74,340.0,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
-Right nogging 01,Blocking,Nogging,Structural softwood,44x74,370.5,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
-Right nogging 02,Blocking,Nogging,Structural softwood,44x74,331.5,1,Continues the row of upper bench blocking round the cabin; keeps the studs straight
+Left nogging 01,Blocking,Nogging,Structural softwood,44x74,345.0,1,"Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
+Left nogging 02,Blocking,Nogging,Structural softwood,44x74,340.0,1,"Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
+Right nogging 01,Blocking,Nogging,Structural softwood,44x74,370.5,1,"Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
+Right nogging 02,Blocking,Nogging,Structural softwood,44x74,331.5,1,"Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
 Right step nogging,Blocking,Nogging,Structural softwood,44x74,370.5,1,Backs the wall ledger of the step
 Right air outlet head,Blocking,Nogging,Structural softwood,44x74,370.5,1,Top of the air outlet
 Air inlet upper batten,Battens,Internal batten,Softwood,24x48,68.0,1,Closes the batten gap round the air opening; tape the foil to the wooden frame
@@ -235,6 +235,15 @@ Right internal batten 05,Battens,Internal batten,Softwood,24x74,1978,1,Ends kept
 Heater mounting batten 01,Battens,Internal batten,Softwood,24x48,1978,1,At the hole spacing of the heater bracket; fix through to the stud behind and seal the vapour barrier
 Heater mounting batten 02,Battens,Internal batten,Softwood,24x48,1978,1,At the hole spacing of the heater bracket; fix through to the stud behind and seal the vapour barrier
 Heater guard batten,Battens,Internal batten,Softwood,24x48,522.0,1,Screwed to the two noggings behind the heater guard
+Lower left support packer 01,Battens,Bench support packer,Softwood,24x48,120,1,"Screwed to the block behind the bench ledger, over the foil; two ledger screws go through it"
+Lower left support packer 02,Battens,Bench support packer,Softwood,24x48,120,1,"Screwed to the block behind the bench ledger, over the foil; two ledger screws go through it"
+Lower right support packer 03,Battens,Bench support packer,Softwood,24x48,120,1,"Screwed to the block behind the bench ledger, over the foil; two ledger screws go through it"
+Lower right support packer 04,Battens,Bench support packer,Softwood,24x48,120,1,"Screwed to the block behind the bench ledger, over the foil; two ledger screws go through it"
+Upper left support packer 05,Battens,Bench support packer,Softwood,24x48,120,1,"Screwed to the block behind the bench ledger, over the foil; two ledger screws go through it"
+Upper left support packer 06,Battens,Bench support packer,Softwood,24x48,120,1,"Screwed to the block behind the bench ledger, over the foil; two ledger screws go through it"
+Upper right support packer 07,Battens,Bench support packer,Softwood,24x48,120,1,"Screwed to the block behind the bench ledger, over the foil; two ledger screws go through it"
+Upper right support packer 08,Battens,Bench support packer,Softwood,24x48,120,1,"Screwed to the block behind the bench ledger, over the foil; two ledger screws go through it"
+Step support packer 09,Battens,Bench support packer,Softwood,24x48,120,1,"Screwed to the block behind the bench ledger, over the foil; two ledger screws go through it"
 Ceiling internal batten 01,Battens,Internal batten,Softwood,24x48,2080,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Ceiling internal batten 02,Battens,Internal batten,Softwood,24x48,2080,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
 Ceiling internal batten 03,Battens,Internal batten,Softwood,24x48,2080,1,Ends kept clear for cavity drainage and drying; align wall battens with framing
@@ -389,11 +398,11 @@ Door stop latch side,Door,Door stop,Spruce,30x45,1880,1,"Rebate 20 x 8 mm, then 
 Door stop hinge side,Door,Door stop,Spruce,30x45,1880,1,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove sideways into the inner corner; fix last, with slotted holes for adjustment towards the door"
 Door stop top,Door,Door stop,Spruce,30x45,640,1,"Rebate 20 x 8 mm, then cut a 5 x 5 mm groove sideways into the inner corner; fix last, with slotted holes for adjustment towards the door"
 Ceiling joist 01,CeilingFraming,Ceiling joist,Structural softwood,44x74,1624,1,Outer joists screwed to the side wall studs
-Ceiling joist 02,CeilingFraming,Ceiling joist,Structural softwood,44x74,1624,1,"Angle bracket at each end, to a stud or joist trimmer"
-Ceiling joist 03,CeilingFraming,Ceiling joist,Structural softwood,44x74,1624,1,"Angle bracket at each end, to a stud or joist trimmer"
-Ceiling joist 04,CeilingFraming,Ceiling joist,Structural softwood,44x74,1624,1,"Angle bracket at each end, to a stud or joist trimmer"
-Ceiling joist 05,CeilingFraming,Ceiling joist,Structural softwood,44x74,1624,1,"Angle bracket at each end, to a stud or joist trimmer"
-Ceiling joist 06,CeilingFraming,Ceiling joist,Structural softwood,44x74,1624,1,"Angle bracket at each end, to a stud or joist trimmer"
+Ceiling joist 02,CeilingFraming,Ceiling joist,Structural softwood,44x74,1624,1,"Angle bracket under each end, on a stud; through the joist trimmer over the door"
+Ceiling joist 03,CeilingFraming,Ceiling joist,Structural softwood,44x74,1624,1,"Angle bracket under each end, on a stud; through the joist trimmer over the door"
+Ceiling joist 04,CeilingFraming,Ceiling joist,Structural softwood,44x74,1624,1,"Angle bracket under each end, on a stud; through the joist trimmer over the door"
+Ceiling joist 05,CeilingFraming,Ceiling joist,Structural softwood,44x74,1624,1,"Angle bracket under each end, on a stud; through the joist trimmer over the door"
+Ceiling joist 06,CeilingFraming,Ceiling joist,Structural softwood,44x74,1624,1,"Angle bracket under each end, on a stud; through the joist trimmer over the door"
 Ceiling joist 07,CeilingFraming,Ceiling joist,Structural softwood,44x74,1624,1,Outer joists screwed to the side wall studs
 Upper bench top board 01,Benches,Upper bench top board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Upper bench top board 02,Benches,Upper bench top board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps

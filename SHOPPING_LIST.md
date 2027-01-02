@@ -78,32 +78,38 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
-| [Spax 6 x 120 mm, 100 pieces (Bauhaus)](https://bauhaus.info/holzschrauben-spanplattenschrauben/spax-tellerkopfschraube-hiforce-wirox/p/27589252) | 1 | 28.70 | 28.70 | search result | Studs to ceiling plates and corners |
-| [Dowels fischer DuoPower 6 x 30 mm, 28 pieces (Bauhaus)](https://www.bauhaus.info/spreizduebel/fischer-duopower-universal-duebel-2-k/p/24509525) | 1 | 5.00 | 5.00 | **estimate** | Ceiling plates to the concrete, 18 needed; holes 40 mm deep |
-| Spax 5 x 80 mm, about 50 pieces (Bauhaus) | 1 | 8.00 | 8.00 | **estimate** | For these dowels, through the 44 mm plates; no product chosen |
-| [Spax 5 x 90 mm, 90 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/spax-universalschraube/p/10015514) | 3 | 15.95 | 47.85 | search result | Rails, noggings and bench frames; quantity estimated |
-| [Stainless 4.5 x 50 mm, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/20077048) | 1 | 34.15 | 34.15 | search result | Battens to studs |
+| [Spax 6 x 120 mm, 100 pieces (Bauhaus)](https://bauhaus.info/holzschrauben-spanplattenschrauben/spax-tellerkopfschraube-hiforce-wirox/p/27589252) | 1 | 28.70 | 28.70 | search result | Studs to the ceiling plates and door frame, 40 needed |
+| [Dowels fischer DuoPower 6 x 30 mm, 28 pieces (Bauhaus)](https://www.bauhaus.info/spreizduebel/fischer-duopower-universal-duebel-2-k/p/24509525) | 2 | 5.00 | 10.00 | **estimate** | Ceiling plates to the concrete (18) and battens to the room wall (12); holes 40 mm deep |
+| Spax 5 x 80 mm, about 50 pieces (Bauhaus) | 1 | 8.00 | 8.00 | **estimate** | Ceiling plates to the dowels, hinge-side door posts, window posts, 31 needed; no product chosen |
+| [Spax 5 x 60 mm, 150 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/spax-universalschraube/p/10019510) | 1 | 14.00 | 14.00 | **estimate** | Diagonal braces and battens on the room wall, 78 needed |
+| [Screws 8 x 180 mm with washer head, 25 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-holzbauschraube-tx/p/20089007) | 2 | 25.00 | 50.00 | **estimate** | Bench and step supports through boards and battens, 30 needed |
+| Screws 4 x 35 mm, about 100 pieces (Bauhaus) | 1 | 5.00 | 5.00 | **estimate** | Joist brackets, 54 needed; no product chosen. Check that the heads fit the holes of the brackets |
+| [Spax 5 x 90 mm, 90 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/spax-universalschraube/p/10015514) | 4 | 15.95 | 63.80 | search result | Rails, noggings, corners and joists, 291 needed |
+| [Stainless 4.5 x 50 mm, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/20077048) | 2 | 34.15 | 68.30 | search result | Battens and heater guard rails, 271 needed |
+| [Stainless 5 x 60 mm A2, 100 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/10805384) | 2 | 15.00 | 30.00 | **estimate** | Bench and step boards from below, trim, door stop, 164 needed |
+| [Stainless 5 x 80 mm A2, 75 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/20176592) | 1 | 17.00 | 17.00 | **estimate** | Bench and step frames, 67 needed |
+| Stainless 6 x 120 mm, about 10 pieces (Bauhaus) | 1 | 8.00 | 8.00 | **estimate** | Heater guard uprights, 6 needed; no product chosen |
 | [Stainless clips Staba V2A C 4, 100 pieces with screws (Bauhaus)](https://www.bauhaus.info/paneelzubehoer/staba-edelstahlkrallen-v2a-c-4/p/22182197) | 6 | 16.55 | 99.30 | search result | Inside and inner door face, about 570. For a 4 mm groove lip; test one pack on a real board first |
 | [Clips Staba C 4, 250 pieces (Bauhaus)](https://www.bauhaus.info/paneelzubehoer/staba-profilbrettkralle-c-4/p/14437703) | 3 | 7.50 | 22.50 | **estimate** | Outside and outer door face, about 570. Price unclear (one listing says EUR 2.50) and may be out of stock |
 | Screws about 3 x 20 mm for the clips, 250 pieces (Bauhaus) | 3 | 7.50 | 22.50 | **estimate** | For the outside clips; no product chosen |
-| [Stainless screws 3.5 x 30 mm A2, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/10805281) | 1 | 15.85 | 15.85 | search result | First and last boards, hidden behind trim |
-| [Angle bracket 70 x 70 x 55 mm (Bauhaus)](https://www.bauhaus.info/schwerlastwinkel/stabilit-schwerlast-winkelverbinder/p/10676654) | 20 | 0.95 | 19.00 | search result | Two at each of 10 joist ends |
+| [Stainless screws 3.5 x 30 mm A2, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/10805281) | 1 | 15.85 | 15.85 | search result | First and last boards, hidden behind trim, 114 needed |
+| [Angle bracket 60 x 60 x 40 mm, 2.5 mm thick (Bauhaus)](https://www.bauhaus.info/lochplattenwinkel/stabilit-lochplattenwinkel/p/32109779) | 10 | 1.65 | 16.50 | search result | Under the joist ends, 9 needed. Not longer than 60 mm, or they are in the way of the battens |
 | [Staples 10 mm, 1080 pieces (Bauhaus)](https://www.bauhaus.info/tackerklammern/rapid-heftklammer-high-performance-5310/p/22893426) | 1 | 3.95 | 3.95 | search result | Type 53; check that they fit your stapler |
 | Stainless screws 5 x 100 mm, 25 pieces (Bauhaus) | 1 | 12.00 | 12.00 | **estimate** | Backrest battens into the studs, 10 needed; no product chosen |
-| [Stainless screws 4 x 40 mm A2, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/10805339) | 1 | 18.00 | 18.00 | **estimate** | Backrest boards from behind, about 70 |
+| [Stainless screws 4 x 40 mm A2, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/10805339) | 1 | 18.00 | 18.00 | **estimate** | Backrest boards from behind, 84 needed |
 | Allowance: plywood covers for the two air openings, floor strips | 1 | 20.00 | 20.00 | **estimate** | Optional; decide after trying the sauna |
-| Allowance: bench screws, hinge bolts, glazing tape | 1 | 50.00 | 50.00 | **estimate** | No products chosen yet |
-| **Subtotal** | | | **406.80** | | |
+| Allowance: hinge bolts, glazing tape | 1 | 25.00 | 25.00 | **estimate** | No products chosen yet |
+| **Subtotal** | | | **558.40** | | |
 
 ## Orders by shop
 
 | Shop | EUR | For |
 |---|---:|---|
-| Bauhaus | 2328.68 | Framing, Boards inside and outside, Insulation, foil and membrane, Backrest light, Screws and fixings |
+| Bauhaus | 2505.28 | Framing, Boards inside and outside, Insulation, foil and membrane, Backrest light, Screws and fixings |
 | Amilano | 1426.87 | Insulation, foil and membrane, Benches, Heater |
 | leds24 | 154.30 | Backrest light |
 | technischekunststoffe24 | 86.80 | Framing |
-| Not chosen yet | 70.00 | Screws and fixings |
+| Not chosen yet | 45.00 | Screws and fixings |
 | Spiegel21 | 60.00 | Door |
 | Edinger | 56.34 | Door |
 | HAUS&DACH | 24.99 | Door |
@@ -119,10 +125,10 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | Benches | 474.39 |
 | Heater | 908.99 |
 | Backrest light | 166.30 |
-| Screws and fixings | 406.80 |
-| **Total** | **4207.98** |
+| Screws and fixings | 558.40 |
+| **Total** | **4359.58** |
 
-EUR 316.80 of this is estimated.
+EUR 420.80 of this is estimated.
 
 ## Not included
 

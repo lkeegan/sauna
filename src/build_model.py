@@ -148,6 +148,7 @@ class ModelBuilder:
         self.cut_parts: list[dict] = []
         self.braces: dict[str, tuple] = {}
         self.ceiling_plates: list[tuple] = []
+        self.bench_supports: list[tuple] = []  # ledgers and the side wall blocks behind them
         self.quantities: list[dict] = []
         self.checks: list[dict] = []
         self.wall_insulation_area = 0.0
@@ -590,6 +591,8 @@ class ModelBuilder:
                 ]
                 for bay_index, (bay_start, bay_end) in enumerate(supported_side_bays, start=1):
                     bay_length = bay_end - bay_start
+                    ledger_back = min(ledger_end, depth - frame_depth) if tier == "Upper" else ledger_end
+                    self.bench_supports.append((f"{tier} {side}", side, max(bay_start, ledger_start), min(bay_end, ledger_back), ledger_z + ledger_height / 2))
                     self.add_box(
                         "Blocking",
                         f"{tier} {side} bench ledger full-bay blocking {bay_index:02d}",
@@ -608,17 +611,21 @@ class ModelBuilder:
                     bay_length = bay_end - bay_start
                     self.add_box(
                         "Blocking",
-                        f"{tier} rear bench ledger full-bay blocking {bay_index:02d}",
-                        (bay_start, y_back, ledger_z),
+                        f"Back nogging {bay_index:02d}",
+                        (bay_start, y_back, ledger_z + self.row_offset(bay_index)),
                         (bay_length, sd, ledger_height),
-                        category="Bench ledger blocking",
+                        category="Nogging",
                         material="Structural softwood",
                         color="blocking",
                         cut_length=bay_length,
                         section=section,
-                        notes=notes,
+                        notes="Keeps the studs straight; the rear bench ledger is screwed to the studs. Staggered, so that both ends can be screwed through the studs",
                         count_in_cutlist=True,
                     )
+
+    def row_offset(self, index: int) -> float:
+        """Every other nogging of a row sits higher, so that its ends can be screwed through the studs."""
+        return self.p["wall"]["nogging_stagger"] * (index % 2)
 
     def plan_braces(self):
         """Lay out one diagonal board per wall without a door, let into the outer faces of the studs."""
@@ -773,7 +780,7 @@ class ModelBuilder:
         room, wall, door, bench, heater = self.p["room"], self.p["wall"], self.p["door"], self.p["benches"], self.p["heater"]
         width, depth, sw = room["interior_width"], room["interior_depth"], wall["stud_width"]
         row_z = bench["upper_height"] - bench["slat_thickness"] - bench["frame_depth"] - bench["frame_width"]
-        row_notes = "Continues the row of upper bench blocking round the cabin; keeps the studs straight"
+        row_notes = "Continues the row of upper bench blocking round the cabin; keeps the studs straight. Staggered, so that both ends can be screwed through the studs"
         mounts = self.heater_stud_positions()
 
         def heater_blocks(start: float, end: float):
@@ -793,20 +800,27 @@ class ModelBuilder:
                 if not (row_z < guard_top - sw / 2 and row_z + sw / 2 > heater["guard"]["lower_nogging_height"]):
                     blocks["Front"].append(("heater guard nogging upper", *guard_bay, guard_top - 2 - sw, guard_top - 2, "Backs the upper end of the wall upright of the heater guard"))
             front_bays = [bay for bay in front_bays if not math.isclose(bay[0], mounts[0] + sw)]
-        blocks["Front"].extend((f"nogging {index:02d}", *bay, row_z, row_z + sw, row_notes) for index, bay in enumerate(front_bays, start=1))
+        for index, bay in enumerate(front_bays, start=1):
+            z = row_z + self.row_offset(index)
+            blocks["Front"].append((f"nogging {index:02d}", *bay, z, z + sw, row_notes))
+        row_lengths = {"Front": len(front_bays), "Back": len(self.clear_bays(width, sw, self.back_stud_positions()))}
         reach = self.corner_reach()[1] - sw
         for wall_name in ("Front", "Back"):
-            for side, start, end in (("left", -reach, 0.0), ("right", width, width + reach)):
-                blocks.setdefault(wall_name, []).append((f"{side} corner block", start, end, row_z, row_z + sw, "Ties the corner stud to the stud beside it"))
+            for side, start, end, place in (("left", -reach, 0.0, 0), ("right", width, width + reach, row_lengths[wall_name] + 1)):
+                z = row_z + self.row_offset(place)
+                blocks.setdefault(wall_name, []).append((f"{side} corner block", start, end, z, z + sw, "Ties the corner stud to the stud beside it"))
         for side in ("left", "right"):
             pieces = blocks[side.capitalize()] = []
             number = 0
-            for start, end in self.clear_bays(depth, sw, self.side_stud_positions(side)):
+            side_bays = self.clear_bays(depth, sw, self.side_stud_positions(side))
+            bench_bay = next(index for index, bay in enumerate(side_bays) if bay[1] > depth - bench["upper_depth"])
+            for index, (start, end) in enumerate(side_bays):
                 if side == heater["wall"] and math.isclose(start, mounts[0] + sw):
                     pieces.extend(heater_blocks(start, end))
                 elif end <= depth - bench["upper_depth"]:
                     number += 1
-                    pieces.append((f"nogging {number:02d}", start, end, row_z, row_z + sw, row_notes))
+                    z = row_z + self.row_offset(bench_bay - index)  # the bench blocks themselves stay in line
+                    pieces.append((f"nogging {number:02d}", start, end, z, z + sw, row_notes))
         step_side, step_start, step_end, low, high = self.step_layout()
         for start, end in self.clear_bays(depth, sw, self.side_stud_positions(step_side)):
             if min(end, step_end) - max(start, step_start) > sw:
@@ -918,6 +932,15 @@ class ModelBuilder:
             guard = self.p["heater"]["guard"]
             low = guard["lower_nogging_height"] - wall["stud_width"] / 2
             self.add_box("Battens", "Heater guard batten", (self.guard_wall_upright() - batten_width / 2, front_y, low), (batten_width, batten_depth, guard["height"] - low), category="Internal batten", material="Softwood", color="batten", cut_length=guard["height"] - low, section=section, notes="Screwed to the two noggings behind the heater guard", count_in_cutlist=True)
+
+        # Fill the space between the boards and the blocks where the bench ledgers are screwed on.
+        step_side, step_start, step_end, low, high = self.step_layout()
+        step_bays = [bay for bay in self.clear_bays(depth, wall["stud_width"], self.side_stud_positions(step_side)) if min(bay[1], step_end) - max(bay[0], step_start) > wall["stud_width"]]
+        supports = self.bench_supports + [("Step", step_side, max(start, step_start), min(end, step_end), (low + high) / 2) for start, end in step_bays]
+        length = self.p["benches"]["support_packer_length"]
+        for index, (label, side, start, end, z) in enumerate(supports, start=1):
+            corner = (left_x if side == "left" else right_x, (start + end - length) / 2, z - batten_width / 2)
+            self.add_box("Battens", f"{label} support packer {index:02d}", corner, (batten_depth, length, batten_width), category="Bench support packer", material="Softwood", color="batten", cut_length=length, section=section, notes="Screwed to the block behind the bench ledger, over the foil; two ledger screws go through it", count_in_cutlist=True)
 
         ceiling_z = height + inside
         ceiling_span = depth - 2 * end_clearance
@@ -1338,7 +1361,7 @@ class ModelBuilder:
             "Back",
             y_back,
             standard_bays_x,
-            [(0, width, upper_ledger_z, upper_ledger_z + ledger_height)] + trimmer_obstructions.get("Back", []) + nogging_obstructions["Back"],
+            [(*bay, upper_ledger_z + self.row_offset(index), upper_ledger_z + self.row_offset(index) + ledger_height) for index, bay in enumerate(standard_bays_x)] + trimmer_obstructions.get("Back", []) + nogging_obstructions["Back"],
             cavity_bottom,
             cavity_top,
         )
@@ -1427,9 +1450,9 @@ class ModelBuilder:
         joist_length = depth + 2 * (inside + batten)
         joist_z = height + inside + batten
         for index, x in enumerate(self.joist_positions(), start=1):
-            self.add_box("CeilingFraming", f"Ceiling joist {index:02d}", (x, joist_y, joist_z), (joist["joist_width"], joist_length, joist["joist_depth"]), category="Ceiling joist", material="Structural softwood", color="framing", cut_length=joist_length, section=section, notes="Outer joists screwed to the side wall studs" if index in (1, len(self.joist_positions())) else "Angle bracket at each end, to a stud or joist trimmer", count_in_cutlist=True)
+            self.add_box("CeilingFraming", f"Ceiling joist {index:02d}", (x, joist_y, joist_z), (joist["joist_width"], joist_length, joist["joist_depth"]), category="Ceiling joist", material="Structural softwood", color="framing", cut_length=joist_length, section=section, notes="Outer joists screwed to the side wall studs" if index in (1, len(self.joist_positions())) else "Angle bracket under each end, on a stud; through the joist trimmer over the door", count_in_cutlist=True)
 
-        self.quantities.append({"item": f"Angle bracket or joist hanger for {joist['joist_width']:g} x {joist['joist_depth']:g} mm joists", "quantity": 2 * (len(self.joist_positions()) - 2), "unit": "pieces", "basis": "Both ends of the joists that are not screwed to a side wall; size not designed"})
+        self.quantities.append({"item": f"Angle bracket 60 x 60 x 40 mm under {joist['joist_width']:g} x {joist['joist_depth']:g} mm joists", "quantity": 2 * (len(self.joist_positions()) - 2) - 1, "unit": "pieces", "basis": "Both ends of the joists that are not screwed to a side wall, except over the door; size not designed"})
         foil_wall_area = 2 * (width + depth + 4 * (inside + batten)) * (height + inside + batten - wall["floor_gap"]) - self.p["door"]["width"] * (self.p["door"]["height"] - wall["floor_gap"]) + self.door_foil_area
         ceiling_area = (width + 2 * (inside + batten)) * (depth + 2 * (inside + batten))
         cuts = self.internal_cladding_cut_lengths + self.external_cladding_cut_lengths

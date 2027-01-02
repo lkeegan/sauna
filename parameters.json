@@ -137,6 +137,7 @@
     "stud_width": 44,
     "stud_depth": 74,
     "stud_spacing": 400,
+    "nogging_stagger": 60,
     "insulation_depth": 70,
     "foil_thickness_display": 0.5,
     "internal_batten_depth": 24,
@@ -226,6 +227,7 @@
   },
   "benches": {
     "support": "wall_ledgers",
+    "support_packer_length": 120,
     "upper_height": 1000,
     "upper_depth": 654,
     "lower_height": 550,

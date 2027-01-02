@@ -2,10 +2,17 @@
 
 from __future__ import annotations
 
+from manual_joints import join_page, screw_page
+from manual_screws import checked, hardware
+
 import copy
 from collections import Counter
 
 CONTENTS = []
+
+
+def screws_in(m, step):
+    return hardware(checked(m), step)
 
 
 def build_pages(m):
@@ -59,6 +66,11 @@ def build_pages(m):
     page.table(PANEL[0], y, [("Step", 6, "right"), ("", 9, "left"), ("Page", PANEL[1], "right")], [("", "Cutting lists and cutting plans", "2")] + [("*" + str(n), t, str(s)) for n, t, s in CONTENTS], size=7.2, leading=1.75)
 
     cutting_pages(m)
+    table = checked(m)
+    screws_for = lambda number_: hardware(table, number_)
+    contents.append(("", "How to join the timber, and all screws", len(m.PAGES) + 1))
+    join_page(m)
+    screw_page(m, table)
 
     # ------------------------------------------------------------ 1 floor
     step(1, "Mark the floor", [])
@@ -105,11 +117,11 @@ def build_pages(m):
         "Measure the height of the room before you cut the studs. They end 10 mm below the concrete.",
         f"Cut the studs: {number(stud_length)} mm where the floor is at height 0, longer where it is lower.",
         "Lay the frame on the floor with its outer side up. Mark all studs together, lying side by side, so that the noggings line up.",
-        "Screw through the studs into the ends of the rails and noggings, two screws at each end.",
+        "Start at one end. Screw the short pieces at the corner between their two studs first. Then fit the rails and noggings of each bay before you add the next stud. The page 'How to join the timber' shows the two ways.",
         "The short stud in the middle carries the trimmer under the water pipes.",
         "The picture already shows the notches for the brace: you cut them in step 3.",
         "Fix a rubber pad of two layers under each stud, for example with double-sided tape.",
-    ], ["Spax 5 x 90 mm for rails and noggings", "20 mm rubber pads, 2 layers of 10 mm, one under each stud"])
+    ], screws_for(2) + ["20 mm rubber pads, 2 layers of 10 mm, one under each stud"])
     page, drawing = m.frame_page(2, "Back", ["The bottom rails follow the floor: 20 mm above it, wherever it is.", "The trimmer stands on edge, flush with the inside of the studs. The pipes pass above it."])
     drawing.callout(-1309, 2200, "free for the pipes", (0, 7))
 
@@ -122,12 +134,12 @@ def build_pages(m):
     drawing.outline(*OUTSIDE["Back"].rectangle(membrane[0]), colour="#4a6a9a")
     y = m.parts_table(page, 186, brace_back)
     y = page.heading(PANEL[0], y, "Also needed")
-    y = page.paragraph(PANEL[0], y, PANEL[1], "Breathable membrane, 3 strips of about 2.3 m from the 1 m wide roll; staples; Spax 5 x 90 mm", size=6.8, bullet="-")
+    y = page.paragraph(PANEL[0], y, PANEL[1], "Breathable membrane, 3 strips of about 2.3 m from the 1 m wide roll; staples; " + screws_for(3)[0], size=6.8, bullet="-")
     y = page.heading(PANEL[0], y, "What to do")
     page.steps(PANEL[0], y, PANEL[1], [
         "Check that both diagonals of the frame are equal.",
         "Lay the brace across the frame as drawn and mark both edges on every stud, rail and nogging that it crosses.",
-        "Saw the marks 19 mm deep, chisel out the wood and lay the brace in flush. Two screws at each crossing, four at each end.",
+        "Saw the marks 19 mm deep, chisel out the wood and lay the brace in flush. Two screws 5 x 60 mm at each crossing, four at each end. Longer ones would come out inside.",
         "Staple the membrane over the whole outside. Start at the bottom and let each strip overlap the one below by 100 mm.",
         "Stand the wall up with two people before the ceiling plates are fixed, because it is taller than the space below them. Slide it to its line and hold it with two slanting boards.",
         "! Keep the top clear of the water pipes while you tilt it up. The gap between the trimmer and the concrete goes round them.",
@@ -144,7 +156,7 @@ def build_pages(m):
         "Drill 6 mm holes 40 mm deep into the concrete, push in the dowels and screw the plates on.",
         "Screw the back wall to its plates: one screw through each stud, sideways into the edge of the plate. Check first that the wall is upright.",
         "! There is underfloor heating in the floor above: set the depth stop to 40 mm and never drill deeper. If there is plaster, the dowels must sit in the concrete behind it.",
-    ], ["18 dowels 6 x 30 mm with screws 5 x 80 mm", "Spax 6 x 120 mm, one for each stud"])
+    ], ["18 dowels 6 x 30 mm"] + screws_for(4))
     page = m.page_of("Ceiling plates: sizes and positions", "Seen from above, as if the concrete were glass. 0 is the front left corner of the frame on the floor.", 4)
     drawing = Drawing(page, DRAW, PLAN, back + pipes + plates, plates, bounds=(x0, y0, x1, y1), margins=(18, 8, 8, 16))
     drawing.run_h(sorted({p[k][0] for p in plates for k in ("low", "high")}), zero=x0)
@@ -159,15 +171,14 @@ def build_pages(m):
     left_parts = step(5, "Build the left wall", m.frame("Left"))
     upright = [
         "Mark the positions of the studs on the floor and on the edge of the plate.",
-        "Start with the two end studs. Screw the one at the back to the corner stud of the back wall.",
-        "Stand the studs on their pads one by one and screw them to the plate. Hold them with a batten across the bottom until the rails are in.",
-        "Fit the bottom rails, then the noggings. Measure each gap before you cut.",
+        "Start with the two end studs. Screw the one at the back to the corner stud of the back wall, from inside, through its outer 44 mm.",
+        "Go on from the front to the back: stand a stud on its pad, screw it to the plate, then fit the rail and the noggings of that bay before the next stud. Measure each gap before you cut.",
+        "Red dots on the next page mark the ends where the stud is blocked: use toe-screws.",
     ]
-    walls_hardware = ["Spax 6 x 120 mm: studs to the plate and to the corner stud, every 400 mm", "Spax 5 x 90 mm: rails and noggings"]
-    m.picture_page(5, "Build the left wall", "Stud by stud, between the corner studs of the front and back walls.", left_parts, so_far(5), (-60, 20), upright, walls_hardware)
+    m.picture_page(5, "Build the left wall", "Stud by stud, between the corner studs of the front and back walls.", left_parts, so_far(5), (-60, 20), upright, screws_for(5))
     m.frame_page(5, "Left", ["The lower blocks carry the ends of the lower bench, the row above those of the upper bench. Their height matters: measure from the level line."])
     right_parts = step(6, "Build the right wall", m.frame("Right"))
-    m.picture_page(6, "Build the right wall", "Like the left wall, with the air outlet at the bottom.", right_parts, so_far(6), (-122, 20), upright + ["Frame the air outlet near the back corner with the short post and the head."], walls_hardware)
+    m.picture_page(6, "Build the right wall", "Like the left wall, with the air outlet at the bottom.", right_parts, so_far(6), (-122, 20), upright + ["Frame the air outlet near the back corner with the short post and the head."], screws_for(6))
     page, drawing = m.frame_page(6, "Right", ["The lowest block carries the step beside the door.", "The air outlet is the opening between the stud and the short post: 207 x 100 mm in the frame."])
     drawing.callout(1275, 115, "air outlet", (-22, 12))
     front = step(7, "Build the front wall", m.frame("Front"))
@@ -175,10 +186,10 @@ def build_pages(m):
         "! The two studs of the heater stand exactly 116 mm apart, centre to centre. Check this with the bracket of the heater before you fix them.",
         "Screw the heater studs and their two blocks together before you stand them up. There is no bottom rail between them: that is the air inlet.",
         "Stand up the corner studs and screw the end studs of the side walls to them.",
-        "Stand up the three posts of the door. Screw the two on the hinge side together along their whole height.",
+        "Screw the door header and the trimmer between two door posts on the floor, then stand this frame up. Only now add the second post on the hinge side and screw the two together along their whole height.",
         f"Keep the door opening {number(door['width'])} mm wide from top to bottom: screw a spacer across its foot until the door is in.",
-        "Fit the door header, the trimmer, the rails and the noggings.",
-    ], walls_hardware)
+        "Work from left to right: fit the rails and noggings of each bay before the next stud.",
+    ], screws_for(7))
     page, drawing = m.frame_page(7, "Front", ["Behind the heater guard there are two extra noggings.", "The trimmer stands on edge, flush with the inside of the posts."])
     drawing.dim_h(*opening, 1000)
     drawing.callout(296.5, 55, "air inlet", (-11.4, 24))
@@ -195,7 +206,7 @@ def build_pages(m):
     page.steps(PANEL[0], y, PANEL[1], [
         "Make each wall upright and square first: check with a long level and compare the diagonals.",
         "Hold the brace against the studs, corner to corner, and mark both edges on everything it crosses.",
-        "Saw and chisel the notches 19 mm deep and lay the brace in flush. Two screws at each crossing, four at each end.",
+        "Saw and chisel the notches 19 mm deep and lay the brace in flush. Two screws 5 x 60 mm at each crossing, four at each end: " + f"{sum(j.count for j in table if j.step == 8)} in all.",
         "The front wall needs no brace: the other walls and the plates hold it.",
         "Check again that the door opening has the same width at the top and at the bottom.",
     ], size=7.2)
@@ -205,9 +216,10 @@ def build_pages(m):
     m.picture_page(9, "Fit the ceiling joists", "Seven joists from front to back, under the pipes.", joists, [p for p in so_far(9) if p["group"] != "CeilingPlates" and "membrane" not in p["name"]], (-60, 34), [
         f"Mark the underside of the joists on the studs: {number(joists[0]['low'][2])} mm.",
         "Screw the first and the last joist to the studs of the side walls.",
-        "Hang the other five with an angle bracket at each end. The one over the door sits against the trimmer.",
+        "Put an angle bracket under each end of the other five, on the stud, and one toe-screw from above. They must be no longer than 60 mm, or they are in the way of the battens.",
+        "The joist over the door has no stud below its front end: screw it on from outside, through the trimmer.",
         "! Check that the lowest pipe has about 20 mm of air above the joists.",
-    ], ["10 angle brackets 70 x 70 x 55 mm with their screws, one at each end of 5 joists", "Spax 6 x 120 mm for the outer joists"])
+    ], ["9 angle brackets 60 x 60 x 40 mm"] + screws_for(9))
     page = m.page_of("Ceiling joists: positions", "Seen from above; the ceiling plates are left out. 0 is the left end of the front frame.", 9)
     context = [p for p in so_far(9) if p["group"] in ("Framing",)]
     drawing = Drawing(page, DRAW, PLAN, context + joists, joists, margins=(8, 8, 16, 16))
@@ -277,13 +289,13 @@ def build_pages(m):
     # ------------------------------------------------------------ 11 outside boards
     outside = step(11, "Fit the outside boards", [p for p in group("ExternalCladding") if "membrane" not in p["name"]] + select(lambda p: "closure batten" in p["name"]))
     page = m.picture_page(11, "Fit the outside boards", "Left, right and front. The back wall keeps its membrane.", outside, so_far(11), (-60, 20), [
-        "Screw the battens to the wall with the pipes, in line with the outer face of the frame. They hold the free ends of the side boards.",
+        "Screw the battens to the wall with the pipes, with dowels, in line with the outer face of the frame. They hold the free ends of the side boards.",
         "Mark the height of every board on the studs first: the next pages give the lower edges.",
         "Start at the top, groove down. Put a clip on the lip of the groove at every stud, then push the tongue of the next board in from below. Screw the first and the last board.",
         "Check every fifth board with a level. Trim the lowest boards to follow the floor.",
         "Cut the two boards on the left round the water pipes.",
         "Behind the corner stud on the left, join two boards so that their last 250 mm can be unscrewed. This is the way to the light controls.",
-    ], ["About 570 clips C 4 with screws 3 x 20 mm", "Stainless screws 3.5 x 30 mm for the first and last boards"])
+    ], ["About 570 clips C 4 with screws 3 x 20 mm", "12 dowels 6 x 30 mm"] + screws_for(11))
     lefts, rights, fronts = ([p for p in outside if p["name"].startswith(s) and "closure" not in p["name"]] for s in ("Left", "Right", "Front"))
     for side, parts in (("Left", lefts), ("Right", rights)):
         page = m.page_of(f"Outside boards: {side.lower()} wall", "Seen from outside. The numbers at the side are the heights of the lower edges; every board covers 111 mm.", 11)
@@ -320,7 +332,10 @@ def build_pages(m):
     inner = [p for p in so_far(12) if p["group"] not in ("ExternalCladding", "CeilingPlates")]
     m.picture_page(12, "Fill in the mineral wool", "From inside. Front wall, right wall and ceiling are left out of the picture.", m.without(wool, "Front", "Right", "Top"), m.without(inner, "Front", "Right", "Top"), (-58, 28), [
         "! Wear gloves, a dust mask and long sleeves.",
-        "Cut the wool 10 mm wider and higher than the gap. Press it in so that it touches the wood on all sides.",
+        "The slabs are 1000 x 625 mm. Cut strips straight across the slab, 10 mm wider than the bay, and stack them in it. Every strip is 625 mm high.",
+        "Mix wide and narrow bays on one slab: 355 + 355 + 269 mm, 350 + 350 + 298 mm, or three of 254 mm. Cut the widest strips first and keep offcuts over 80 mm for the gaps at the corners and between the heater studs.",
+        "Above the noggings two strips fill the height. Below them use one strip and a shorter piece, cut 10 mm higher than what is left.",
+        "Press the strips tightly against each other and the wood, without gaps.",
         "The wool is 70 mm thick and the studs 74 mm: push it to the outside. Behind the braces it is squeezed, not cut.",
         "Lay cables and conduits between the wool and the outside boards, never on the inside.",
         "Above the joists, add a second layer up to the concrete, on both sides of the pipes.",
@@ -362,8 +377,9 @@ def build_pages(m):
         "The battens of the ceiling run from left to right, across the joists.",
         "Frame the two air openings with the short pieces.",
         "Two battens carry the heater and one short batten carries the heater guard. Screw these on especially well.",
+        "Screw the nine short packing pieces onto the blocks for the benches, at the height shown. The long screws of the bench supports go through them.",
         "Hold a long level across the battens and pack out low ones.",
-    ], ["Stainless screws 4.5 x 50 mm, about 200"], table=False)
+    ], screws_for(14), table=False)
     m.batten_page(14, ("Back", "Front"))
     m.batten_page(14, ("Left", "Right"))
     page = m.page_of("Battens: ceiling", "Seen from above. 0 is the foil on the front wall.", 14)
@@ -384,7 +400,7 @@ def build_pages(m):
         "Leave 10 mm free in every corner, so that the wood can swell and the air can move.",
         "Cut out the two air openings. Pull the cables of the heater, the sensor and the LED strip through.",
         "! Untreated wood only: no varnish, oil or wood preservative inside.",
-    ], ["About 560 stainless clips V2A C 4", "Stainless screws 3.5 x 30 mm"], table=False)
+    ], ["About 560 stainless clips V2A C 4"] + screws_for(15), table=False)
     for walls in (("Back", "Front"), ("Left", "Right")):
         page = m.page_of("Inside boards: " + " and ".join(w.lower() for w in walls) + " wall", "Seen from inside. The numbers at the side are the heights of the lower edges; every board covers 111 mm.", 15)
         width = DRAW[2] / 2 + 38
@@ -455,8 +471,8 @@ def build_pages(m):
     upper = step(18, "Build the upper bench", select(lambda p: p["name"].startswith("Upper") and p["group"] == "Benches"))
     bench_pages(m, 18, "upper", upper, so_far, [
         f"Mark the underside of the wall supports: {number(find(upper, 'Upper rear wall ledger')['low'][2])} mm above height 0, on the back wall and both side walls. The blocks are behind them.",
-        "Screw the three wall supports on, through the boards and battens into the studs and blocks. Put the screws where a batten is behind the boards.",
-        "! The supports are 74 mm deep, and 38 mm of boards and battens follow. Use long screws, such as 8 x 180 mm, and pre-drill. They carry the whole bench.",
+        "Screw the three wall supports on: one screw at every stud, two at every packing piece. Everywhere else there is only air behind the boards.",
+        "! The supports are 74 mm deep, and 38 mm of boards and battens follow. Use the screws 8 x 180 mm and pre-drill 5 mm. They carry the whole bench.",
         "Put the frame together on the supports: long rails at the front and back, five cross rails between them. Screw it to the supports.",
         "Screw the trim to the front rail from behind.",
         "Lay the boards with 12 mm gaps. Start with the front one: it covers the trim. The narrow strip goes to the back.",
@@ -467,21 +483,21 @@ def build_pages(m):
     lower = step(20, "Build the lower bench", select(lambda p: p["name"].startswith("Lower") and p["group"] == "Benches"))
     bench_pages(m, 20, "lower", lower, so_far, [
         f"Mark the underside of the two wall supports: {number(find(lower, 'Lower left wall ledger')['low'][2])} mm above height 0. They start {number(D - 1034)} mm from the back wall.",
-        "Screw them on like those of the upper bench, with the same long screws, into the studs and blocks.",
+        "Screw them on like those of the upper bench: one screw at the stud, two at each packing piece.",
         "Put the frame together on the supports and screw it to them.",
         "This bench spans the whole width between its two side supports. With three people on it, the long rails bend by about 8 mm, by a simple calculation. If it feels too springy, add a post under the middle of each rail.",
         "Lay the boards with 12 mm gaps and screw them on from below, as on the upper bench.",
         "Round all front edges and sand the boards.",
     ])
-    stair = step(21, "Build the step", select(lambda p: p["name"].startswith("Step")))
+    stair = step(21, "Build the step", select(lambda p: p["name"].startswith("Step") and p["group"] == "Benches"))
     m.picture_page(21, "Build the step", "In the corner to the right of the door. Front wall and left wall are left out.", stair, m.without([p for p in cabin + lower + upper], "Front", "Left", "Top"), (-128, 26), [
-        "Screw the wall support to the right wall, into the block and the second stud.",
+        "Screw the wall support to the right wall: two screws at the packing piece, one at the second stud.",
         "Put the frame together and rest it on the support.",
         "Hold the legs beside the frame, level it, and cut each leg to the floor, less 20 mm for the pad.",
         "Seal the lower ends of the legs and stand them on rubber pads.",
         "Screw on the boards from below, then the trim from behind, through the cross rail. Round its top edge.",
         "Check that the door opening stays completely free.",
-    ], ["Stainless screws 5 x 60 mm, as for the benches", "8 x 180 mm screws for the wall support", "2 rubber pads, 2 layers of 10 mm each"])
+    ], screws_for(21) + ["2 rubber pads, 2 layers of 10 mm each"])
     page = m.page_of("Step: sizes and positions", "Left: seen from above. Right: seen from the door, looking at the right wall.", 21)
     drawing = Drawing(page, (8, 11, 100, 178), PLAN, stair, stair, margins=(14, 14, 14, 16), caption="From above", bounds=(1653, 0, W, 434))
     drawing.run_h([1664, 1692], zero=W)
@@ -513,7 +529,7 @@ def build_pages(m):
         "Screw the five short rails to the front wall upright and to the loose upright at the corner, flat on the outside.",
         "Screw on the five long rails. They cover the ends of the short ones.",
         "The guard does not touch the floor and is not a seat.",
-    ], ["Stainless 6 x 120 mm screws for the two wall uprights", "Stainless 4.5 x 50 mm screws for the rails"])
+    ], screws_for(22))
     page = m.page_of("Heater guard: sizes and positions", "Left: seen from the benches. Right: seen from the door.", 22)
     for index, (view, caption, low, high, zero) in enumerate(((INSIDE["Front"], "From the benches", 0, 621, 0), (OUTSIDE["Right"], "From the door", 0, 423, 0))):
         rect = (8 + index * 108, 11, (107, 95)[index], 178)
@@ -651,14 +667,14 @@ def door_pages(m, step, so_far, opening):
     shell = [p for p in so_far(16) if p["group"] in ("ExternalCladding",) and "membrane" not in p["name"]]
     m.picture_page(16, "Build and hang the door", "The door opens outwards and closes against strips with a seal.", parts, shell, (-62, 16), [
         "! Have the hinges, the latch and the seal in your hand before you cut anything.",
-        "Build the door frame lying flat and check both diagonals. The joints are not designed: glue and screw them, and use straight, dry wood.",
+        "Build the door frame lying flat and check both diagonals. Glue and screw the joints, through the uprights into the ends of the rails; pre-drill. Use straight, dry wood.",
         "Add the outside boards. They reach 8 mm past the frame.",
         "Turn the door over. Fill in the 44 mm wool, staple the foil on and tape it, then add the inside boards and the flat strips round the edge.",
         "Measure the window opening and only then order the glass. Lay it in with glazing tape and hold it with the beads.",
         "Screw on the bars and the hinges, and hang the door with 4 mm of air on both sides.",
         "Screw the strips of the door stop into the opening last, and push in the seal.",
         "Mount the latch and make its strike fit, so that a light push from inside opens the door.",
-    ], ["Glass 340 x 520 x 8 mm, tempered; glazing tape", "Hinge set, roller latch, 4.4 m of seal, 2 handles", "44 mm wool, foil, tape, clips"], table=False)
+    ], ["Glass 340 x 520 x 8 mm, tempered; glazing tape", "Hinge set, roller latch, 4.4 m of seal, 2 handles", "44 mm wool, foil, tape, clips"] + screws_in(m, 16), table=False)
 
     frame = [p for p in parts if p["category"] == "Door frame member"]
     view = OUTSIDE["Front"]
@@ -740,7 +756,7 @@ def bench_pages(m, number_, tier, parts, so_far, instructions):
     Drawing, number, PLAN, PANEL, D, W = m.Drawing, m.number, m.PLAN, m.PANEL, m.D, m.W
     cabin = [p for p in m.group("InternalCladding")] + [p for n in m.STEP_PARTS if 17 <= n < number_ for p in m.STEP_PARTS[n]]
     title = f"Build the {tier} bench"
-    m.picture_page(number_, title, f"The top is {number(max(p['high'][2] for p in parts))} mm high. Front wall, right wall and ceiling are left out.", parts, m.without(cabin, "Front", "Right", "Top"), (-58, 26), instructions, ["Stainless screws 5 x 60 mm for the boards, 5 x 90 mm for the frame", "Long screws for the wall supports, about 8 x 180 mm"])
+    m.picture_page(number_, title, f"The top is {number(max(p['high'][2] for p in parts))} mm high. Front wall, right wall and ceiling are left out.", parts, m.without(cabin, "Front", "Right", "Top"), (-58, 26), instructions, screws_in(m, number_))
     page = m.page_of(f"{tier.capitalize()} bench: sizes and positions", "Above: the frame without the boards, seen from above. Below: seen from the right end. 0 is the finished face of the back wall, or of the left wall.", number_)
     boards = [p for p in parts if "board" in p["name"] or "fascia" in p["name"]]
     frame = [p for p in parts if p not in boards]
@@ -792,7 +808,7 @@ def backrest_pages(m, parts, so_far):
         "Screw the boards on from behind, with 12 mm gaps.",
         "Lay the strip in the groove. Both ends meet at the lower left corner, where the cable goes through the back wall. Seal the foil there.",
         "Hold the backrest 50 mm above the bench. Screw the five middle uprights to the studs, through the lowest and the highest gap between the boards.",
-    ], ["10 stainless screws 5 x 100 mm into the studs", "Stainless screws 4 x 40 mm for the boards", "LED strip, silicone end cap"])
+    ], screws_in(m, 19) + ["LED strip, silicone end cap"])
     view = m.INSIDE["Back"]
     page = m.page_of("Backrest: sizes and positions", "Seen from the bench. 0 is the finished face of the left wall. Heights on this page are measured from the top of the upper bench.", 19)
     drawing = Drawing(page, (8, 98, 203, 91), view, frame + strip, frame + strip, margins=(14, 5, 14, 18), caption="Frame with the light, without the boards", bounds=(0, 1000, W, 1548))
