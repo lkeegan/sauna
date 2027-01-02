@@ -275,7 +275,9 @@
   },
   "person": {
     "height": 1800,
-    "head_end": "right"
+    "head_end": "right",
+    "sitting_upper_x": 750,
+    "sitting_lower_x": 1350
   },
   "heater": {
     "model": "Harvia Spirit SP60FC",

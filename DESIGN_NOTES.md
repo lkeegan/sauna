@@ -38,6 +38,7 @@ Status: **concept only — not construction-ready**
    and 275 mm high, in the corner beside the door and away from the heater. It is built
    like the others, with a ledger on the right wall and two legs on rubber pads at its
    free side; trim the legs to the sloping floor. It leaves the door opening clear.
+   An aspen trim covers the board ends on that side, as they do not end at a wall.
    Visible bench timber is 28 x 90 mm natural aspen, not heat-treated, cut from
    2100 mm stock: six upper deck boards, one upper front trim, six lower deck
    boards and five backrest boards, plus the narrow rear board of the upper bench. All adjacent boards have 12 mm clear gaps.
@@ -117,7 +118,10 @@ Status: **concept only — not construction-ready**
    frame can go up stud by stud, except for the back wall: with 200 mm behind it,
    its brace and membrane have to go on while it lies flat. It is taller than the
    plate underside, so stand it up before fixing the plates. The front and back
-   plates are interrupted at the pipes. The dowels are not designed.
+   plates are interrupted at the pipes. They are fixed with 18 dowels of 6 x 30 mm
+   and 5 x 80 mm screws: 4, 3 or 2 per plate, 100 mm from its ends and at most
+   510 mm apart. The owner chose short dowels because the plates carry no weight.
+   The holes are 40 mm deep in the concrete, 10 mm more than the dowel.
 8. Two 100 mm overall-diameter insulated water pipes run above the sauna
    ceiling, front-to-back. They are clash markers, not surveyed services; their
    route is described in note 16.
@@ -252,14 +256,16 @@ Status: **concept only — not construction-ready**
     keeps the cold water pipe from warming with the sauna. Line the channel with
     breathable membrane, not foil. The insulation dries slowly, so the vapour
     barrier must be fully taped. The slab above has underfloor heating in its
-    screed; the owner plans short dowels only, staying in the concrete below it.
+    screed; the holes for the 30 mm dowels
+    are only 40 mm deep, to stay in the concrete below it.
 20. Both ceiling lights are within the sauna footprint and have to be moved. Their
     positions, and the partly hidden radiator below the window, are estimated from photos. Heating
     pipes near the ceiling on the south, west and north walls are not modelled.
 21. The lower bench lies behind the heater, its safety distances and the guard. If
     it is made deeper, its front boards are shortened beside the heater
-    automatically. A 1800 mm figure on the upper
-    bench is for scale only.
+    automatically. Four 1800 mm figures are
+    for scale only: one sitting and one lying on each bench. Each is a separate
+    object in the group "70 Person for scale"; the lying ones are hidden at first.
 22. The side cladding runs past the sauna to the masonry and closes the 200 mm gap
     behind it. The left boards are slotted for the two wall pipes. The gap is not
     accessible without unscrewing boards, so the two unused cold connections
@@ -291,6 +297,20 @@ Status: **concept only — not construction-ready**
     heater is on. The strip may get wet and is meant to be replaced; leave it off
     behind the sauna, where the gap also airs the pipes. Humid air can reach the
     cold pipe there, so insulate that pipe. Covers and strip are not modelled.
+
+## Assembly manual
+
+`output/assembly_manual.pdf` is generated from the model, so it repeats every
+assumption in these notes. It stops with an error if a part is missing from the
+steps or if the timber on the shopping list is not enough. Points it shows that
+are still open:
+
+- The bench supports need long screws, about 8 x 180 mm, through 38 mm of boards
+  and battens into the studs. They are not on the shopping list yet.
+- There is no timber behind the screw holes of the heater's power unit. A spare
+  piece of 44 x 74 mm between the two studs is enough.
+- The lower bench spans 2044 mm between its two side supports. The estimate is
+  about 8 mm of bending with three people on it.
 
 ## Measurements needed next
 
@@ -327,9 +347,9 @@ Status: **concept only — not construction-ready**
 - Electrical design and final connection must be completed by the electrician,
   including supply, protective devices, control unit, sensor, lighting and cable
   temperature ratings.
-- Fixings into the reinforced-concrete ceiling need suitable dowels, knowledge of
-  the reinforcement and services, and short drill holes. The model does not
-  specify them.
+- Before drilling into the reinforced-concrete ceiling, find out about the
+  reinforcement and services, and set the depth stop to 40 mm. If there is plaster,
+  the dowels must sit in the concrete behind it, with longer screws.
 - The rubber pads carry the walls, door, benches and heater, about 45 kg per stud
   on average with three people. Granulate pads are too weak. The pads do not even
   out a sloping floor: cut each stud to its measured length, or pack it with thin

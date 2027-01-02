@@ -21,12 +21,12 @@ Right raised bottom rail 01,Framing,Raised bottom rail,Structural softwood,44x74
 Right raised bottom rail 02,Framing,Raised bottom rail,Structural softwood,44x74,331.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Right raised bottom rail 03,Framing,Raised bottom rail,Structural softwood,44x74,331.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
 Right raised bottom rail 04,Framing,Raised bottom rail,Structural softwood,44x74,370.5,1,"Between the studs above the floor gap; carries insulation, foil and lowest boards; end fixing not designed"
-Front ceiling plate left part,CeilingPlates,Ceiling plate,Structural softwood,44x74,1219.5,1,"Fixed flat to the concrete with short dowels, inside the studs, which are screwed to its edge; dowels not designed"
-Front ceiling plate right part,CeilingPlates,Ceiling plate,Structural softwood,44x74,645.5,1,"Fixed flat to the concrete with short dowels, inside the studs, which are screwed to its edge; dowels not designed"
-Back ceiling plate left part,CeilingPlates,Ceiling plate,Structural softwood,44x74,1219.5,1,"Fixed flat to the concrete with short dowels, inside the studs, which are screwed to its edge; dowels not designed"
-Back ceiling plate right part,CeilingPlates,Ceiling plate,Structural softwood,44x74,645.5,1,"Fixed flat to the concrete with short dowels, inside the studs, which are screwed to its edge; dowels not designed"
-Left ceiling plate,CeilingPlates,Ceiling plate,Structural softwood,44x74,1476,1,"Fixed flat to the concrete with short dowels, inside the studs, which are screwed to its edge; dowels not designed"
-Right ceiling plate,CeilingPlates,Ceiling plate,Structural softwood,44x74,1476,1,"Fixed flat to the concrete with short dowels, inside the studs, which are screwed to its edge; dowels not designed"
+Front ceiling plate left part,CeilingPlates,Ceiling plate,Structural softwood,44x74,1219.5,1,"Fixed flat to the concrete with 6 x 30 mm dowels and 5 x 80 mm screws, inside the studs, which are screwed to its edge"
+Front ceiling plate right part,CeilingPlates,Ceiling plate,Structural softwood,44x74,645.5,1,"Fixed flat to the concrete with 6 x 30 mm dowels and 5 x 80 mm screws, inside the studs, which are screwed to its edge"
+Back ceiling plate left part,CeilingPlates,Ceiling plate,Structural softwood,44x74,1219.5,1,"Fixed flat to the concrete with 6 x 30 mm dowels and 5 x 80 mm screws, inside the studs, which are screwed to its edge"
+Back ceiling plate right part,CeilingPlates,Ceiling plate,Structural softwood,44x74,645.5,1,"Fixed flat to the concrete with 6 x 30 mm dowels and 5 x 80 mm screws, inside the studs, which are screwed to its edge"
+Left ceiling plate,CeilingPlates,Ceiling plate,Structural softwood,44x74,1476,1,"Fixed flat to the concrete with 6 x 30 mm dowels and 5 x 80 mm screws, inside the studs, which are screwed to its edge"
+Right ceiling plate,CeilingPlates,Ceiling plate,Structural softwood,44x74,1476,1,"Fixed flat to the concrete with 6 x 30 mm dowels and 5 x 80 mm screws, inside the studs, which are screwed to its edge"
 Front joist trimmer 01,Framing,Joist trimmer,Structural softwood,44x74,700.0,1,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
 Back joist trimmer 01,Framing,Joist trimmer,Structural softwood,44x74,744.0,1,On edge between full studs; carries joists and spans the pipe opening; size and hangers not designed
 Front stud 01,Framing,Stud,Structural softwood,44x74,2250,1,
@@ -404,13 +404,13 @@ Upper bench top board 06,Benches,Upper bench top board,Aspen,28x90,2044,1,Aspen;
 Upper bench top board 07,Benches,Upper bench top board,Aspen,28x42,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Upper bench front rail,Benches,Bench rail,Structural softwood,44x74,2044,1,
 Upper bench rear rail,Benches,Bench rail,Structural softwood,44x74,2044,1,
-Upper bench cross rail 01,Benches,Bench cross rail,Structural softwood,44x74,626,1,
-Upper bench cross rail 02,Benches,Bench cross rail,Structural softwood,44x74,626,1,
-Upper bench cross rail 03,Benches,Bench cross rail,Structural softwood,44x74,626,1,
-Upper bench cross rail 04,Benches,Bench cross rail,Structural softwood,44x74,626,1,
-Upper bench cross rail 05,Benches,Bench cross rail,Structural softwood,44x74,626,1,
-Upper left wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,626,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
-Upper right wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,626,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
+Upper bench cross rail 01,Benches,Bench cross rail,Structural softwood,44x74,538,1,
+Upper bench cross rail 02,Benches,Bench cross rail,Structural softwood,44x74,538,1,
+Upper bench cross rail 03,Benches,Bench cross rail,Structural softwood,44x74,538,1,
+Upper bench cross rail 04,Benches,Bench cross rail,Structural softwood,44x74,538,1,
+Upper bench cross rail 05,Benches,Bench cross rail,Structural softwood,44x74,538,1,
+Upper left wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,552,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
+Upper right wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,552,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
 Upper rear wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,2044,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
 Lower bench top board 01,Benches,Lower bench top board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Lower bench top board 02,Benches,Lower bench top board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
@@ -420,11 +420,11 @@ Lower bench top board 05,Benches,Lower bench top board,Aspen,28x90,2044,1,Aspen;
 Lower bench top board 06,Benches,Lower bench top board,Aspen,28x90,2044,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Lower bench front rail,Benches,Bench rail,Structural softwood,44x74,2044,1,
 Lower bench rear rail,Benches,Bench rail,Structural softwood,44x74,2044,1,
-Lower bench cross rail 01,Benches,Bench cross rail,Structural softwood,44x74,600,1,
-Lower bench cross rail 02,Benches,Bench cross rail,Structural softwood,44x74,600,1,
-Lower bench cross rail 03,Benches,Bench cross rail,Structural softwood,44x74,600,1,
-Lower bench cross rail 04,Benches,Bench cross rail,Structural softwood,44x74,600,1,
-Lower bench cross rail 05,Benches,Bench cross rail,Structural softwood,44x74,600,1,
+Lower bench cross rail 01,Benches,Bench cross rail,Structural softwood,44x74,512,1,
+Lower bench cross rail 02,Benches,Bench cross rail,Structural softwood,44x74,512,1,
+Lower bench cross rail 03,Benches,Bench cross rail,Structural softwood,44x74,512,1,
+Lower bench cross rail 04,Benches,Bench cross rail,Structural softwood,44x74,512,1,
+Lower bench cross rail 05,Benches,Bench cross rail,Structural softwood,44x74,512,1,
 Lower left wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,600,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
 Lower right wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,600,1,Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed
 Upper bench front fascia,Benches,Upper bench fascia board,Aspen,28x74,2044,1,Aspen; cut from 2100 mm stock and sawn to 74 mm height
@@ -442,12 +442,13 @@ Backrest board 02,Benches,Backrest board,Aspen,28x90,1894,1,Aspen; cut from 2100
 Backrest board 03,Benches,Backrest board,Aspen,28x90,1894,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Backrest board 04,Benches,Backrest board,Aspen,28x90,1894,1,Aspen; cut from 2100 mm stock; 12 mm gaps
 Backrest board 05,Benches,Backrest board,Aspen,28x90,1894,1,Aspen; cut from 2100 mm stock; 12 mm gaps
-Step top board 01,Benches,Step top board,Aspen,28x90,380,1,Screwed from below; round the edges
-Step top board 02,Benches,Step top board,Aspen,28x90,380,1,Screwed from below; round the edges
-Step top board 03,Benches,Step top board,Aspen,28x90,380,1,Screwed from below; round the edges
-Step top board 04,Benches,Step top board,Aspen,28x90,380,1,Screwed from below; round the edges
-Step front rail,Benches,Step rail,Structural softwood,44x74,380,1,
-Step rear rail,Benches,Step rail,Structural softwood,44x74,380,1,
+Step top board 01,Benches,Step top board,Aspen,28x90,352,1,Screwed from below; round the edges
+Step top board 02,Benches,Step top board,Aspen,28x90,352,1,Screwed from below; round the edges
+Step top board 03,Benches,Step top board,Aspen,28x90,352,1,Screwed from below; round the edges
+Step top board 04,Benches,Step top board,Aspen,28x90,352,1,Screwed from below; round the edges
+Step edge trim,Benches,Step edge trim,Aspen,28x90,396,1,Covers the board ends; screw from behind through the cross rail and round the top edge
+Step front rail,Benches,Step rail,Structural softwood,44x74,352,1,
+Step rear rail,Benches,Step rail,Structural softwood,44x74,352,1,
 Step wall-side cross rail,Benches,Step cross rail,Structural softwood,44x74,308,1,
 Step free cross rail,Benches,Step cross rail,Structural softwood,44x74,308,1,
 Step wall ledger,Benches,Bench wall ledger,Structural softwood,44x74,396,1,Fix through the lining into the nogging and the stud behind it

@@ -19,7 +19,7 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | [Timber 44 x 44 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746861) | 2 | 11.70 | 23.40 | search result | Rails around the door window, part of the bottom door rail, and the three uprights of the heater guard (pick pieces without knots for those) |
 | [Timber 34 x 54 mm, 3 m (Bauhaus)](https://www.bauhaus.info/rahmenholz/rahmenholz/p/20746852) | 2 | 8.85 | 17.70 | search result | Door stops, cut down to 30 x 45 mm |
 | [EPDM rubber cut to 44 x 74 x 10 mm (technischekunststoffe24)](https://technischekunststoffe24.de/elastomere/epdm-gummiplatten/) | 62 | 1.40 | 86.80 | **estimate** | 29 stud pads and 2 for the legs of the step, two layers each; earlier estimate EUR 50-70 |
-| **Subtotal** | | | **986.03** | | |
+| **Subtotal** | | | **991.63** | | |
 
 ## Boards inside and outside
 
@@ -54,7 +54,7 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
 | [Natural aspen bench board 28 x 90 mm, 2.1 m (Amilano)](https://amilano.de/saunabanklatten/espenholz-saunabanklatten-28x90-2100-mm) | 21 | 22.59 | 474.39 | shop page | Not the heat-treated version. 18 for the benches and backrest, 1 for the step, 2 to saw lengthwise into the rails of the heater guard and the narrow rear board of the upper bench; make these last, so that the 2 boards are spares until then |
-| **Subtotal** | | | **451.80** | | |
+| **Subtotal** | | | **474.39** | | |
 
 ## Heater
 
@@ -79,6 +79,8 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | Item | Qty | Each | Total | Price from | Notes |
 |---|---:|---:|---:|---|---|
 | [Spax 6 x 120 mm, 100 pieces (Bauhaus)](https://bauhaus.info/holzschrauben-spanplattenschrauben/spax-tellerkopfschraube-hiforce-wirox/p/27589252) | 1 | 28.70 | 28.70 | search result | Studs to ceiling plates and corners |
+| [Dowels fischer DuoPower 6 x 30 mm, 28 pieces (Bauhaus)](https://www.bauhaus.info/spreizduebel/fischer-duopower-universal-duebel-2-k/p/24509525) | 1 | 5.00 | 5.00 | **estimate** | Ceiling plates to the concrete, 18 needed; holes 40 mm deep |
+| Spax 5 x 80 mm, about 50 pieces (Bauhaus) | 1 | 8.00 | 8.00 | **estimate** | For these dowels, through the 44 mm plates; no product chosen |
 | [Spax 5 x 90 mm, 90 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/spax-universalschraube/p/10015514) | 3 | 15.95 | 47.85 | search result | Rails, noggings and bench frames; quantity estimated |
 | [Stainless 4.5 x 50 mm, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/20077048) | 1 | 34.15 | 34.15 | search result | Battens to studs |
 | [Stainless clips Staba V2A C 4, 100 pieces with screws (Bauhaus)](https://www.bauhaus.info/paneelzubehoer/staba-edelstahlkrallen-v2a-c-4/p/22182197) | 6 | 16.55 | 99.30 | search result | Inside and inner door face, about 570. For a 4 mm groove lip; test one pack on a real board first |
@@ -91,13 +93,13 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | [Stainless screws 4 x 40 mm A2, 200 pieces (Bauhaus)](https://www.bauhaus.info/holzschrauben-spanplattenschrauben/profi-depot-spanplattenschraube-a2/p/10805339) | 1 | 18.00 | 18.00 | **estimate** | Backrest boards from behind, about 70 |
 | Allowance: plywood covers for the two air openings, floor strips | 1 | 20.00 | 20.00 | **estimate** | Optional; decide after trying the sauna |
 | Allowance: bench screws, hinge bolts, glazing tape | 1 | 50.00 | 50.00 | **estimate** | No products chosen yet |
-| **Subtotal** | | | **393.80** | | |
+| **Subtotal** | | | **406.80** | | |
 
 ## Orders by shop
 
 | Shop | EUR | For |
 |---|---:|---|
-| Bauhaus | 2315.68 | Framing, Boards inside and outside, Insulation, foil and membrane, Backrest light, Screws and fixings |
+| Bauhaus | 2328.68 | Framing, Boards inside and outside, Insulation, foil and membrane, Backrest light, Screws and fixings |
 | Amilano | 1426.87 | Insulation, foil and membrane, Benches, Heater |
 | leds24 | 154.30 | Backrest light |
 | technischekunststoffe24 | 86.80 | Framing |
@@ -117,15 +119,14 @@ may be out of date, because Bauhaus blocks automatic page reading. Quantities fo
 | Benches | 474.39 |
 | Heater | 908.99 |
 | Backrest light | 166.30 |
-| Screws and fixings | 393.80 |
-| **Total** | **4194.98** |
+| Screws and fixings | 406.80 |
+| **Total** | **4207.98** |
 
-EUR 303.80 of this is estimated.
+EUR 316.80 of this is estimated.
 
 ## Not included
 
 - Delivery from Bauhaus, Amilano (the bench boards go by freight; ask for one price together with the heater), HAUS&DACH and the rubber shop
-- Fixings for the ceiling plates: short dowels approved for the concrete still have to be chosen
 - Electrician, cable and the door switch, if the heater control needs one
 - New sink, moving the two ceiling lights, insulation for the cold pipe
 - Door handles and the latch strike: make them from hardwood offcuts

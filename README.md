@@ -60,6 +60,17 @@ view, not a photorealistic material specification.
 committed before a rebuild and reflected back into `parameters.json` or
 `src/build_model.py` if they are intended to survive regeneration.
 
+Draw the assembly manual after every change of the design:
+
+```bash
+./scripts/manual.sh
+```
+
+It writes `output/assembly_manual.pdf`: cutting lists, cutting plans and 23
+building steps with the sizes and positions of all parts, taken directly from
+the model. The texts are in `src/manual_steps.py`. It needs Python with
+matplotlib and takes one to two minutes.
+
 ## Current concept
 
 - Finished outside footprint: 2296 x 1800 mm

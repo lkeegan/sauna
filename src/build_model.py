@@ -511,7 +511,7 @@ class ModelBuilder:
 
         plate_section = f"{int(plate['depth'])}x{int(plate['width'])}"
         opening = self.pipe_opening()
-        plate_notes = "Fixed flat to the concrete with short dowels, inside the studs, which are screwed to its edge; dowels not designed"
+        plate_notes = "Fixed flat to the concrete with 6 x 30 mm dowels and 5 x 80 mm screws, inside the studs, which are screwed to its edge"
         plate_width, side_length = plate["width"], depth + 2 * (inside_offset - plate["width"])
         spans = ((" left part", -inside_offset, opening[0]), (" right part", opening[1], x_right)) if opening else (("", -inside_offset, x_right),)
         layout = [
@@ -1519,8 +1519,8 @@ class ModelBuilder:
         for index, x in enumerate(support_positions, start=1):
             in_notch = x < notch_length if heater_left else x + fw > short_width
             rail_y = notch_y if notch and in_notch else y_start
-            rail_depth = y_start + depth - rail_y
-            self.add_box("Benches", f"{tier} bench cross rail {index:02d}", (x, rail_y, frame_z), (fw, rail_depth, fd), category="Bench cross rail", material="Structural softwood", color="bench", cut_length=rail_depth, section=frame_section, count_in_cutlist=True)
+            rail_depth = y_start + depth - rail_y - 2 * fw  # fits between the long rails
+            self.add_box("Benches", f"{tier} bench cross rail {index:02d}", (x, rail_y + fw, frame_z), (fw, rail_depth, fd), category="Bench cross rail", material="Structural softwood", color="bench", cut_length=rail_depth, section=frame_section, count_in_cutlist=True)
 
         if notch and notch_y - y_start > 150:
             # The notched front corner reaches too far past the middle rail to hang free.
@@ -1528,12 +1528,13 @@ class ModelBuilder:
             self.add_box("Benches", f"{tier} bench leg", (leg_x, y_start, 0), (fw, fd, frame_z), category="Bench leg", material="Structural softwood", color="bench", cut_length=frame_z, section=frame_section, notes="Carries the notched corner beside the heater; stand it on a rubber pad and shorten it to suit", count_in_cutlist=True)
 
         ledger_z = frame_z - fw
+        at_rear_wall = math.isclose(y_start + depth, room["interior_depth"])
         ledger_notes = "Fix through the lining into aligned in-wall blocking; fixing and load capacity not designed"
         for side, x in (("left", 0), ("right", width - fd)):
             ledger_y = notch_y if (side == "left") == heater_left else y_start
-            ledger_length = y_start + depth - ledger_y
+            ledger_length = y_start + depth - ledger_y - (fd if at_rear_wall else 0)  # butts against the rear ledger
             self.add_box("Benches", f"{tier} {side} wall ledger", (x, ledger_y, ledger_z), (fd, ledger_length, fw), category="Bench wall ledger", material="Structural softwood", color="bench", cut_length=ledger_length, section=frame_section, notes=ledger_notes, count_in_cutlist=True)
-        if math.isclose(y_start + depth, room["interior_depth"]):
+        if at_rear_wall:
             self.add_box("Benches", f"{tier} rear wall ledger", (0, room["interior_depth"] - fd, ledger_z), (width, fd, fw), category="Bench wall ledger", material="Structural softwood", color="bench", cut_length=width, section=frame_section, notes=ledger_notes, count_in_cutlist=True)
 
     def build_backrest(self):
@@ -1637,12 +1638,14 @@ class ModelBuilder:
         step, pad = bench["step"], self.p["wall"]["floor_gap"]
         side, start, end, ledger_z, frame_z = self.step_layout()
         slat_t, slat_w, gap = bench["slat_thickness"], bench["slat_width"], bench["slat_gap"]
-        fw, fd, length, depth = bench["frame_width"], bench["frame_depth"], step["width"], end - start
-        x = width - length if side == "right" else 0
+        fw, fd, depth = bench["frame_width"], bench["frame_depth"], end - start
+        length = step["width"] - slat_t  # the trim covers the board ends within the overall width
+        x, trim_x = (width - length, width - step["width"]) if side == "right" else (0, length)
         wall_x, free_x = (width - fw, x) if side == "right" else (0, length - fw)
         section = f"{fw:g}x{fd:g}"
         for index in range(step["board_count"]):
             self.add_box("Benches", f"Step top board {index + 1:02d}", (x, start + index * (slat_w + gap), step["height"] - slat_t), (length, slat_w, slat_t), category="Step top board", material="Aspen", color="bench", cut_length=length, section=f"{slat_t:g}x{slat_w:g}", notes="Screwed from below; round the edges", count_in_cutlist=True)
+        self.add_box("Benches", "Step edge trim", (trim_x, start, step["height"] - slat_w), (slat_t, depth, slat_w), category="Step edge trim", material="Aspen", color="bench", cut_length=depth, section=f"{slat_t:g}x{slat_w:g}", notes="Covers the board ends; screw from behind through the cross rail and round the top edge", count_in_cutlist=True)
         timber = {"material": "Structural softwood", "color": "bench", "section": section, "count_in_cutlist": True}
         for name, y in (("front", start), ("rear", end - fw)):
             self.add_box("Benches", f"Step {name} rail", (x, y, frame_z), (length, fw, fd), category="Step rail", cut_length=length, **timber)
@@ -1652,8 +1655,8 @@ class ModelBuilder:
         for name, y in (("front", start), ("rear", end - fd)):
             self.add_box("Benches", f"Step {name} leg", (free_x, y, pad), (fw, fd, frame_z - pad), category="Step leg", cut_length=frame_z - pad, notes="Trim to the floor; seal the lower end", **timber)
             self.add_box("Benches", f"Step {name} leg pad", (free_x, y, 0), (fw, fd, pad), category="Step leg pad", material="Solid EPDM rubber", color="seal", section=section, notes="As under the studs")
-        boards = self.stock_pieces([length] * step["board_count"], [bench["board_stock_length"]])
-        self.quantities.append({"item": "Aspen bench boards for the step", "quantity": sum(boards.values()), "unit": "pieces", "basis": f"{step['board_count']} boards of {length:g} mm"})
+        boards = self.stock_pieces([length] * step["board_count"] + [depth], [bench["board_stock_length"]])
+        self.quantities.append({"item": "Aspen bench boards for the step", "quantity": sum(boards.values()), "unit": "pieces", "basis": f"{step['board_count']} boards of {length:g} mm and a trim of {depth:g} mm"})
         self.quantities.append({"item": "Solid EPDM rubber pads for the step legs", "quantity": 2, "unit": "pieces", "basis": "Same size as the stud pads"})
 
     def build_benches(self):
@@ -1814,7 +1817,7 @@ class ModelBuilder:
         self.quantities.append({"item": f"Solid EPDM rubber stud pads, {wall['stud_width']:.0f}x{wall['stud_depth']:.0f}x{gap:.0f} mm", "quantity": self.stud_pad_count, "unit": "pieces", "basis": "One under each stud and door post"})
 
     def build_person(self):
-        """Add a simplified figure lying on the upper bench, for scale only."""
+        """Add simplified figures lying and sitting on both benches, for scale only."""
         room, bench, person = self.p["room"], self.p["benches"], self.p["person"]
         scale = person["height"] / 1800
         if person["height"] > room["interior_width"]:
@@ -1848,14 +1851,70 @@ class ModelBuilder:
                 ellipsoid((950, side * 230, 24), (85, 38, 22)),
             ]
         figure = parts[0].multiFuse(parts[1:])
+        figure = figure.scaled(scale) if scale != 1 else figure
         length_margin = (room["interior_width"] - person["height"]) / 2
-        bench_front = room["interior_depth"] - bench["upper_depth"]
-        bench_back = room["interior_depth"] - bench["slat_thickness"] - 20
+        upper_front, lower_front = room["interior_depth"] - bench["upper_depth"], self.lower_bench_front()
         head_right = person["head_end"] == "right"
         origin_x = room["interior_width"] - length_margin if head_right else length_margin
-        placement = App.Placement(App.Vector(origin_x, (bench_front + bench_back) / 2, bench["upper_height"]), App.Rotation(App.Vector(0, 0, 1), 180 if head_right else 0))
-        figure = figure.scaled(scale) if scale != 1 else figure
-        self.add_box("Person", "Person lying on upper bench", (0, 0, 0), (1, 1, 1), category="Reference only", material="Not applicable", color="person", notes=f"{person['height']:.0f} mm tall figure for scale; hide or show with this group", shape=figure).Placement = placement
+        rotation = App.Rotation(App.Vector(0, 0, 1), 180 if head_right else 0)
+        for tier, front, back in (("upper", upper_front, self.backrest_front()), ("lower", lower_front, lower_front + bench["lower_depth"])):
+            lying = self.add_box("Person", f"Person lying on {tier} bench", (0, 0, 0), (1, 1, 1), category="Reference only", material="Not applicable", color="person", notes=f"{person['height']:.0f} mm tall figure for scale; hidden by default, select it and press the space bar to show it", shape=figure)
+            lying.Placement = App.Placement(App.Vector(origin_x, (front + back) / 2, bench[f"{tier}_height"]), rotation)
+            if lying.ViewObject is not None:
+                lying.ViewObject.Visibility = False  # shares its bench with the sitting figure
+
+        # On the upper bench the knees only bend in front of the seat, so the figure sits forward and leans on the
+        # backrest. On the lower bench it sits upright against the front of the upper bench.
+        knee_clearance = 10
+        reach, shin = 555 * scale, 50 * scale
+        for tier, x, seat, seat_front, rest in (
+            ("upper", person["sitting_upper_x"], bench["upper_height"], upper_front, self.backrest_front()),
+            ("lower", person["sitting_lower_x"], bench["lower_height"], lower_front, upper_front),
+        ):
+            back = min(rest, seat_front + reach - shin - knee_clearance)
+            lean = math.degrees(math.asin(min(1, (rest - back) / (500 * scale))))
+            floor = bench["lower_height"] if tier == "upper" else 0
+            figure = self.sitting_figure(lean, hanging=seat - floor > 460 * scale)
+            figure = figure.scaled(scale) if scale != 1 else figure
+            self.add_box("Person", f"Person sitting on {tier} bench", (0, 0, 0), (1, 1, 1), category="Reference only", material="Not applicable", color="person", notes=f"{person['height']:.0f} mm tall figure for scale; select it and press the space bar to hide it", shape=figure).Placement.Base = App.Vector(x, back, seat)
+
+    def backrest_front(self) -> float:
+        """Depth position of the face of the backrest boards."""
+        return next(o for o in self.solids if o.Label == "Backrest board 01").Shape.BoundBox.YMin
+
+    @staticmethod
+    def sitting_figure(lean: float, hanging: bool):
+        """1800 mm tall figure sitting at the origin: back at y = 0, facing -y, seat at z = 0; lean in degrees."""
+        def capsule(start, end, r_start, r_end):
+            axis = end - start
+            body = Part.makeCylinder(r_start, axis.Length, start, axis) if r_start == r_end else Part.makeCone(r_start, r_end, axis.Length, start, axis)
+            return [body, Part.makeSphere(r_start, start), Part.makeSphere(r_end, end)]
+
+        def stretched(shape, x, y=1.0, z=1.0):
+            return shape.transformGeometry(App.Matrix(x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0))
+
+        point, hip = App.Vector, App.Vector(0, -105, 100)
+        turn = App.Placement(App.Vector(), App.Rotation(App.Vector(1, 0, 0), -lean), hip)
+        trunk = [stretched(shape, 1.7) for shape in capsule(hip, point(0, -105, 500), 100, 105)]
+        trunk += capsule(point(0, -110, 560), point(0, -110, 760), 58, 55)
+        head = stretched(Part.makeSphere(1), 78, 98, 118)
+        head.translate(point(0, -115, 822))
+        trunk.append(head)
+        for shape in trunk:
+            shape.Placement = turn.multiply(shape.Placement)
+        parts = trunk
+        for side in (-1, 1):
+            shoulder = turn.multVec(point(side * 185, -105, 550))
+            elbow, wrist = point(side * 225, -140, 300), point(side * 130, -400, 175)
+            knee, ankle = point(side * 110, -555, 55), point(side * 110, -555, -370)
+            toe = ankle + (point(0, -150, -95) if hanging else point(0, -185, -50))
+            heel = ankle + (point(0, 25, -35) if hanging else point(0, 25, -45))
+            for start, end, r_start, r_end in (
+                (shoulder, elbow, 50, 40), (elbow, wrist, 40, 28), (wrist, point(side * 110, -480, 130), 28, 24),
+                (point(side * 90, -105, 82), knee, 80, 55), (knee, ankle, 50, 36), (heel, toe, 35, 30),
+            ):
+                parts += capsule(start, end, r_start, r_end)
+        return Part.makeCompound(parts)  # fusing them takes far longer and looks the same
 
     def build_reference_geometry(self):
         room, wall = self.p["room"], self.p["wall"]

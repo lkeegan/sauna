@@ -1,0 +1,46 @@
+"""Write every part of the model, with the sauna door closed, to a JSON file for the assembly manual."""
+
+import json
+import os
+from pathlib import Path
+
+script = Path.cwd() / "src" / "build_model.py"
+namespace = {"__file__": str(script), "__name__": "geometry_export"}
+exec(compile(script.read_text(encoding="utf-8"), str(script), "exec"), namespace)
+
+parameters = namespace["load_parameters"]()
+parameters["door"]["open_angle"] = 0
+builder = namespace["ModelBuilder"](parameters)
+builder.build_person = lambda: None
+builder.write_schedules = lambda: None
+builder.save_and_export = lambda: None
+builder.build()
+builder.doc.recompute()
+
+counted = {part["mark"]: part for part in builder.cut_parts}
+parts = []
+for obj in builder.solids:
+    box = obj.Shape.BoundBox
+    part = {
+        "name": obj.Label,
+        "group": obj.Assembly,
+        "category": obj.Category,
+        "material": obj.Material,
+        "section": getattr(obj, "NominalSection", ""),
+        "notes": getattr(obj, "Notes", ""),
+        "low": [box.XMin, box.YMin, box.ZMin],
+        "high": [box.XMax, box.YMax, box.ZMax],
+        "length": counted[obj.Label]["cut_length_mm"] if obj.Label in counted else None,
+    }
+    if abs(obj.Shape.Volume - box.XLength * box.YLength * box.ZLength) > 1:
+        points, triangles = obj.Shape.tessellate(2.0)
+        part["points"] = [[round(c, 2) for c in point] for point in points]
+        part["triangles"] = [list(triangle) for triangle in triangles]
+        # The bounding box of a curved shape is too generous.
+        part["low"] = [min(point[axis] for point in part["points"]) for axis in range(3)]
+        part["high"] = [max(point[axis] for point in part["points"]) for axis in range(3)]
+    parts.append(part)
+
+target = Path(os.environ["SAUNA_GEOMETRY"])
+target.write_text(json.dumps({"parts": parts, "parameters": builder.p, "stock": builder.quantities}), encoding="utf-8")
+print(f"Exported {len(parts)} parts to {target}")
